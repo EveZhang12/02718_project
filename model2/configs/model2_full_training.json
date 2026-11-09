@@ -1,0 +1,50 @@
+{
+  "实验名称": "Model 2 首次完整 GDSC2 训练",
+  "实验范围": "只在 GDSC2 开发和内部测试；CTRPv2 外部评价留给后续独立实验。",
+  "指定环境": "D:\\download\\anaconda\\envs\\compmed_project",
+  "模型": {
+    "expression_dim": 5000,
+    "fingerprint_dim": 2048,
+    "encoder_hidden": 256,
+    "embedding_dim": 128,
+    "head_hidden": 128,
+    "dropout": 0.1
+  },
+  "训练": {
+    "seed": 718,
+    "epochs": 100,
+    "batch_size": 128,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "train_limit": null,
+    "validation_limit": null,
+    "threads": 4,
+    "patience": 15,
+    "min_delta": 0.0
+  },
+  "模型选择规则": "验证集总体 RMSE 最小；连续 15 轮没有更低 RMSE 时提前停止；不合并训练集和验证集重训。",
+  "训练策略": "单个预先固定的配置；不作超参数搜索。MSE 损失，AdamW 优化器。",
+  "测试策略": "训练与模型选择完成后再加载测试标签；选中模型和训练集药物均值对照均在同一批测试记录评价。",
+  "主要报告面板": "沿用冻结包 internal_count_panel：每药至少 50 个训练细胞、30 个测试细胞；不据预测结果更改。",
+  "不确定性": "随机种子 1718，1000 次按测试细胞身份有放回重采样；模型与对照使用同一重采样，报告百分位 95% 区间。",
+  "统计比较": "在固定面板上比较逐药物 RMSE；双侧 Wilcoxon 配对符号秩检验；当前只有一个预设模型对照比较。",
+  "未包含": "Model 1、Model 3、药物专用神经网络对照、打乱表达重训、外部迁移、按药物类别分析和留药物划分。",
+  "字段解释": {
+    "expression_dim": "每个细胞的基因表达输入维度",
+    "fingerprint_dim": "每款药的分子指纹维度",
+    "encoder_hidden": "两个编码器第一层的隐藏单元数",
+    "embedding_dim": "每个编码器学到的表示维度",
+    "head_hidden": "预测模块的隐藏单元数",
+    "dropout": "训练时随机屏蔽中间输出的比例",
+    "seed": "随机种子",
+    "epochs": "最多遍历完整训练集的轮数",
+    "batch_size": "每次更新使用的记录数",
+    "learning_rate": "学习率，即参数更新步长的控制量",
+    "weight_decay": "权重衰减，即控制参数规模的正则化强度",
+    "train_limit": "训练抽样上限；null 表示全部使用",
+    "validation_limit": "验证抽样上限；null 表示全部使用",
+    "threads": "CPU 计算线程数",
+    "patience": "允许验证误差连续不改善的轮数",
+    "min_delta": "认为验证误差改善所需的最小差值；0 表示任何下降均可"
+  }
+}
