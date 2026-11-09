@@ -1,0 +1,15 @@
+# 正式训练使用的独立环境；PyTorch 是 CPU（中央处理器）版本。
+# 本机实际环境路径由用户指定，不能用这个文件替换其他已有环境。
+name: compmed_project
+channels:
+  - defaults
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - numpy==1.26.4
+      - pandas==2.2.3
+      - scipy==1.14.1
+      - matplotlib==3.9.2
+      - --extra-index-url https://download.pytorch.org/whl/cpu
+      - torch==2.5.1+cpu
