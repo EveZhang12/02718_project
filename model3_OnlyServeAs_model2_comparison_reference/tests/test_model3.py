@@ -1,4 +1,4 @@
-"""模型三关键检查：图公式、批次隔离、节点顺序不变性、边特征及无标签泄漏。"""
+"""Model 3 checks: graph formula, batch isolation, node-order invariance, edge features, and label isolation."""
 from pathlib import Path
 import tempfile
 import unittest
@@ -34,7 +34,7 @@ class GraphChecks(unittest.TestCase):
         x = torch.tensor([[1.], [3.]])
         edges = torch.tensor([[0, 1], [1, 0]])
         actual = layer(x, edges, torch.tensor([[.5], [1.]]))
-        # 结点0：1.5×1+(3+2×1)=6.5；结点1：1.5×3+(1+2×0.5)=6.5。
+        # Node 0: 1.5*1+(3+2*1)=6.5; node 1: 1.5*3+(1+2*0.5)=6.5.
         torch.testing.assert_close(actual, torch.tensor([[6.5], [6.5]]))
         self.assertFalse(torch.equal(actual, layer(x, edges, torch.zeros(2, 1))))
         no_edges = layer(x, torch.empty(2, 0, dtype=torch.long), torch.empty(0, 1))
@@ -107,10 +107,10 @@ class GraphChecks(unittest.TestCase):
         rows = self.data.shared.rows("validation").head(4).reset_index(drop=True)
         reference = rows[["pair_id", "cell_id", "drug_id", "response"]].copy()
         reference["prediction"] = np.arange(4.)
-        reference = reference.rename(columns={"pair_id": "样本ID", "cell_id": "细胞系ID", "drug_id": "药物ID",
-                                              "response": "实验log_IC50", "prediction": "模型预测log_IC50"})
+        reference = reference.rename(columns={"pair_id": "pair_id", "cell_id": "cell_id", "drug_id": "drug_id",
+                                              "response": "observed_log_ic50", "prediction": "predicted_log_ic50"})
         np.testing.assert_array_equal(align_reference(rows, reference.iloc[::-1]), np.arange(4.))
-        reference.loc[0, "实验log_IC50"] += 1
+        reference.loc[0, "observed_log_ic50"] += 1
         with self.assertRaises(ValueError):
             align_reference(rows, reference)
 
@@ -123,7 +123,7 @@ class GraphChecks(unittest.TestCase):
         frame = pd.DataFrame({"cell_id": [f"c{i}" for i in range(10)], "drug_id": ["d"]*10,
                               "response": np.arange(10.), "model3": np.arange(10.), "model2": -np.arange(10.)})
         _, result = paired_contrast(frame, {"d"}, "model3", "model2", replicates=40)
-        np.testing.assert_allclose(result["相关性差值95%区间"], [2., 2.], atol=1e-12)
+        np.testing.assert_allclose(result["spearman_difference_ci95"], [2., 2.], atol=1e-12)
 
 
 if __name__ == "__main__":

@@ -1,4 +1,4 @@
-# 模型三与模型二正式训练共用的依赖版本；不需要 PyG（图学习库）或 RDKit（化学工具）。
+# Model 3 uses the same dependency versions as Model 2's full training; PyG and RDKit are not required.
 name: compmed_project
 channels:
   - defaults

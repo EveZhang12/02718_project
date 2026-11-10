@@ -1,7 +1,7 @@
-"""含化学键的 GINE（图同构网络扩展），复用模型二的表达编码器和预测模块。
+"""Edge-aware GINE, reusing Model 2's expression encoder and prediction head.
 
-算子依据：https://pytorch-geometric.readthedocs.io/en/2.6.1/generated/torch_geometric.nn.conv.GINEConv.html
-使用 PyTorch 原生张量实现相同聚合公式，无需安装图学习或化学工具依赖。
+Operator reference: https://pytorch-geometric.readthedocs.io/en/2.6.1/generated/torch_geometric.nn.conv.GINEConv.html
+Native PyTorch tensors implement the same aggregation formula without additional graph-learning or chemistry dependencies.
 """
 from dataclasses import asdict, dataclass
 
@@ -25,9 +25,9 @@ class ModelConfig:
     def __post_init__(self):
         if min(self.expression_dim, self.atom_dim, self.bond_dim, self.graph_hidden,
                self.graph_layers, self.encoder_hidden, self.embedding_dim, self.head_hidden) < 1:
-            raise ValueError("所有网络维度和图层数必须为正数。")
+            raise ValueError("All network dimensions and graph-layer counts must be positive.")
         if not 0 <= self.dropout < 1:
-            raise ValueError("随机屏蔽比例应在 [0, 1) 内。")
+            raise ValueError("Dropout probability must be in [0, 1).")
 
     def to_dict(self):
         return asdict(self)
@@ -68,7 +68,7 @@ class MolecularGraphEncoder(nn.Module):
         return sums / counts[:, None]
 
     def forward(self, graph):
-        # 同批同药只传播一次；先还原成逐记录表示，再随机屏蔽，避免同药强制共用屏蔽掩码。
+        # Propagate each unique drug once per batch, restore per-record embeddings, then apply independent dropout masks.
         return self.readout(self.pool(graph)[graph.row_graph])
 
 

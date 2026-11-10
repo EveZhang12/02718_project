@@ -1,4 +1,4 @@
-"""模型三独立训练入口：只使用训练、验证标签，沿用模型二的学习与选型规则。"""
+"""Independent Model 3 training using training and validation labels only, with Model 2's learning and selection rules."""
 import argparse
 from dataclasses import asdict
 import importlib.metadata as metadata
@@ -31,7 +31,7 @@ def feature_signature(data):
 
 
 def initialize_model(config, seed):
-    # 共享的是架构与未训练初始化，绝不复制模型二已经学过的权重。
+    # Share the architecture and untrained initialization, never Model 2's learned weights.
     seed_everything(seed, torch.get_num_threads())
     reference = FingerprintExpressionMLP(FingerprintConfig(
         expression_dim=config.expression_dim, encoder_hidden=config.encoder_hidden,
@@ -44,11 +44,11 @@ def initialize_model(config, seed):
 
 @torch.no_grad()
 def predict(model, data, rows, batch_size=256):
-    """不要求实验答案列，保留输入记录顺序；验证/预测关闭随机屏蔽。"""
+    """Predict without requiring experimental targets, preserve input order, and disable dropout for validation and inference."""
     if batch_size < 1:
-        raise ValueError("预测批量必须为正数。")
+        raise ValueError("Prediction batch size must be positive.")
     model.eval()
-    # 参数固定后，一次计算全部注册药物的图表示；不读取任何响应标签。
+    # With fixed parameters, encode all registered drug graphs once without reading response labels.
     device = next(model.parameters()).device
     all_graphs = data.pack_graphs(np.arange(len(data.graphs))).to(device)
     drug_features = model.drug_encoder(all_graphs)
@@ -62,7 +62,7 @@ def predict(model, data, rows, batch_size=256):
         predictions.append(p.cpu().numpy())
     values = np.concatenate(predictions) if predictions else np.empty(0)
     if not np.isfinite(values).all():
-        raise ValueError("模型输出包含非有限数值。")
+        raise ValueError("Model predictions contain nonfinite values.")
     ids = rows.pair_id.to_numpy() if "pair_id" in rows else (rows.cell_id + "|" + rows.drug_id).to_numpy()
     return pd.DataFrame({"pair_id": ids, "prediction": values})
 
@@ -70,7 +70,7 @@ def predict(model, data, rows, batch_size=256):
 def load_checkpoint(path, data):
     checkpoint = torch.load(path, map_location="cpu", weights_only=True)
     if checkpoint.get("model_family") != "model3_gine" or checkpoint["feature_signature"] != feature_signature(data):
-        raise ValueError("权重不是模型三，或图特征/预处理与训练时不同。")
+        raise ValueError("The checkpoint is not Model 3, or graph features/preprocessing differ from training.")
     model = GraphExpressionModel(ModelConfig(**checkpoint["model_config"]))
     model.load_state_dict(checkpoint["state_dict"])
     model.eval()
@@ -80,22 +80,22 @@ def load_checkpoint(path, data):
 def fit(data, output_dir, config=TrainConfig(), model_config=ModelConfig(), smoke=True, plan_path=None):
     if smoke and (config.train_limit is None or config.validation_limit is None or config.train_limit > 512
                   or config.validation_limit > 256 or config.epochs > 3):
-        raise ValueError("小样本试跑最多 512 条训练、256 条验证、3 轮。")
+        raise ValueError("Smoke tests are limited to 512 training records, 256 validation records, and 3 epochs.")
     if (data.expression.shape[1] != model_config.expression_dim
             or data.graphs[0]["x"].shape[1] != model_config.atom_dim
             or data.graphs[0]["edge_attr"].shape[1] != model_config.bond_dim):
-        raise ValueError("模型输入维度与冻结特征不一致。")
+        raise ValueError("Model input dimensions do not match the frozen features.")
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=False)
     if plan_path:
-        shutil.copy2(plan_path, output_dir / "预登记方案.json")
+        shutil.copy2(plan_path, output_dir / "preregistered_plan.json")
     sources = list((ROOT / "model3").glob("*.py")) + [ROOT / "model2" / name for name in
                 ["model.py", "data.py", "train.py", "metrics.py", "evaluate.py"]] + [ROOT / "data/load_shared_data.py"]
     source_hashes = {}
     for source in sources:
         relative = source.relative_to(ROOT)
         source_hashes[relative.as_posix()] = digest(source)
-        target = output_dir / "代码快照" / relative
+        target = output_dir / "source_snapshot" / relative
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(source, target)
     started = time.perf_counter()
@@ -114,12 +114,12 @@ def fit(data, output_dir, config=TrainConfig(), model_config=ModelConfig(), smok
                         generator=torch.Generator().manual_seed(config.seed))
     signature = feature_signature(data)
     history, best, stale, updates, gradients, changed = [], float("inf"), 0, 0, {}, {}
-    header = {"模型": "模型三：分子图 GINE 与表达编码器", "训练记录数": len(train), "验证记录数": len(val),
-              "随机种子": config.seed, "每批记录数": config.batch_size, "最多轮数": config.epochs,
-              "早停等待轮数": config.patience, "设备": "CPU（中央处理器）", "解释器": sys.executable}
-    (output_dir / "训练配置.json").write_text(json.dumps({"中文摘要": header, "训练": asdict(config),
-        "模型": model_config.to_dict(), "特征文件签名": signature}, ensure_ascii=False, indent=2), encoding="utf-8")
-    (output_dir / "图数据验证.json").write_text(json.dumps(data.graph_validation, ensure_ascii=False, indent=2), encoding="utf-8")
+    header = {"model": "Model 3: molecular GINE with an expression encoder", "n_training_records": len(train), "n_validation_records": len(val),
+              "seed": config.seed, "batch_size": config.batch_size, "max_epochs": config.epochs,
+              "patience": config.patience, "device": "CPU", "python_executable": sys.executable}
+    (output_dir / "training_config.json").write_text(json.dumps({"summary": header, "training": asdict(config),
+        "model": model_config.to_dict(), "feature_signature": signature}, ensure_ascii=False, indent=2), encoding="utf-8")
+    (output_dir / "graph_data_validation.json").write_text(json.dumps(data.graph_validation, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps(header, ensure_ascii=False), flush=True)
     for epoch in range(1, config.epochs+1):
         epoch_start = time.perf_counter()
@@ -131,7 +131,7 @@ def fit(data, output_dir, config=TrainConfig(), model_config=ModelConfig(), smok
             p = model(data.expression[ci[index]], graphs)
             loss = nn.functional.mse_loss(p, y[index])
             if not torch.isfinite(loss):
-                raise ValueError("训练损失出现非有限值。")
+                raise ValueError("Training loss is nonfinite.")
             loss.backward()
             if not gradients:
                 before = {}
@@ -139,16 +139,16 @@ def fit(data, output_dir, config=TrainConfig(), model_config=ModelConfig(), smok
                     parameters = list(getattr(model, name).parameters())
                     finite = all(v.grad is not None and torch.isfinite(v.grad).all() for v in parameters)
                     norm = float(torch.sqrt(sum(v.grad.square().sum() for v in parameters)))
-                    gradients[name] = {"梯度有限": bool(finite), "梯度范数": norm}
+                    gradients[name] = {"finite_gradients": bool(finite), "gradient_norm": norm}
                     if not finite or norm <= 0:
-                        raise ValueError(f"模块 {name} 梯度不正常。")
+                        raise ValueError(f"Module {name} has invalid gradients.")
                     before[name] = parameters[0].detach().clone()
             optimizer.step()
             if not changed:
                 changed = {name: not torch.equal(value, next(getattr(model, name).parameters()).detach())
                            for name, value in before.items()}
                 if not all(changed.values()):
-                    raise ValueError("部分模块没有更新参数。")
+                    raise ValueError("Some modules did not update their parameters.")
             updates += 1
             total += float(loss.detach()) * len(index)
             n += len(index)
@@ -161,21 +161,21 @@ def fit(data, output_dir, config=TrainConfig(), model_config=ModelConfig(), smok
             torch.save({"model_family": "model3_gine", "state_dict": model.state_dict(),
                         "model_config": model_config.to_dict(), "train_config": asdict(config),
                         "feature_signature": signature, "epoch": epoch, "smoke_test_only": smoke}, output_dir / "best.pt")
-        status = {"轮数": epoch, "训练均方误差": total/n, "验证均方根误差": scores["rmse"],
-                  "验证总体斯皮尔曼相关": scores["spearman"], "更新最佳模型": improved,
-                  "连续未改善轮数": stale, "本轮秒数": round(time.perf_counter()-epoch_start, 3)}
-        with (output_dir / "训练日志.jsonl").open("a", encoding="utf-8") as stream:
+        status = {"epoch": epoch, "train_mse": total/n, "validation_rmse": scores["rmse"],
+                  "validation_pooled_spearman": scores["spearman"], "updated_best_model": improved,
+                  "epochs_without_improvement": stale, "epoch_seconds": round(time.perf_counter()-epoch_start, 3)}
+        with (output_dir / "training_log.jsonl").open("a", encoding="utf-8") as stream:
             stream.write(json.dumps(status, ensure_ascii=False, allow_nan=False) + "\n")
-        print(f"模型三 第 {epoch}/{config.epochs} 轮 | 训练均方误差={total/n:.5f} | "
-              f"验证均方根误差={scores['rmse']:.5f} | {status['本轮秒数']:.1f} 秒" +
-              (" | 保存最佳模型" if improved else ""), flush=True)
+        print(f"Model 3 epoch {epoch}/{config.epochs} | training MSE={total/n:.5f} | "
+              f"validation_rmse={scores['rmse']:.5f} | {status['epoch_seconds']:.1f} s" +
+              (" | saved best model" if improved else ""), flush=True)
         if config.patience is not None and stale >= config.patience:
-            print(f"提前停止：连续 {config.patience} 轮验证误差未改善。", flush=True)
+            print(f"Early stopping after {config.patience} consecutive epochs without validation improvement.", flush=True)
             break
     model = load_checkpoint(output_dir / "best.pt", data)
     predictions = predict(model, data, val.drop(columns="response"), config.batch_size)
     restored = predict(load_checkpoint(output_dir / "best.pt", data), data, val, config.batch_size)
-    assert np.array_equal(predictions.prediction, restored.prediction), "保存后重载的预测不一致。"
+    assert np.array_equal(predictions.prediction, restored.prediction), "Predictions differ after saving and reloading the checkpoint."
     checkpoint = torch.load(output_dir / "best.pt", map_location="cpu", weights_only=True)
     predictions.assign(cell_id=val.cell_id.to_numpy(), drug_id=val.drug_id.to_numpy(),
                        response=val.response.to_numpy()).to_csv(output_dir / "validation_predictions.csv", index=False)
@@ -196,10 +196,10 @@ def fit(data, output_dir, config=TrainConfig(), model_config=ModelConfig(), smok
               "data_manifest_sha256": digest(data.shared.root / "manifest.json"),
               "environment": {"python": platform.python_version(), **{m: metadata.version(m) for m in
                               ["numpy", "pandas", "scipy", "torch", "matplotlib"]}},
-              "字段说明": {"selected_epoch": "按验证集总体均方根误差选中的轮数", "epochs_completed": "实际完成轮数",
-                           "parameters": "可学习参数数", "optimizer_updates": "参数更新次数", "smoke_test_only": "是否仅为小样本流程检查",
-                           "source_sha256": "模型三及其直接复用代码的文件校验摘要", "history": "逐轮训练均方误差、验证均方根误差和斯皮尔曼相关",
-                           "checkpoint_roundtrip": "保存重载预测是否完全一致"}}
+              "field_descriptions": {"selected_epoch": "Epoch selected by pooled validation RMSE", "epochs_completed": "Number of epochs completed",
+                           "parameters": "n_trainable_parameters", "optimizer_updates": "optimizer_updates", "smoke_test_only": "Whether this is only a small-sample smoke test",
+                           "source_sha256": "Content hashes of Model 3 and its directly reused source files", "history": "Per-epoch training MSE, validation RMSE, and Spearman correlation",
+                           "checkpoint_roundtrip": "Whether predictions match exactly after saving and reloading"}}
     (output_dir / "metrics.json").write_text(json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False), encoding="utf-8")
     return result
 
@@ -207,15 +207,15 @@ def fit(data, output_dir, config=TrainConfig(), model_config=ModelConfig(), smok
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group(required=True)
-    mode.add_argument("--smoke", action="store_true", help="仅小样本流程检查")
-    mode.add_argument("--train", action="store_true", help="完整正式训练")
+    mode.add_argument("--smoke", action="store_true", help="Small-sample smoke test only")
+    mode.add_argument("--train", action="store_true", help="Full training")
     parser.add_argument("--config", type=Path, default=ROOT / "model3/configs/gdsc2_comparable.json")
     parser.add_argument("--data-root", type=Path, default=ROOT / "data/shared_data_v1")
     parser.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args()
     plan = json.loads(args.config.read_text(encoding="utf-8"))
-    config = TrainConfig(**plan["训练"]) if args.train else TrainConfig(epochs=2, batch_size=128, threads=4)
-    fit(Model3Data(args.data_root), args.output_dir, config, ModelConfig(**plan["模型"]), smoke=args.smoke, plan_path=args.config)
+    config = TrainConfig(**plan["training"]) if args.train else TrainConfig(epochs=2, batch_size=128, threads=4)
+    fit(Model3Data(args.data_root), args.output_dir, config, ModelConfig(**plan["model"]), smoke=args.smoke, plan_path=args.config)
 
 
 if __name__ == "__main__":
