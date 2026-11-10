@@ -1,2 +1,2 @@
-"""项目方案的模型二：分子指纹多层感知机与基因表达编码器。"""
+"""Proposal Model 2: a molecular-fingerprint MLP with a gene-expression encoder."""
 

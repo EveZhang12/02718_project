@@ -1,4 +1,4 @@
-"""模型输入适配器：复用组员的冻结数据，不重新拟合特征。"""
+"""Model input adapter: reuse the team's frozen data without refitting features."""
 from pathlib import Path
 import sys
 
@@ -54,16 +54,16 @@ class Model2Data:
         return result
 
     def indexed_tensors(self, rows):
-        """用小型行号张量连接共享特征，避免把表达矩阵按响应行重复存储。"""
+        """Use index tensors to access shared features without duplicating expression per response row."""
         ci, di = rows.cell_index.to_numpy(), rows.drug_index.to_numpy()
         for name, values, limit in [("cell_index",ci,len(self.shared.cells)),
                                      ("drug_index",di,len(self.shared.drugs))]:
             if values.dtype.kind not in "iu" or not ((values>=0)&(values<limit)).all():
-                raise ValueError(f"无效的特征索引：{name}")
+                raise ValueError(f"Invalid feature index: {name}")
         if (not np.array_equal(self.shared.cells.cell_id.to_numpy()[ci], rows.cell_id)
                 or not np.array_equal(self.shared.drugs.drug_id.to_numpy()[di],rows.drug_id)
                 or not np.isfinite(rows.response).all()):
-            raise ValueError("细胞、药物特征行号与身份或标签不一致")
+            raise ValueError("Cell/drug feature indices do not match their identities or targets")
         return (torch.as_tensor(ci.copy(),dtype=torch.long),
                 torch.as_tensor(di.copy(),dtype=torch.long),
                 torch.as_tensor(rows.response.to_numpy(dtype=np.float32),dtype=torch.float32))

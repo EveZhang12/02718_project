@@ -1,4 +1,4 @@
-"""正式训练新增逻辑的检查：共享特征取样、早停和配对细胞统计。"""
+"""Checks for formal training: shared feature indexing, early stopping, and paired cell-line statistics."""
 from pathlib import Path
 import tempfile
 import unittest
@@ -7,15 +7,15 @@ from unittest.mock import patch
 import numpy as np
 from scipy.stats import spearmanr
 
-from model2.data import Model2Data
-from model2.evaluate import weighted_spearman
-from model2.model import ModelConfig
-from model2.train import fit,TrainConfig
+from model2.model.data import Model2Data
+from model2.model.evaluate import weighted_spearman
+from model2.model.model import ModelConfig
+from model2.model.train import fit,TrainConfig
 
 
 class FormalTrainingChecks(unittest.TestCase):
     def test_weighted_spearman_matches_explicit_repeated_cells(self):
-        """包含并列值、缺失于某次抽样的细胞以及重复抽中的细胞。"""
+        """Include tied values, cells absent from a resample, and cells sampled more than once."""
         y=np.array([1.,2.,2.,4.,5.]);p=np.array([4.,2.,2.,3.,1.])
         weights=np.random.default_rng(718).multinomial(5,np.full(5,.2),size=60)
         actual=weighted_spearman(y,p,weights)
