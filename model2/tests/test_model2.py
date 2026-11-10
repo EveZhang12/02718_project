@@ -1,6 +1,6 @@
 """Integration checks with real frozen inputs, plus metric edge cases.
 
-Run: python -m unittest discover -s tests -v
+Run: python -m unittest discover -s model2/tests -v
 No test/external labels are opened; temporary training runs stay inside runs/.
 """
 import tempfile
@@ -11,10 +11,10 @@ from unittest.mock import patch
 import numpy as np
 import torch
 
-from model2.data import Model2Data
-from model2.metrics import regression_metrics, per_drug_metrics
-from model2.model import FingerprintExpressionMLP, ModelConfig
-from model2.train import TrainConfig, fit, load_checkpoint, predict, seed_everything
+from model2.model.data import Model2Data
+from model2.model.metrics import regression_metrics, per_drug_metrics
+from model2.model.model import FingerprintExpressionMLP, ModelConfig
+from model2.model.train import TrainConfig, fit, load_checkpoint, predict, seed_everything
 
 
 REPO = Path(__file__).resolve().parents[1]
@@ -102,7 +102,7 @@ class Model2Checks(unittest.TestCase):
             self.assertEqual(restored.config,ModelConfig())
             with self.assertRaises(FileExistsError):
                 fit(self.data,first_path,config)
-            with patch("model2.train.feature_signature",return_value={"wrong":"registry"}):
+            with patch("model2.model.train.feature_signature",return_value={"wrong":"registry"}):
                 with self.assertRaisesRegex(ValueError,"differ"):
                     load_checkpoint(first_path/"best.pt",self.data)
 

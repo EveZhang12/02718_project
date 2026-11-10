@@ -1,5 +1,5 @@
-# 正式训练使用的独立环境；PyTorch 是 CPU（中央处理器）版本。
-# 本机实际环境路径由用户指定，不能用这个文件替换其他已有环境。
+# Environment used for formal training; PyTorch uses the CPU build.
+# The local environment path is user-designated; do not replace other environments with this file.
 name: compmed_project
 channels:
   - defaults

@@ -1,202 +1,187 @@
-"""从已完成的正式实验导出轻量结果包；不训练、不改写原始实验文件。"""
+"""Export English Model 2 figures and tables without fitting or modifying a model.
+
+Read saved tables with --results-dir, or a completed English-format training run
+with --run-dir. Use a new output directory to protect existing experiments.
+"""
 import argparse
-import hashlib
 import json
 import os
 from pathlib import Path
 import shutil
-import zipfile
+import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-os.environ.setdefault("MPLCONFIGDIR", str(ROOT / ".project_structure_watch/matplotlib"))
+os.environ.setdefault("MPLCONFIGDIR", str(Path(tempfile.gettempdir()) / "compmed_model2_matplotlib"))
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
 import numpy as np
 import pandas as pd
 
-plt.rcParams.update({"font.family": "Microsoft YaHei", "axes.unicode_minus": False,
-                     "svg.fonttype": "path", "font.size": 10})
+plt.rcParams.update({"font.family": "DejaVu Sans", "axes.unicode_minus": False,
+                     "svg.fonttype": "path", "font.size": 10, "savefig.facecolor": "white"})
 COLORS = ["#227C9D", "#D58A3A"]
+TABLES = ["metrics_summary.csv", "training_history.csv", "per_drug_results_with_confidence_intervals.csv"]
 
 
-def digest(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
-
-
-def save_figure(fig, output, name):
-    fig.savefig(output / f"{name}.png", dpi=200, bbox_inches="tight")
-    fig.savefig(output / f"{name}.svg", bbox_inches="tight")
+def save(fig, output, name):
+    for extension in ["png", "svg"]:
+        fig.savefig(output / f"{name}.{extension}", dpi=200, bbox_inches="tight")
     plt.close(fig)
 
 
-def draw_figures(output, training, evaluation, panel):
-    history = training["history"]
-    epochs = [row["epoch"] for row in history]
-    fig, axes = plt.subplots(1, 2, figsize=(12, 4.4), layout="constrained")
-    axes[0].plot(epochs, [row["train_mse"] for row in history],
-                 label="训练批次均方误差（含随机屏蔽）", color=COLORS[0])
-    axes[0].plot(epochs, [row["validation"]["rmse"] ** 2 for row in history],
-                 label="验证均方误差（关闭随机屏蔽）", color=COLORS[1])
-    axes[0].set(title="训练与验证曲线", xlabel="训练轮数", ylabel="均方误差 MSE")
+def draw_figures(output, history, metrics, panel, summary):
+    fig, axes = plt.subplots(1, 2, figsize=(12.8, 4.8), layout="constrained")
+    axes[0].plot(history.epoch, history.train_batch_mse, label="Training minibatch MSE (dropout on)", color=COLORS[0])
+    axes[0].plot(history.epoch, history.validation_rmse**2, label="Validation MSE (dropout off)", color=COLORS[1])
+    axes[0].set(title="Training and validation curves", xlabel="Epoch", ylabel="Mean squared error (MSE)")
     axes[0].legend(fontsize=8)
-    axes[1].plot(epochs, [row["validation"]["rmse"] for row in history], color=COLORS[0])
-    axes[1].axvline(training["selected_epoch"], color=COLORS[1], linestyle="--",
-                    label=f"保留第 {training['selected_epoch']} 轮模型")
-    axes[1].set(title=f"实际训练 {training['epochs_completed']} 轮，按验证误差选模型",
-                xlabel="训练轮数", ylabel="验证均方根误差 RMSE（越低越好）")
+    axes[1].plot(history.epoch, history.validation_rmse, color=COLORS[0])
+    axes[1].axvline(summary["selected_epoch"], color=COLORS[1], linestyle="--",
+                    label=f"Selected epoch: {summary['selected_epoch']}")
+    axes[1].set(title=f"{summary['epochs_completed']} epochs; selected using validation only",
+                xlabel="Epoch", ylabel="Validation RMSE (lower is better)")
     axes[1].legend(fontsize=9)
-    for ax in axes:
-        ax.grid(alpha=.2)
-    save_figure(fig, output, "图1_训练过程")
+    for ax in axes: ax.grid(alpha=.2)
+    save(fig, output, "figure1_training_curves")
 
-    fig, axes = plt.subplots(1, 2, figsize=(12, 4.4), layout="constrained")
-    axes[0].scatter(panel["药物均值对照RMSE"], panel["模型RMSE"],
-                    color=COLORS[0], s=22, alpha=.7)
-    bound = panel[["药物均值对照RMSE", "模型RMSE"]].max().max() * 1.05
-    axes[0].plot([0, bound], [0, bound], "--", color="gray", label="两种方法误差相同")
-    axes[0].set(xlabel="药物均值对照的均方根误差 RMSE",
-                ylabel="模型二的均方根误差 RMSE", title="每点一款药；虚线下方表示模型误差更小")
+    fig, axes = plt.subplots(1, 2, figsize=(12.8, 4.8), layout="constrained")
+    axes[0].scatter(panel.baseline_rmse, panel.model_rmse, color=COLORS[0], s=22, alpha=.7)
+    bound = panel[["baseline_rmse", "model_rmse"]].max().max() * 1.05
+    axes[0].plot([0, bound], [0, bound], "--", color="gray", label="Equal error")
+    axes[0].set(xlabel="Training drug-mean baseline RMSE", ylabel="Model 2 RMSE",
+                title="One point per drug; below the line favors Model 2")
     axes[0].legend(fontsize=8)
-    axes[1].hist(panel["模型Spearman"].dropna(), bins=18, color=COLORS[0], edgecolor="white")
-    axes[1].set(xlabel="模型逐药物斯皮尔曼等级相关 Spearman", ylabel="药物数量",
-                title=f"固定面板：{len(panel)} 款药的细胞敏感性排序")
-    for ax in axes:
-        ax.grid(alpha=.15)
-    save_figure(fig, output, "图2_逐药物测试结果")
+    axes[1].hist(panel.model_spearman.dropna(), bins=18, color=COLORS[0], edgecolor="white")
+    axes[1].set(xlabel="Per-drug Spearman rank correlation", ylabel="Number of drugs",
+                title=f"Cell-sensitivity ordering: fixed {len(panel)}-drug panel")
+    for ax in axes: ax.grid(alpha=.15)
+    save(fig, output, "figure2_per_drug_test_results")
 
-    rows = evaluation["汇总"]
-    fig, axes = plt.subplots(1, 3, figsize=(14, 4.9), layout="constrained")
+    fig, axes = plt.subplots(1, 3, figsize=(15, 5), layout="constrained")
     x = np.arange(3)
-    for index, (label, color) in enumerate(zip(["模型二", "药物均值对照"], COLORS)):
-        selected = [rows[2 * split + index] for split in range(3)]
-        for ax, metric in zip(axes[:2], ["RMSE", "Spearman"]):
-            bars = ax.bar(x + (index - .5) * .36, [r[metric] for r in selected],
-                          width=.36, label=label, color=color)
-            ax.bar_label(bars, fmt="%.4f", fontsize=8, padding=3)
+    for i, (method, label) in enumerate([("Model 2 fingerprint MLP", "Model 2"),
+                                        ("Training drug-mean baseline", "Drug-mean baseline")]):
+        pooled = metrics.loc[metrics.aggregation.eq("pooled") & metrics.model.eq(method)].set_index("dataset")
+        for ax, key in zip(axes[:2], ["rmse", "spearman"]):
+            bars = ax.bar(x + (i-.5)*.36, pooled.loc[["training", "validation", "test"], key],
+                          width=.36, label=label, color=COLORS[i])
+            ax.bar_label(bars, fmt="%.4f", padding=3, fontsize=8)
     for ax in axes[:2]:
-        ax.set_xticks(x, ["训练集", "验证集", "测试集"])
-        ax.grid(axis="y", alpha=.2)
+        ax.set_xticks(x, ["Training", "Validation", "Test"])
         ax.legend(fontsize=8, loc="lower left")
-    axes[0].set(title="所有记录合并：预测误差", ylabel="均方根误差 RMSE（越低越好）", ylim=(0, 1.48))
-    axes[1].set(title="所有记录合并：排序相关", ylabel="斯皮尔曼相关 Spearman（越高越好）", ylim=(0, 1.05))
-    boot = evaluation["配对细胞自助法"]
-    values = [rows[6]["RMSE"], rows[7]["RMSE"]]
-    intervals = [boot["模型宏平均RMSE的95%区间"], boot["对照宏平均RMSE的95%区间"]]
-    errors = np.array([[v - ci[0] for v, ci in zip(values, intervals)],
-                       [ci[1] - v for v, ci in zip(values, intervals)]])
-    bars = axes[2].bar([0, 1], values, color=COLORS, yerr=errors, capsize=5)
+        ax.grid(axis="y", alpha=.2)
+    axes[0].set(title="Pooled records: prediction error", ylabel="RMSE (lower is better)", ylim=(0, 1.48))
+    axes[1].set(title="Pooled records: rank correlation", ylabel="Spearman (higher is better)", ylim=(0, 1.05))
+    macro = metrics.loc[metrics.aggregation.eq("fixed_panel_per_drug_macro_average")].set_index("model")
+    values = macro.loc[["Model 2 fingerprint MLP", "Training drug-mean baseline"], "rmse"].to_numpy()
+    boot = summary.get("paired_cell_bootstrap")
+    options = {}
+    if boot is not None:
+        intervals = [boot["model_macro_rmse_ci95"], boot["baseline_macro_rmse_ci95"]]
+        options = {"yerr": np.array([[v-ci[0] for v, ci in zip(values, intervals)],
+                                      [ci[1]-v for v, ci in zip(values, intervals)]]), "capsize": 5}
+    axes[2].bar([0, 1], values, color=COLORS, **options)
     for i, value in enumerate(values):
-        axes[2].text(i, intervals[i][1] + .025, f"{value:.4f}", ha="center", fontsize=9)
-    axes[2].set_xticks([0, 1], ["模型二", "药物均值对照"])
-    axes[2].set(title=f"测试集：{len(panel)} 款药等权平均", ylabel="逐药物宏平均 RMSE（越低越好）", ylim=(0, 1.48))
+        y = intervals[i][1] if boot is not None else value
+        axes[2].text(i, y+.025, f"{value:.4f}", ha="center", fontsize=9)
+    axes[2].set_xticks([0, 1], ["Model 2", "Drug-mean\nbaseline"])
+    axes[2].set(title=f"Test: equal-weight mean over {len(panel)} drugs", ylabel="Per-drug macro RMSE (lower is better)", ylim=(0, 1.48))
     axes[2].grid(axis="y", alpha=.2)
-    fig.supxlabel("右图误差线：配对细胞重采样的 95% 置信区间；两种统计口径不可混用。", fontsize=10)
-    save_figure(fig, output, "图3_关键指标对比")
+    note = "Right: error bars are paired cell-line bootstrap 95% confidence intervals." if boot is not None else "No macro intervals supplied; none are inferred from per-drug intervals."
+    fig.supxlabel(note + " Pooled and per-drug metrics use different aggregation.", fontsize=9)
+    save(fig, output, "figure3_key_metrics")
 
 
-def export(run, output):
-    archive = output.parent / f"{output.name}_上传包.zip"
-    if output.exists() or archive.exists():
-        raise FileExistsError("目标目录或压缩包已存在；请使用新的输出路径，保护已有结果。")
-    training = json.loads((run / "metrics.json").read_text(encoding="utf-8"))
-    evaluation = json.loads((run / "evaluation/评价结果.json").read_text(encoding="utf-8"))
-    panel = pd.read_csv(run / "evaluation/固定面板_逐药物结果与置信区间.csv")
-    if training["smoke_test_only"]:
-        raise ValueError("仅接受正式训练结果，不能把小样本试跑当作正式结果。")
-    assert len(training["history"]) == training["epochs_completed"] == evaluation["实际训练轮数"]
-    assert training["selected_epoch"] == evaluation["选中模型轮数"]
-    assert len(panel) == evaluation["固定面板"]["药物数"]
-    assert np.isclose(panel["模型RMSE"].mean(), evaluation["固定面板"]["模型宏平均RMSE"])
-    assert np.isclose(panel["模型Spearman"].mean(), evaluation["固定面板"]["模型宏平均Spearman"])
+def draw_architecture(output, summary):
+    c = summary["model_config"]
+    fig, ax = plt.subplots(figsize=(16, 10.5))
+    ax.set(xlim=(0, 20), ylim=(0, 13)); ax.axis("off")
+    blue, teal, orange = "#227C9D", "#167D82", "#B86113"
+
+    def box(x, y, w, h, title, body, color=blue):
+        ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=.03,rounding_size=.13",
+                                    edgecolor=color, facecolor="#F3F7FA", linewidth=1.6))
+        ax.text(x+w/2, y+h-.25, title, ha="center", va="top", fontsize=13, fontweight="bold", color=color)
+        ax.text(x+w/2, y+(h-.5)/2, body, ha="center", va="center", fontsize=10.5, linespacing=1.6, color="#183044")
+
+    def arrow(start, end):
+        ax.add_patch(FancyArrowPatch(start, end, arrowstyle="-|>", mutation_scale=17, color="#5A6B7B", linewidth=1.6))
+
+    ax.text(.3, 12.6, "Model 2 | Molecular-fingerprint MLP + expression encoder", fontsize=22, color="#183044", weight="bold")
+    ax.text(.3, 12, "Predict the sensitivity of one cell line to one drug using two complementary inputs.", fontsize=12, color="#5A6B7B")
+    for y, name, dim, detail, title in [
+        (8.7, "Cell expression", c["expression_dim"], "standardized\ngene values", "Expression encoder"),
+        (5.3, "Drug fingerprint", c["fingerprint_dim"], "binary bits", "Fingerprint MLP"),
+    ]:
+        box(.3, y, 3.1, 1.6, name, f"{dim:,} {detail}\n[B, {dim}]")
+        box(4.1, y-.4, 6.5, 2.4, title,
+            f"Linear: {dim} → {c['encoder_hidden']}\nReLU → Dropout (p = {c['dropout']})\n"
+            f"Linear: {c['encoder_hidden']} → {c['embedding_dim']} → ReLU", teal)
+        box(11.3, y, 2.9, 1.6, "Cell embedding" if y > 7 else "Drug embedding",
+            f"{c['embedding_dim']} features\n[B, {c['embedding_dim']}]", teal)
+        arrow((3.4, y+.8), (4.1, y+.8)); arrow((10.6, y+.8), (11.3, y+.8))
+    combined = 2*c["embedding_dim"]
+    box(15.2, 7.6, 4.4, 1.7, "Concatenate", f"128 + 128 = {combined} features\n[B, {combined}]", orange)
+    arrow((14.2, 9.5), (15.2, 8.8)); arrow((14.2, 6.1), (15.2, 8))
+    box(15.2, 4, 4.4, 2.6, "Prediction head", f"Linear: {combined} → {c['head_hidden']}\n"
+        f"ReLU → Dropout (p = {c['dropout']})\nLinear: {c['head_hidden']} → 1", orange)
+    arrow((17.4, 7.6), (17.4, 6.6))
+    box(15.2, 1.2, 4.4, 1.8, "Continuous output", "ln(IC50 / 1 µM)\nLower = greater sensitivity\nUnrestricted output range", orange)
+    arrow((17.4, 4), (17.4, 3))
+    box(.3, 1.2, 13.9, 2.8, "Training and inference", "MSE compares predictions with experimental responses; AdamW updates all three modules.\n"
+        f"B = records per minibatch (128 in the formal run); {summary['parameters']:,} trainable parameters.\n"
+        f"Completed {summary['epochs_completed']} epochs; selected epoch {summary['selected_epoch']} by validation RMSE only.\n"
+        "Inference needs expression and fingerprints, without response labels.")
+    ax.text(.3, .6, "Linear: learned affine transform. ReLU: nonlinear activation. Dropout: random masking during training; off at inference.", fontsize=10, color="#5A6B7B")
+    ax.text(.3, .15, "Layer widths and dropout are implementation choices; the proposal specifies the model family, not these numerical settings.", fontsize=10, color="#5A6B7B")
+    save(fig, output, "model2_current_architecture")
+
+
+def export(results_dir, output):
+    if output.exists():
+        raise FileExistsError("Output exists. Choose a new directory to preserve saved results.")
+    summary = json.loads((results_dir / "experiment_summary.json").read_text(encoding="utf-8"))
     output.mkdir(parents=True)
-    copied = {
-        "指标汇总.csv": run / "evaluation/指标汇总.csv",
-        "逐药物结果与置信区间.csv": run / "evaluation/固定面板_逐药物结果与置信区间.csv",
-    }
-    for name, source in copied.items():
-        shutil.copy2(source, output / name)
-        assert digest(output / name) == digest(source)
-    pd.DataFrame([{
-        "轮数": r["epoch"], "训练批次均方误差_MSE": r["train_mse"],
-        "验证均方根误差_RMSE": r["validation"]["rmse"],
-        "验证斯皮尔曼相关_Spearman": r["validation"]["spearman"],
-    } for r in training["history"]]).to_csv(output / "训练历史.csv", index=False, encoding="utf-8-sig")
-    summary = {k: v for k, v in evaluation.items() if k != "解释器"}
-    summary.update({
-        "模型定义": "Model 2（模型二）：分子指纹多层感知机 MLP + 基因表达编码器；对应项目方案第二个模型。",
-        "网络结构": {"表达分支": [5000, 256, 128], "指纹分支": [2048, 256, 128],
-                     "拼接后预测分支": [256, 128, 1], "可学习参数数": training["parameters"],
-                     "激活函数": "ReLU（修正线性激活）", "随机屏蔽比例": training["model_config"]["dropout"]},
-        "预测标签": "ln(IC50 / 1 µM)：以 1 微摩尔为参照的自然对数半数抑制浓度，越低表示越敏感。",
-        "训练设置": {"随机种子": training["train_config"]["seed"], "每批记录数": training["train_config"]["batch_size"],
-                     "学习率": training["train_config"]["learning_rate"], "权重衰减": training["train_config"]["weight_decay"],
-                     "轮数上限": training["train_config"]["epochs"], "早停耐心轮数": training["train_config"]["patience"],
-                     "损失函数": "MSE（均方误差）", "优化器": "AdamW（带权重衰减的自适应优化器）",
-                     "参数更新次数": training["optimizer_updates"], "训练验证耗时秒": training["elapsed_seconds"],
-                     "计算设备": "CPU（中央处理器）", "依赖版本": training["environment"]},
-        "评价设计": "按细胞系隔离训练、验证、测试；仅按验证集选择模型；固定面板至少 50 个训练细胞和 30 个测试细胞；未做留药物或外部筛选评价。",
-        "数据文件": {"目录": "data/shared_data_v1", "训练": "GDSC2_train.csv", "验证": "GDSC2_validation.csv",
-                     "测试": "GDSC2_test.csv", "表达特征": "expression_features.npz", "药物指纹": "drug_fingerprints.npz",
-                     "身份映射": ["cells.csv", "drugs.csv"], "预处理校验": "expression_preprocessor.npz",
-                     "冻结清单": "manifest.json", "固定面板": "per_drug_coverage.csv"},
-        "解释边界": "单次划分和单个训练种子；不证明临床效果，也不能单独证明表达特征贡献。未完成项目方案中的三模型比较和 CTRPv2（独立药物筛选数据）外部评价。",
-        "源文件SHA256摘要": {str(p.relative_to(ROOT)).replace("\\", "/"): digest(p)
-                           for p in [run / "metrics.json", run / "evaluation/评价结果.json", *copied.values()]},
-    })
-    (output / "实验摘要.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    draw_figures(output, training, evaluation, panel)
-    p = evaluation["固定面板"]
-    interval = evaluation["配对细胞自助法"]["模型减对照宏平均RMSE的95%区间"]
-    document = f"""# 模型二：GDSC2 正式训练关键结果
+    for name in [*TABLES, "experiment_summary.json", "README.md"]:
+        if (results_dir / name).exists(): shutil.copy2(results_dir / name, output / name)
+    draw_figures(output, pd.read_csv(results_dir / "training_history.csv"),
+                 pd.read_csv(results_dir / "metrics_summary.csv"),
+                 pd.read_csv(results_dir / "per_drug_results_with_confidence_intervals.csv"), summary)
+    draw_architecture(output, summary)
+    print(f"Exported English figures and unchanged numerical tables to {output}")
 
-本目录可单独上传到共同仓库的 `results/model2_gdsc2/`，无需上传完整报告。全部内容来自已保存的正式实验；导出时没有重新训练。
 
-**模型做什么：**输入细胞的 5,000 个基因表达值和药物的 2,048 位分子指纹，预测 `ln(IC50 / 1 µM)`（自然对数半数抑制浓度，越低越敏感）。采用项目方案的 Model 2（模型二）：指纹 MLP（多层感知机）加表达编码器。
-
-**训练多少：**使用全部 {training['training_rows']:,} 条训练记录、{training['training_cells']} 个细胞系、{training['training_drugs']} 款药，实际训练 **{training['epochs_completed']} 轮**，保留验证误差最低的**第 {training['selected_epoch']} 轮**。验证集 6,183 条，测试集 10,168 条；三者细胞系互不重叠。测试集仅用于模型固定后的评价。
-
-| 测试集评价口径 | 模型二 | 药物均值对照 |
-|---|---:|---:|
-| 总体 RMSE（均方根误差） | {evaluation['汇总'][4]['RMSE']:.4f} | {evaluation['汇总'][5]['RMSE']:.4f} |
-| 总体 Spearman（斯皮尔曼等级相关） | {evaluation['汇总'][4]['Spearman']:.4f} | {evaluation['汇总'][5]['Spearman']:.4f} |
-| 逐药物宏平均 RMSE（固定 {len(panel)} 款药） | {p['模型宏平均RMSE']:.4f} | {p['药物均值对照宏平均RMSE']:.4f} |
-| 逐药物宏平均 Spearman | {p['模型宏平均Spearman']:.4f} | 无法定义 |
-
-RMSE 越小越好；Spearman 越接近 1，预测与真实排序越一致，**不是准确率**。总体把记录混在一起算；宏平均先逐药物计算，再让每款药等权平均。对照只预测该药在训练集的平均答案，同一药对所有细胞预测相同，因此药物内没有可比较的预测排序；CSV 中该相关性留空。
-
-固定面板中 **{p['模型RMSE较低药物数']}/{len(panel)} 款药**的模型误差更低。模型减对照的宏平均 RMSE 为 {p['模型减对照宏平均RMSE']:.4f}，配对细胞重采样 95% 置信区间为 [{interval[0]:.4f}, {interval[1]:.4f}]（负值表示模型误差更低）。这是单次划分结果；区间未包含重新训练的随机波动。尚未证明临床效果或表达特征的独立贡献，也未完成其他模型比较及外部数据评价。
-
-| 文件 | 用途 |
-|---|---|
-| `图1_训练过程.png / .svg` | 看训练误差和验证误差如何变化、为什么保留第 {training['selected_epoch']} 轮；训练曲线含随机屏蔽，与关闭屏蔽的验证曲线计算方式不同 |
-| `图2_逐药物测试结果.png / .svg` | 看每款药相对对照是否改善，以及细胞敏感性排序的分布 |
-| `图3_关键指标对比.png / .svg` | 汇报用总览；右图为逐药物宏平均及其 95% 置信区间 |
-| `指标汇总.csv` | 训练、验证、测试及固定面板的精确指标；可用 Excel 打开 |
-| `逐药物结果与置信区间.csv` | {len(panel)} 款药各自的误差、相关性和区间；药物 ID 可对应共享数据的 `drugs.csv` |
-| `训练历史.csv` | 每一轮的训练和验证指标，可重新绘图 |
-| `实验摘要.json` | 架构、训练设置、用到的数据文件名、精确结果及来源校验摘要；不含本机绝对路径 |
-
-PNG（位图）适合直接查看或放幻灯片；SVG（矢量图）适合放大排版。CSV 为带中文表头的 UTF-8 编码表格。该目录仅含结果，不含原始数据、模型权重或完整报告；复现实验还需项目代码、训练配置与共享数据。
-
-![训练过程](图1_训练过程.png)
-![逐药物结果](图2_逐药物测试结果.png)
-![关键指标对比](图3_关键指标对比.png)
-"""
-    (output / "README.md").write_text(document, encoding="utf-8")
-    with zipfile.ZipFile(archive, "x", compression=zipfile.ZIP_DEFLATED) as bundle:
-        for path in sorted(output.iterdir()):
-            bundle.write(path, arcname=f"{output.name}/{path.name}")
-    with zipfile.ZipFile(archive) as bundle:
-        assert bundle.testzip() is None
-        assert len(bundle.namelist()) == len(list(output.iterdir()))
-    print(f"已导出 {len(list(output.iterdir()))} 个文件：{output.relative_to(ROOT)}")
-    print(f"压缩包：{archive.relative_to(ROOT)}（{archive.stat().st_size / 1024:.1f} KB）")
+def export_run(run, output):
+    """Adapt a completed English-format run to the portable results schema."""
+    training = json.loads((run / "metrics.json").read_text(encoding="utf-8"))
+    evaluation = json.loads((run / "evaluation/evaluation_results.json").read_text(encoding="utf-8"))
+    if training["smoke_test_only"]:
+        raise ValueError("A smoke-test run cannot be presented as formal performance.")
+    with tempfile.TemporaryDirectory(prefix="compmed_model2_results_") as temporary:
+        source = Path(temporary)
+        for original, exported in [("metrics_summary.csv", "metrics_summary.csv"),
+            ("fixed_panel_per_drug_results_with_confidence_intervals.csv", "per_drug_results_with_confidence_intervals.csv")]:
+            shutil.copy2(run / "evaluation" / original, source / exported)
+        pd.DataFrame([{"epoch": r["epoch"], "train_batch_mse": r["train_mse"],
+                       "validation_rmse": r["validation"]["rmse"], "validation_spearman": r["validation"]["spearman"]}
+                      for r in training["history"]]).to_csv(source / "training_history.csv", index=False, encoding="utf-8-sig")
+        summary = {key: training[key] for key in ["model_config", "parameters", "epochs_completed", "selected_epoch"]}
+        summary["paired_cell_bootstrap"] = evaluation["paired_cell_bootstrap"]
+        summary["training_config"] = training["train_config"]
+        (source / "experiment_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
+        export(source, output)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--run-dir", type=Path, default=ROOT / "runs/model2_full_20261108", help="已完成的正式实验目录")
-    parser.add_argument("--output-dir", type=Path, default=ROOT / "results/model2_gdsc2", help="新的独立结果目录")
+    source = parser.add_mutually_exclusive_group()
+    source.add_argument("--results-dir", type=Path, help="Saved English result tables and experiment summary")
+    source.add_argument("--run-dir", type=Path, help="Completed English-format full run with evaluation output")
+    parser.add_argument("--output-dir", type=Path, required=True, help="New directory for the result export")
     args = parser.parse_args()
-    export(args.run_dir.resolve(), args.output_dir.resolve())
+    if args.run_dir:
+        export_run(args.run_dir.resolve(), args.output_dir.resolve())
+    else:
+        export((args.results_dir or ROOT / "results").resolve(), args.output_dir.resolve())

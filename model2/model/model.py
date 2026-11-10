@@ -1,7 +1,7 @@
-"""Model 2（模型二）：分子指纹多层感知机与表达编码器。
+"""Model 2: a molecular-fingerprint MLP with an expression encoder.
 
-表达编码器和预测模块可供 Model 3（模型三）复用，以控制药物表征比较的其他变量。
-层宽、随机屏蔽比例和拼接方式是公开的初版选择，Proposal（项目方案）没有指定这些参数。
+Model 3 can reuse the expression encoder and prediction head to control other factors in the drug-representation comparison.
+Layer widths, dropout, and concatenation are disclosed initial implementation choices; the proposal does not specify them.
 """
 from dataclasses import asdict, dataclass
 
@@ -21,7 +21,7 @@ class ModelConfig:
     def __post_init__(self):
         if min(self.expression_dim, self.fingerprint_dim, self.encoder_hidden,
                self.embedding_dim, self.head_hidden) <= 0 or not 0 <= self.dropout < 1:
-            raise ValueError("网络维度必须为正数，Dropout（随机屏蔽）比例应在 [0,1) 内。")
+            raise ValueError("Network dimensions must be positive and dropout must lie in [0, 1).")
 
     def to_dict(self):
         return asdict(self)
@@ -35,7 +35,7 @@ class ExpressionEncoder(nn.Sequential):
 
 
 class PredictionHead(nn.Sequential):
-    """预测模块：接受相同维度的细胞与药物表示，输出不受区间限制的对数半数抑制浓度。"""
+    """Prediction head: combine equally sized cell/drug embeddings and output an unrestricted log IC50 value."""
     def __init__(self, config):
         super().__init__(nn.Linear(2 * config.embedding_dim, config.head_hidden), nn.ReLU(),
                          nn.Dropout(config.dropout), nn.Linear(config.head_hidden, 1))

@@ -1,8 +1,8 @@
-"""Model 2 训练：支持小样本试跑及完整训练，训练期间只读取训练和验证标签。
+"""Model 2 training supports smoke tests and full runs, reading only training and validation labels during fitting.
 
-python -m model2.train --smoke --output-dir runs/model2_smoke
-python -m model2.train --train --epochs 20 --output-dir runs/model2_development
-本入口不使用测试集或外部标签；测试评价由 model2.evaluate 独立完成。
+python -m model2.model.train --smoke --output-dir runs/model2_smoke
+python -m model2.model.train --train --epochs 20 --output-dir runs/model2_development
+This entry point does not use test or external labels; model2.model.evaluate handles held-out evaluation separately.
 """
 from __future__ import annotations
 
@@ -46,7 +46,7 @@ class TrainConfig:
         if any(n is not None and n < 1 for n in [self.train_limit, self.validation_limit]):
             raise ValueError("Sample limits must be positive")
         if (self.patience is not None and self.patience < 1) or self.min_delta < 0:
-            raise ValueError("早停等待轮数应为正数，最小改善量不能为负")
+            raise ValueError("Early-stopping patience must be positive and the minimum improvement cannot be negative")
 
 
 def seed_everything(seed, threads=1):
@@ -104,7 +104,7 @@ def load_checkpoint(path, data):
 
 
 def fit(data, output_dir, config=TrainConfig(), model_config=ModelConfig(), smoke=True):
-    """完整使用冻结训练划分；按验证误差选择模型，保存可追溯的中文日志。"""
+    """Fit the frozen training partition, select by validation error, and save traceable English logs."""
     if smoke and (config.train_limit is None or config.validation_limit is None
                   or config.train_limit > 512 or config.validation_limit > 256 or config.epochs > 3):
         raise ValueError("Smoke test must stay bounded: <=512 train, <=256 validation, <=3 epochs")
@@ -127,7 +127,7 @@ def fit(data, output_dir, config=TrainConfig(), model_config=ModelConfig(), smok
     optimizer = torch.optim.AdamW(model.parameters(), lr=config.learning_rate, weight_decay=config.weight_decay)
     criterion = nn.MSELoss()
     generator = torch.Generator().manual_seed(config.seed)
-    # 表达和指纹只缓存一次；每批根据细胞和药物行号取特征，避免 pandas 成为训练瓶颈。
+    # Cache expression/fingerprints once and index by cell/drug per batch to avoid a pandas bottleneck.
     expression = torch.as_tensor(data.shared.expression,dtype=torch.float32)
     fingerprints = torch.as_tensor(data.shared.fingerprints.astype(np.float32))
     cell_indices, drug_indices, targets = data.indexed_tensors(train)
@@ -136,12 +136,12 @@ def fit(data, output_dir, config=TrainConfig(), model_config=ModelConfig(), smok
     first_step_changed = {}
     signature = feature_signature(data)
     stale_epochs, updates = 0, 0
-    log_path = output_dir/"训练日志.jsonl"
-    header = {"随机种子":config.seed,"最多轮数":config.epochs,"批量大小":config.batch_size,
-              "训练记录数":len(train),"验证记录数":len(val),"解释器":__import__('sys').executable,
-              "设备":"CPU（中央处理器）","早停等待轮数":config.patience}
-    (output_dir/"训练配置.json").write_text(json.dumps({"训练":asdict(config),"网络":model_config.to_dict(),
-                    "中文摘要":header,"特征文件签名":signature},ensure_ascii=False,indent=2),encoding="utf-8")
+    log_path = output_dir/"training_log.jsonl"
+    header = {"seed":config.seed,"max_epochs":config.epochs,"batch_size":config.batch_size,
+              "n_training_records":len(train),"n_validation_records":len(val),"python_executable":__import__('sys').executable,
+              "device":"CPU","patience":config.patience}
+    (output_dir/"training_config.json").write_text(json.dumps({"training":asdict(config),"network":model_config.to_dict(),
+                    "summary":header,"feature_signature":signature},ensure_ascii=False,indent=2),encoding="utf-8")
     print(json.dumps(header,ensure_ascii=False),flush=True)
     for epoch in range(1, config.epochs+1):
         epoch_start = time.perf_counter()
@@ -184,17 +184,17 @@ def fit(data, output_dir, config=TrainConfig(), model_config=ModelConfig(), smok
                         "epoch": epoch, "smoke_test_only": smoke}, output_dir/"best.pt")
         else:
             stale_epochs += 1
-        status = {"轮数":epoch,"训练均方误差":squared_error/observations,
-                  "验证均方根误差":scores["rmse"],"验证总体斯皮尔曼相关":scores["spearman"],
-                  "更新最佳模型":improved,"连续未改善轮数":stale_epochs,
-                  "本轮秒数":round(time.perf_counter()-epoch_start,3)}
+        status = {"epoch":epoch,"train_mse":squared_error/observations,
+                  "validation_rmse":scores["rmse"],"validation_pooled_spearman":scores["spearman"],
+                  "updated_best_model":improved,"epochs_without_improvement":stale_epochs,
+                  "epoch_seconds":round(time.perf_counter()-epoch_start,3)}
         with log_path.open("a",encoding="utf-8") as stream:
             stream.write(json.dumps(status,ensure_ascii=False,allow_nan=False)+"\n")
-        print(f"第 {epoch}/{config.epochs} 轮 | 训练 MSE（均方误差）={status['训练均方误差']:.5f} | "
-              f"验证 RMSE（均方根误差）={scores['rmse']:.5f} | 用时 {status['本轮秒数']:.1f} 秒"+
-              (" | 已保存最佳模型" if improved else ""),flush=True)
+        print(f"Epoch {epoch}/{config.epochs} | train MSE={status['train_mse']:.5f} | "
+              f"validation RMSE={scores['rmse']:.5f} | time={status['epoch_seconds']:.1f} s"+
+              (" | saved best model" if improved else ""),flush=True)
         if config.patience is not None and stale_epochs >= config.patience:
-            print(f"提前停止：验证误差连续 {config.patience} 轮未改善。",flush=True)
+            print(f"Early stopping: validation error did not improve for {config.patience} consecutive epochs.",flush=True)
             break
     best_model = load_checkpoint(output_dir/"best.pt",data)
     predictions = predict(best_model, data, val.drop(columns="response"), config.batch_size)
@@ -223,15 +223,15 @@ def fit(data, output_dir, config=TrainConfig(), model_config=ModelConfig(), smok
               "epochs_completed":len(history),"optimizer_updates":updates,
               "stopped_early":len(history)<config.epochs,"elapsed_seconds":time.perf_counter()-started,
               "python_executable":__import__('sys').executable,
-              "字段说明":{"epochs_completed":"实际完成轮数","selected_epoch":"验证误差最小的模型所在轮数",
-                          "optimizer_updates":"参数更新次数","stopped_early":"是否在上限前触发早停",
-                          "validation_metrics":"选中模型的验证集指标","rmse":"均方根误差，越小越好",
-                          "spearman":"斯皮尔曼等级相关，越接近 1 排序越一致",
-                          "train_mse":"训练各批次更新前的均方误差加权平均",
-                          "model_config":"网络结构配置，详见预登记方案的字段解释",
-                          "train_config":"训练配置，详见预登记方案的字段解释",
-                          "elapsed_seconds":"训练和验证总耗时，单位秒",
-                          "smoke_test_only":"是否仅小样本试跑；false 表示完整训练"},
+              "field_descriptions":{"epochs_completed":"Number of epochs completed","selected_epoch":"Epoch with the lowest validation error",
+                          "optimizer_updates":"Number of parameter updates","stopped_early":"Whether early stopping occurred before the epoch limit",
+                          "validation_metrics":"Validation metrics of the selected model","rmse":"Root mean squared error; lower is better",
+                          "spearman":"Spearman rank correlation; closer to 1 means more consistent ordering",
+                          "train_mse":"Observation-weighted mean of training minibatch MSE before each update",
+                          "model_config":"Network configuration; see field descriptions in the preregistered plan",
+                          "train_config":"Training configuration; see field descriptions in the preregistered plan",
+                          "elapsed_seconds":"Total training and validation time in seconds",
+                          "smoke_test_only":"Whether this is only a smoke test; false denotes full training"},
               "source_sha256":{p.name:digest(p) for p in Path(__file__).parent.glob("*.py")},
               "data_manifest_sha256":digest(data.shared.root/"manifest.json"),
               "feature_signature":selected_checkpoint["feature_signature"],
@@ -249,25 +249,25 @@ def main():
     parser.add_argument("--data-root",type=Path,default=Path(__file__).resolve().parents[1]/"data/shared_data_v1")
     parser.add_argument("--output-dir",type=Path,required=True)
     parser.add_argument("--epochs",type=int)
-    parser.add_argument("--config",type=Path,help="中文说明的预登记实验方案 JSON")
+    parser.add_argument("--config",type=Path,help="Preregistered experiment plan JSON with field descriptions")
     args = parser.parse_args()
     model_config = ModelConfig()
     if args.config:
         if args.smoke or args.epochs is not None:
-            parser.error("完整方案不能与试跑或单独指定轮数同时使用")
+            parser.error("A full plan cannot be combined with smoke mode or an epoch override")
         plan=json.loads(args.config.read_text(encoding="utf-8"))
-        config=TrainConfig(**plan["训练"])
-        model_config=ModelConfig(**plan["模型"])
+        config=TrainConfig(**plan["training"])
+        model_config=ModelConfig(**plan["model"])
     else:
         config = TrainConfig(epochs=args.epochs if args.epochs is not None else (2 if args.smoke else 20),
                              train_limit=128 if args.smoke else None, validation_limit=64 if args.smoke else None)
     result = fit(Model2Data(args.data_root),args.output_dir,config,model_config,smoke=args.smoke)
     if args.config:
-        (args.output_dir/"预登记方案.json").write_text(args.config.read_text(encoding="utf-8"),encoding="utf-8")
-    print(json.dumps({"仅为小样本试跑":result["smoke_test_only"],"训练记录数":result["training_rows"],
-                      "验证记录数":result["validation_rows"],"实际轮数":result["epochs_completed"],
-                      "最佳轮数":result["selected_epoch"],"验证均方根误差":result["validation_metrics"]["rmse"],
-                      "保存重载预测一致":result["checkpoint_roundtrip"]},ensure_ascii=False,indent=2))
+        (args.output_dir/"preregistered_plan.json").write_text(args.config.read_text(encoding="utf-8"),encoding="utf-8")
+    print(json.dumps({"smoke_test_only":result["smoke_test_only"],"n_training_records":result["training_rows"],
+                      "n_validation_records":result["validation_rows"],"epochs_completed":result["epochs_completed"],
+                      "selected_epoch":result["selected_epoch"],"validation_rmse":result["validation_metrics"]["rmse"],
+                      "checkpoint_roundtrip":result["checkpoint_roundtrip"]},ensure_ascii=False,indent=2))
 
 
 if __name__ == "__main__":
