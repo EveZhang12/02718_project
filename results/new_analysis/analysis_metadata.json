@@ -1,0 +1,17 @@
+{
+  "primary_contexts": [
+    "gdsc2_test",
+    "ctrp_heldout",
+    "ctrp_natural"
+  ],
+  "controls": "All three full/drug-only seeds; one post-hoc shuffled-training seed",
+  "shuffled_evaluation_seed": 3718,
+  "tissue_bootstrap_seed": 4718,
+  "tissue_bootstrap_replicates": 1000,
+  "tissue_test_family": 45,
+  "per_drug_test_family": 1620,
+  "replicated_external_drug_differences": 9,
+  "minimum_drugs_per_cell": 10,
+  "minimum_cells_per_tissue": 10,
+  "interpretation": "Exploratory post-hoc analyses. Cell drug panels vary. Intervals condition on fixed models and observed panels."
+}

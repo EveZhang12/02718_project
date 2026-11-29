@@ -1,0 +1,247 @@
+drug_id,drug_name,pubchem_ids,pathway,target,annotation_match,sanger_drug_ids
+DRUG_b1038e39450594c5,630600,GDSC_630600,Unclassified,,exact_primary_name,1840
+DRUG_f99cb62860a4576f,Erlotinib,176870,EGFR signaling,EGFR,exact_primary_name,1 | 1168
+DRUG_dcdb506f2744e7d6,Elephantin,442205,Unclassified,,exact_primary_name,1835
+DRUG_9f876a3e030bf1cd,Sinularin,5477029,Unclassified,,exact_primary_name,1838
+DRUG_f5b4cf303f0de4a5,Ibrutinib,24821094,"Other, kinases",BTK,exact_primary_name,1799
+DRUG_2255e7269aadd8d2,Osimertinib,71496458,EGFR signaling,EGFR,exact_primary_name,1919
+DRUG_8d70945b4fba2e6b,Tanespimycin,6505803,Protein stability and degradation,HSP90,exact_primary_name,1026
+DRUG_3a27d9989b316fa5,MK-1775,24856436,Cell cycle,"WEE1, PLK1",exact_primary_name,1179
+DRUG_0dafb497b3950cd3,BIBR-1532,9927531,Genome integrity,TERT,exact_primary_name,2043
+DRUG_8c2fb03ada5f3985,N-acetyl cysteine,12035,Metabolism,Metabolism,exact_primary_name,2499
+DRUG_cc379d9df7af3d91,Trametinib,11707110,ERK MAPK signaling,"MEK1, MEK2",exact_primary_name,1372
+DRUG_dd11c6fb4a11d32e,Docetaxel,148124,Mitosis,Microtubule stabiliser,exact_primary_name,1007 | 1819
+DRUG_d6d8cf365d23ef6f,Paclitaxel,36314,Mitosis,Microtubule stabiliser,exact_primary_name,1080 | 11
+DRUG_9c906642cbcade37,SL0101,10459196,"Other, kinases","RSK, AURKB, PIM1, PIM3",exact_primary_name,1039
+DRUG_6864a1f37539a9ea,Acetalax,8269,Unclassified,,exact_primary_name,1803 | 1804
+DRUG_ea74fa39640c1971,Palbociclib,5330286,Cell cycle,"CDK4, CDK6",exact_primary_name,1054
+DRUG_87d2f59f0393dbf3,P22077,46931953,Protein stability and degradation,"USP7, USP47",exact_primary_name,1933
+DRUG_46a5d8352e7b8673,POMHEX,122540908,Unclassified,,exact_primary_name,2148
+DRUG_3a7b4097cfac573d,CZC24832,42623951,PI3K/MTOR signaling,PI3Kgamma,exact_primary_name,1615
+DRUG_aeac5c5e1444765a,Dabrafenib,44462760,ERK MAPK signaling,BRAF,exact_primary_name,1373
+DRUG_25079967fbb1e9cd,Schweinfurthin A,643462,Unclassified,,exact_primary_name,1845
+DRUG_fa22f17056fb57f6,MG-132,462382,Protein stability and degradation,"Proteasome, CAPN1",exact_primary_name,1862 | 9
+DRUG_78700451929bd304,Bortezomib,387447,Protein stability and degradation,Proteasome,exact_primary_name,104 | 1191
+DRUG_cb13519cd665b5cc,EPZ5676,57345410,Chromatin histone methylation,DOT1L,exact_primary_name,1563
+DRUG_167c9b9874736353,SGC0946,56962337,Chromatin histone methylation,DOT1L,exact_primary_name,1264 | 2177
+DRUG_10de9d61e1c6f91a,EPZ004777,56962336,Chromatin histone methylation,DOT1L,exact_primary_name,1237
+DRUG_d25311db46ecc5eb,Ipatasertib,24788740,PI3K/MTOR signaling,"AKT1, AKT, AKT3",exact_primary_name,1924
+DRUG_0f60a8be122b7540,Ulixertinib,11719003,ERK MAPK signaling,"ERK1, ERK2",exact_primary_name,1908 | 2047
+DRUG_0eb0666e2ad365ec,AZD1332,49831044,RTK signaling,"NTRK1, NTRK2, NTRK3",exact_primary_name,1463
+DRUG_b0991fb88b3811ad,MN-64,2802462,WNT signaling,"TNKS1, TNKS2",exact_primary_name,1854
+DRUG_0a3f11b7c7ded67f,TW-37,11455910,Apoptosis regulation,"BCL2, BCL-XL, MCL1",exact_primary_name,1149
+DRUG_cd3d5f9a84ef65b8,Tretinoin,444795,Other,Retinoic acid,exact_primary_name,1009
+DRUG_eeb290335beac10c,150412,GDSC_150412,Unclassified,,exact_primary_name,1836
+DRUG_0983fcf28a4638ac,AZD8186,52913813,PI3K/MTOR signaling,"PI3Kalpha, PI3Kbeta | PI3Kbeta, PI3Kdelta",exact_primary_name,1444 | 1918
+DRUG_fa672015de9522b8,AMG-319,68947304,PI3K/MTOR signaling,PI3K (beta sparing),exact_primary_name,2045
+DRUG_f03edcebae747884,Bicalutamide,2375,Hormone-related,AR,exact_primary_name,150 | 1502
+DRUG_43b473fe234d24bc,Crizotinib,11626560,RTK signaling,"MET, ALK, ROS1",exact_primary_name,1083 | 37
+DRUG_60ec438a1797f5be,Savolitinib,68289010,RTK signaling,MET,exact_primary_name,1936
+DRUG_59daf09c00d859c6,BMS-754807,24785538,Unmapped,"IGF1R, IR",ambiguous_pathway,184 | 2171
+DRUG_3fb33de09c832152,Venetoclax,49846579,Apoptosis regulation,BCL2,exact_primary_name,1909
+DRUG_af27111cd0a5a3eb,Navitoclax,24978538,Apoptosis regulation,"BCL2, BCL-XL, BCL-W",exact_primary_name,1011
+DRUG_f194b19c7a463e2d,Motesanib,11667893,RTK signaling,"VEGFR, RET, KIT, PDGFR",exact_primary_name,1029
+DRUG_2d9020ec630130f1,Linsitinib,11640390,IGF1R signaling,IGF1R,exact_primary_name,1510 | 185
+DRUG_b47cc2fcda760cd2,Veliparib,11960529,Genome integrity,"PARP1, PARP2",exact_primary_name,1018
+DRUG_b828c840e32f30ea,Fulvestrant,104741,Hormone-related,ESR | ESR1,exact_primary_name,1200 | 1414 | 1816
+DRUG_48866c120d68edbd,Lestaurtinib,126565,"Other, kinases","FLT3, JAK2, NTRK1, NTRK2, NTRK3",exact_primary_name,1024
+DRUG_d728e18e9fa919b9,CPI-637,121271792,Chromatin histone methylation,EP300,exact_primary_name,2158
+DRUG_c80742867a307a93,AZD6738,54761306,Genome integrity,ATR,exact_primary_name,1394 | 1917
+DRUG_a89cffc627ce2c2d,Romidepsin,5352062,Chromatin histone acetylation,"HDAC1, HDAC2, HDAC3, HDAC8",exact_primary_name,1817
+DRUG_878e7be8453500e9,GDC0810,56941241,Hormone-related,"ESR1, ESR2",exact_primary_name,1925
+DRUG_d65bc222e3924ae9,Tamoxifen,2733526,Hormone-related,ESR1,exact_primary_name,1199
+DRUG_d546c83834800a2f,WZ4003,72200024,"Other, kinases","NUAK1, NUAK2",exact_primary_name,1614
+DRUG_1e44476910e5f953,MIRA-1,227681,p53 pathway,TP53,exact_primary_name,1931
+DRUG_f9fbb8b692387737,Topotecan,60700,DNA replication,TOP1,exact_primary_name,1808
+DRUG_e9469b35d0fa832e,Camptothecin,24360,DNA replication,TOP1,exact_primary_name,1003
+DRUG_d37be8791e7583a7,Vinblastine,13342,Mitosis,Microtubule destabiliser,exact_primary_name,1004
+DRUG_6fa6170b3452cf8e,Vinorelbine,5311497,Mitosis,Microtubule destabiliser,exact_primary_name,140 | 2048
+DRUG_c203ba138fcf3bbd,BI-2536,11364421,Cell cycle,"PLK1, PLK2, PLK3",exact_primary_name,1086 | 60
+DRUG_7b0d66e7126c74ff,GSK2801,73010930,Chromatin other,,exact_primary_name,1580
+DRUG_26afd4aa3804c410,PLX-4720,24180719,ERK MAPK signaling,BRAF,exact_primary_name,1036 | 1371
+DRUG_098b73fa3bff0c21,GSK343,71268957,Chromatin histone methylation,EZH2,exact_primary_name,1627 | 2037
+DRUG_65bae478e64c81bf,PD173074,1401,RTK signaling,"FGFR1, FGFR2, FGFR3",exact_primary_name,1049
+DRUG_89693877647f5965,I-BET-762,46943432,Chromatin other,"BRD2, BRD3, BRD4",exact_primary_name,1624 | 275
+DRUG_526519d0e037f080,Luminespib,135539077,Protein stability and degradation,HSP90,exact_primary_name,1559 | 194
+DRUG_590fb4c39189ac4d,Bromosporine,72943187,Chromatin other,"CECR2, BRD2, BRD4, BRD9",exact_primary_name,1581
+DRUG_a846ebcbd8aa560f,JNK Inhibitor VIII,11624601,JNK and p38 signaling,JNK,exact_primary_name,1043
+DRUG_775856982a769162,SN-38,104842,DNA replication,TOP1,exact_primary_name,1490 | 1494
+DRUG_fb515519f2684933,Irinotecan,60838,DNA replication,TOP1,exact_primary_name,1088
+DRUG_51d674d0f182545a,CCT-018159,984170,Protein stability and degradation,HSP90,exact_primary_name,1170
+DRUG_3f137b6bc98d7b67,GSK1904529A,25124816,Unmapped,"IGF1R, IR",ambiguous_pathway,1093 | 202
+DRUG_a09be13510a4a584,PF-4708671,51371303,PI3K/MTOR signaling,S6K1,exact_primary_name,1129
+DRUG_63fecf9e5f7fe133,Dinaciclib,46926350,Cell cycle,"CDK1, CDK2, CDK5, CDK9",exact_primary_name,1180
+DRUG_fd1ec094b38d927f,GSK269962A,16095342,Cytoskeleton,"ROCK1, ROCK2",exact_primary_name,1192 | 127
+DRUG_16be5a5727cc553c,I-BRD9,91668541,Chromatin other,BRD9,exact_primary_name,1928
+DRUG_a83ba8a661a6bbff,Ribociclib,44631912,Cell cycle,"CDK4, CDK6",exact_primary_name,1632
+DRUG_24a125eecf029bff,Afatinib,10184653,EGFR signaling,"EGFR, ERBB2",exact_primary_name,1032 | 1377
+DRUG_02e820bddfc88a61,ABT-737,11228183,Apoptosis regulation,"BCL2, BCL-XL,  BCL-W, BCL-B, BFL1",exact_primary_name,1910
+DRUG_05728125d733ccb5,1818,GDSC_1818,Unmapped,,unmapped,
+DRUG_3dcb7841e4af20b3,SB590885,135421339,ERK MAPK signaling,BRAF,exact_primary_name,1061
+DRUG_b96f1c53e0906b64,Dacarbazine,135398738,Other,CP11A,exact_primary_name,1815
+DRUG_1b39b9d1f7c63592,GSK626616AC,GSK626616AC,"Other, kinases",DYRK1A,exact_primary_name,1779
+DRUG_585572f371657c1c,Methotrexate,126941,DNA replication,Antimetabolite,exact_primary_name,1008
+DRUG_bff261fd6c49baa7,Elesclomol,300471,Protein stability and degradation,HSP90,exact_primary_name,1031
+DRUG_516c31050db245af,Sapitinib,11488320,EGFR signaling,"EGFR, ERBB2, ERBB3",exact_primary_name,1549
+DRUG_2fc5c5b9c5757a12,615590,GDSC_615590,Unclassified,,exact_primary_name,1839
+DRUG_714d8abb0e50edc4,Sorafenib,216239,Unmapped,"PDGFR, KIT, VEGFR, RAF",ambiguous_pathway,1085 | 30
+DRUG_647e0d96822fd2d4,AZD2014,25262792,PI3K/MTOR signaling,"mTORC1, mTORC2",exact_primary_name,1441
+DRUG_d62786d59ecebb14,Axitinib,6450551,RTK signaling,"PDGFR, KIT, VEGFR",exact_primary_name,1021
+DRUG_20e36bb0b1acf4c5,AZD5582,49847690,Unmapped,"IAP | XIAP, cIAP",ambiguous_pathway,1427 | 1617
+DRUG_cdce00035d819254,LCL161,24737642,Apoptosis regulation,"XIAP, IAP1, IAP2 | XIAP, cIAP1, cIAP2",exact_primary_name,1557 | 439
+DRUG_f66e33e58af14f6c,Rucaparib,9931954,Genome integrity,"PARP1, PARP2",exact_primary_name,1175
+DRUG_b8fead3cd682efd2,VE-822,59472121,Genome integrity,ATR,exact_primary_name,1613
+DRUG_52596839b57f1a9b,Gallibiscoquinazole,353472,Unclassified,,exact_primary_name,1830
+DRUG_791da32404f01379,GNE-317,70676303,PI3K/MTOR signaling,PI3Kalpha,exact_primary_name,1926
+DRUG_07f4ab32053ef6fb,Rapamycin,5284616,PI3K/MTOR signaling,MTORC1,exact_primary_name,1084 | 3
+DRUG_68a684c2a344e27c,Temsirolimus,6918289,PI3K/MTOR signaling,MTOR,exact_primary_name,1016
+DRUG_203863efec413882,PRIMA-1MET,52918385,p53 pathway,TP53 activation,exact_primary_name,1131
+DRUG_6a3e20c83e81c95b,Sepantronium bromide,11178236,Apoptosis regulation,BIRC5,exact_primary_name,1941 | 268
+DRUG_2751324aa47a14ad,GSK2256098C,GSK2256098C,Cytoskeleton,FAK1,exact_primary_name,1776
+DRUG_75b4deb9c94c8444,Mycophenolic acid,446541,Unclassified,,exact_primary_name,2055
+DRUG_01c418bc5a1ca270,Obatoclax Mesylate,16681698,Apoptosis regulation,"BCL2, BCL-XL, BCL-W, MCL1",exact_primary_name,1068 | 182
+DRUG_bf51bfce321f9215,Podophyllotoxin bromide,234820,Unclassified,,exact_primary_name,1825
+DRUG_5ccc91edd0386756,Teniposide,452548,DNA replication,,exact_primary_name,1809
+DRUG_c6fdcf14c3c8573b,Piperlongumine,637858,Other,Induces reactive oxygen species,exact_primary_name,1243
+DRUG_223b3001723b7951,AZD4547,51039095,RTK signaling,"FGFR1, FGFR2, FGFR3 | FGRF1, FGFR2, FGFR3",exact_primary_name,1135 | 1497 | 1786
+DRUG_bfc5d84d93fe7cb7,Refametinib,44182295,ERK MAPK signaling,"MEK1, MEK2",exact_primary_name,1014 | 1526
+DRUG_30a96a6029a0fb1f,743380,GDSC_743380,Unclassified,,exact_primary_name,1834
+DRUG_921e8c8807fd807f,Bosutinib,5328940,"Other, kinases","SRC, ABL, TEC",exact_primary_name,1019
+DRUG_53dd78550fcdd62d,Alisertib,24771867,Mitosis,AURKA,exact_primary_name,1051 | 431
+DRUG_64242454ac699c91,RVX-208,135564749,Chromatin other,BRD4,exact_primary_name,1625
+DRUG_97186781b43c74e0,UNC0638,46224516,Chromatin histone methylation,"G9A, GLP | G9a and GLP methyltransferases",exact_primary_name,1236 | 2038 | 245
+DRUG_6568d42746872207,ZM447439,9914412,Mitosis,"AURKA, AURKB",exact_primary_name,1050
+DRUG_aeda1bbeff6cc937,Foretinib,42642645,RTK signaling,"MET, KDR, TIE2, VEGFR3/FLT4, RON, PDGFR, FGFR1, EGFR",exact_primary_name,2040 | 308
+DRUG_0ce58e2ed33eed0f,Cediranib,9933475,RTK signaling,"VEGFR, FLT1, FLT2, FLT3, FLT4, KIT, PDGFRB",exact_primary_name,1922
+DRUG_06859abecc274087,OF-1,35397514,Chromatin histone acetylation,"BRPF1B, BRPF2",exact_primary_name,1853
+DRUG_9826323008aa320a,Dihydrorotenone,243725,Unclassified,,exact_primary_name,1827
+DRUG_8f589a19ebed667a,A-366,76285486,Chromatin histone methylation,"EHMT1, EHMT2",exact_primary_name,2157
+DRUG_f77980c83a0b786b,LMP744,397888,DNA replication,TOP1,exact_primary_name,1843
+DRUG_8e8e51979206be3c,UNC0379,78357767,Chromatin histone methylation,SETD8,exact_primary_name,2159
+DRUG_d3cd41e66be72a4a,Gefitinib,123631,EGFR signaling,EGFR,exact_primary_name,1010
+DRUG_8686605c55c78c07,AZD3759,78209992,EGFR signaling,EGFR,exact_primary_name,1915
+DRUG_bf4f74ede54fad94,AZD8055,25262965,PI3K/MTOR signaling,"MTORC1, MTORC2",exact_primary_name,1059
+DRUG_c6c7eaf6c881dce6,WIKI4,2984337,WNT signaling,"TNKS1, TNKS2",exact_primary_name,1940
+DRUG_8a766dbe95bc6fd3,YK-4-279,44632017,Other,RNA helicase A,exact_primary_name,1239
+DRUG_142ae437e5fd7a03,SGC-CBP30,72201027,Chromatin histone acetylation,"EP300, CBP",exact_primary_name,1582
+DRUG_33b2adb670ebc7c7,PCI-34051,24753719,Chromatin histone acetylation,"HDAC8, HDAC6, HDAC1",exact_primary_name,1621
+DRUG_0fb27379872c5411,ICL-SIRT078,45168044,Other,SIR2,exact_primary_name,2011
+DRUG_167a045224bf633e,776928,GDSC_776928,Unclassified,,exact_primary_name,1844
+DRUG_5e691ee01cbeed41,Epirubicin,41867,DNA replication,Anthracycline,exact_primary_name,1511
+DRUG_b829c94a062a227a,OSI-027,135398516,PI3K/MTOR signaling,"MTORC1, MTORC2",exact_primary_name,1594 | 299
+DRUG_940545c42874fa98,720427,GDSC_720427,Unclassified,,exact_primary_name,1828
+DRUG_1725752ef017a2fe,PFI-1,71271629,Chromatin other,BRD4,exact_primary_name,1219 | 2173
+DRUG_75bc7fb096d2b340,Nelarabine,3011155,DNA replication,,exact_primary_name,1814
+DRUG_1fe82cee9f213655,AZD5153,118693659,Chromatin other,BRD4,exact_primary_name,1706
+DRUG_76003f2212a5de61,Lapatinib,208908,Unmapped,"EGFR, ERBB2",ambiguous_pathway,119 | 1558
+DRUG_3dfce9d8e81d3506,Pictilisib,17755052,PI3K/MTOR signaling,PI3K (class 1),exact_primary_name,1058 | 1527
+DRUG_59a003f516afdd1a,VE821,51000408,Genome integrity,ATR,exact_primary_name,2111
+DRUG_74f0fa027b20e040,Vismodegib,24776445,Other,SMO,exact_primary_name,1033
+DRUG_c244322e8f8cca44,123829,GDSC_123829,Unclassified,,exact_primary_name,1820
+DRUG_3447fd6260944701,667880,GDSC_667880,Unclassified,,exact_primary_name,1829
+DRUG_c8828e69a5ffc4a4,Bleomycin,5360373,DNA replication,dsDNA break induction,exact_primary_name,1812 | 190
+DRUG_8f47f6e57703ebb0,Bleomycin (50 uM),Bleomycin (50 uM),DNA replication,dsDNA break induction,exact_primary_name,1378
+DRUG_bbdac6b181ff5242,AZD5991,131634760,Apoptosis regulation,MCL1,exact_primary_name,1720
+DRUG_b7a8a0c5c2be8740,Dactinomycin,457193,Other,RNA polymerase,exact_primary_name,1811 | 1911
+DRUG_2fe786190386fa1b,Wnt-C59,57519544,WNT signaling,PORCN,exact_primary_name,1622 | 574
+DRUG_ffa71acb17a3e8c1,LGK974,46926973,WNT signaling,PORCN,exact_primary_name,1598 | 573
+DRUG_f48386cf43011174,AZD6482,44137675,PI3K/MTOR signaling,PI3Kbeta | PIK3CB,exact_primary_name,1066 | 156 | 2169
+DRUG_e152d8ff0a4eabdc,AZ6102,135905416,WNT signaling,"TNKS1, TNKS2",exact_primary_name,2109
+DRUG_9e687e56737ff4c6,BMS-536924,135440466,IGF1R signaling,"IGF1R, IR",exact_primary_name,1091 | 62
+DRUG_bab8ca1932208002,Tozasertib,5494449,Mitosis,"AURKA, AURKB, AURKC, others",exact_primary_name,1096 | 32
+DRUG_5b0c8f4d923fae12,AZ960,25099184,"Other, kinases","JAK2, JAK3",exact_primary_name,1250
+DRUG_dd5665cc5964861a,Sabutoclax,46236925,Apoptosis regulation,"BCL2,  BCL-XL,  BFL1, MCL1",exact_primary_name,1849
+DRUG_91ebfd820740c2dc,Doramapimod,156422,JNK and p38 signaling,"p38, JNK2",exact_primary_name,1042
+DRUG_a524734700f95e37,765771,GDSC_765771,Unclassified,,exact_primary_name,1821
+DRUG_5850fea78e19e1e4,IWP-2,2155128,WNT signaling,PORCN,exact_primary_name,1576
+DRUG_865b067b994c1efd,BMS-345541,9926054,Unmapped,"IKK-1, IKK-2 | IKK1, IKK2",ambiguous_pathway,1249 | 203
+DRUG_5a4fff38d281ecea,SB505124,9858940,RTK signaling,"TGFBR1, ACVR1B, ACVR1C",exact_primary_name,1194 | 476
+DRUG_c619cf167ba6763c,AGI-5198,56645356,Metabolism,IDH1 (R132H),exact_primary_name,1913
+DRUG_7938ccd3b1a1dba3,Nilotinib,644241,ABL signaling,ABL,exact_primary_name,1013
+DRUG_7d09ff7b4c8ac1eb,ML323,60167849,Protein stability and degradation,"USP1, UAF1",exact_primary_name,1629
+DRUG_10fe29423bc62ea8,CHIR-99021,9956119,WNT signaling,"GSK3A, GSK3B",exact_primary_name,1241 | 154 | 2175
+DRUG_467d61a43f1bff7b,VX-11e,11634725,ERK MAPK signaling,ERK2,exact_primary_name,2096 | 262
+DRUG_a0aaacac6ae6d193,MIM1,135691163,Apoptosis regulation,MCL-1 | MCL1,exact_primary_name,1996 | 446
+DRUG_9b6b2d96c1b145ca,Taselisib,51001932,PI3K/MTOR signaling,PI3K (beta sparing),exact_primary_name,1561
+DRUG_44743e921599b1b3,Alpelisib,56649450,PI3K/MTOR signaling,PI3Kalpha,exact_primary_name,1560
+DRUG_fd8926639e328dcd,Dasatinib,3062316,Unmapped,"ABL, SRC, Ephrins, PDGFR, KIT",ambiguous_pathway,1079 | 51
+DRUG_651ecc70ce060187,AZD5438,16747683,Cell cycle,CDK2,exact_primary_name,1401
+DRUG_2a7106e86ae86672,GSK2830371,70983932,Other,WIP1,exact_primary_name,2359
+DRUG_82504f4137342b49,729189,GDSC_729189,Unclassified,,exact_primary_name,1832
+DRUG_d398c4893b3a70ad,Leflunomide,3899,DNA replication,Pyrimidine synthesis inhibitor,exact_primary_name,1578
+DRUG_fcac0e16286ae89f,OTX015,9936746,Chromatin other,"BRD2, BRD3, BRD4",exact_primary_name,1626
+DRUG_cd5fac9146dd3637,JQ-1,46907787,Chromatin other,"BRD2, BRD3, BRD4, BRDT",exact_primary_name,1218 | 163 | 2172
+DRUG_38dc1d64837f2449,EHT-1864,9938202,Cytoskeleton,"RAC1, RAC2, RAC3",exact_primary_name,1069
+DRUG_0d42e88dbe065487,GSK-LSD1-2HCl,91826516,Chromatin histone methylation,LSD1,exact_primary_name,2154
+DRUG_263adca13a819f07,GSK2110183B,46843056,PI3K/MTOR signaling,"AKT1, AKT2, AKT3",exact_primary_name,1778
+DRUG_31d8e48aa9e90f8a,Dactolisib,11977753,PI3K/MTOR signaling,"PI3K (class 1), MTORC1, MTORC2",exact_primary_name,1057
+DRUG_58934d5d4539ed7d,GSK2606414,53469448,Metabolism,PERK,exact_primary_name,1618
+DRUG_51e08f194fa1ffba,MK-8776,16224745,Cell cycle,"CHEK1, CHEK2, CDK2",exact_primary_name,2046
+DRUG_40fe0cd31cb6b69f,SB216763,176158,WNT signaling,"GSK3A, GSK3B",exact_primary_name,1025
+DRUG_97d8a4384bac444c,GW441756,9943465,RTK signaling,NTRK1,exact_primary_name,1023
+DRUG_fd49eb916d5d1345,BDILV000379a,BDILV000379a,Chromatin histone acetylation,"BAZ2A, BAZ2B",exact_primary_name,1586
+DRUG_39a2d9f0b845c954,Selumetinib,10127622,ERK MAPK signaling,"MEK1, MEK2",exact_primary_name,1062 | 1498 | 1736
+DRUG_b918f4125fc0eb63,Uprosertib,51042438,PI3K/MTOR signaling,"AKT1, AKT2, AKT3",exact_primary_name,1553 | 2106
+DRUG_144f789cc613fa6c,Afuresertib,46843057,PI3K/MTOR signaling,"AKT1, AKT2, AKT3",exact_primary_name,1912
+DRUG_38c8e10045a62798,Talazoparib,135565082,Genome integrity,"PARP1, PARP2",exact_primary_name,1259
+DRUG_c285d17579b0442a,Temozolomide,5394,DNA replication,DNA alkylating agent,exact_primary_name,1375
+DRUG_316e8ced7e30b283,AGK-2,2130404,Chromatin histone acetylation,"BAZ2A, BAZ2B",exact_primary_name,2039
+DRUG_8200f8bebbabbc8d,Ruxolitinib,25126798,"Other, kinases","JAK1, JAK2",exact_primary_name,1507 | 206
+DRUG_2c698a8f666eae6c,Remodelin,44442376,Unclassified,,exact_primary_name,2057
+DRUG_3c82164edee417de,Cisplatin,5702198,DNA replication,DNA crosslinker,exact_primary_name,1005 | 1496
+DRUG_aae0ab0ae404760e,BEN,2332,Unclassified,,exact_primary_name,1847
+DRUG_0b3549219c201c87,Avagacestat,46883536,Other,"Amyloid beta20, Amyloid beta40",exact_primary_name,1072 | 205
+DRUG_2635b93b4283339b,AZD7762,11152667,Cell cycle,"CHEK1, CHEK2",exact_primary_name,1022 | 1402
+DRUG_440c5ef2e9a0121c,Niraparib,24958200,Genome integrity,"PARP1, PARP2",exact_primary_name,1177
+DRUG_c5dae454b8d3575a,PRT062607,44462758,"Other, kinases",SYK,exact_primary_name,1631
+DRUG_356f6d42a0d53aff,Capivasertib,25227436,PI3K/MTOR signaling,AKT,exact_primary_name,1136
+DRUG_eea01f44a6dfd851,MK-2206,24964624,PI3K/MTOR signaling,"AKT1, AKT2",exact_primary_name,1053
+DRUG_9d3da9751f21ffe5,Mirin,1206243,Genome integrity,MRE11,exact_primary_name,1048
+DRUG_384738ac0ce0641d,AZD1208,58423153,"Other, kinases","PIM1, PIM2, PIM3",exact_primary_name,1449
+DRUG_997a2d684712ad4e,AT13148,24905401,PI3K/MTOR signaling,AKT1,exact_primary_name,2170
+DRUG_e5ec332500f1e151,Pyridostatin,25227847,DNA replication,G-quadruplex stabiliser,exact_primary_name,2044
+DRUG_51b256c07b419274,WEHI-539,71297207,Apoptosis regulation,BCL-XL,exact_primary_name,1997
+DRUG_e0901bf4c8e07d42,50869,GDSC_50869,Unclassified,,exact_primary_name,1826
+DRUG_ed67e2baf4dd7e03,Pevonedistat,16720766,Other,NAE,exact_primary_name,1529
+DRUG_c4218fe51fa1e547,glutathione,124886,Other,anti-oxidant proteins,exact_primary_name,2439
+DRUG_9c7bd6e4a2ecf347,Buparlisib,16654980,PI3K/MTOR signaling,"PI3Kalpha, PI3Kdelta, PI3Kbeta, PI3Kgamma",exact_primary_name,1873
+DRUG_55e5b8a492256dcf,Lenalidomide,216326,Protein stability and degradation,CRBN,exact_primary_name,1020
+DRUG_99a44ff490e6570a,Entinostat,4261,Chromatin histone acetylation,"HDAC1, HDAC3",exact_primary_name,1593 | 88
+DRUG_4b79c8bf8462b9e4,Gemcitabine,60750,DNA replication,Pyrimidine antimetabolite,exact_primary_name,1190 | 135 | 1393
+DRUG_5e34fd85e119e4a3,Cytarabine,6253,Other,Antimetabolite,exact_primary_name,1006
+DRUG_ce4aa2d92f243071,Fludarabine,657237,DNA replication,Antimetabolite,exact_primary_name,1813
+DRUG_5f0018242de3fbd2,NVP-ADW742,9825149,IGF1R signaling,IGF1R,exact_primary_name,1932
+DRUG_1254cff8ff33160a,PFI-3,78243717,Chromatin other,"PB1, SMARCA4, SMARCA2 | Polybromo 1, SMARCA4, SMARCA2",exact_primary_name,1530 | 1620
+DRUG_452ba28f8c5d5ded,Daporinad,6914657,Metabolism,NAMPT,exact_primary_name,1248
+DRUG_d4030381944ba4b0,Vorinostat,5311,Chromatin histone acetylation,"HDAC inhibitor Class I, IIa, IIb, IV",exact_primary_name,1012
+DRUG_513943ac5c305c20,GSK591,117072552,Chromatin histone methylation,PMRT5,exact_primary_name,2110
+DRUG_486c39116b572721,BX-795,10077147,"Other, kinases","TBK1, PDK1 (PDPK1), IKK, AURKB, AURKC",exact_primary_name,1037
+DRUG_c23cf143e9c45290,PD-0325901,9826528,ERK MAPK signaling,"MEK1, MEK2",exact_primary_name,1060
+DRUG_66729909f40c3333,SCH772984,24866313,ERK MAPK signaling,"ERK1, ERK2",exact_primary_name,1564
+DRUG_6454f1db6f8fe047,AGI-6780,71299339,Metabolism,IDH2 R140Q mutant | IDH2(R140Q),exact_primary_name,1634 | 562
+DRUG_f77cee625cf282a7,Telomerase Inhibitor IX,10385095,Genome integrity,Telomerase,exact_primary_name,1930
+DRUG_8d7712335ceacd00,GSK2578215A,68107965,"Other, kinases",LRRK2,exact_primary_name,1927
+DRUG_f7721c4808f83778,Oxaliplatin,9887053,DNA replication,DNA alkylating agent,exact_primary_name,1089 | 1806
+DRUG_344daf2877fb2af7,alpha-lipoic acid,864,Metabolism,Metabolism,exact_primary_name,2498
+DRUG_a7b76a219b05dbfe,IOX2,54685215,Other,EGLN1,exact_primary_name,1230 | 2174
+DRUG_74dac09b4f56ae0d,UMI-77,992586,Apoptosis regulation,MCL1,exact_primary_name,1939
+DRUG_0801bc360fb1d4dc,Olaparib,23725625,Genome integrity,"PARP1, PARP2",exact_primary_name,1017 | 1495
+DRUG_7705dff4186f3943,CCT007093,2314623,Cell cycle,PPM1D,exact_primary_name,1067
+DRUG_7b1aa93d5955bd68,RO-3306,135400873,Cell cycle,CDK1,exact_primary_name,1052
+DRUG_97394be5e75d4174,Wee1 Inhibitor,10384072,Cell cycle,"WEE1, CHEK1",exact_primary_name,1046
+DRUG_bfe8702a43dd9780,L-Oxonoreleagnine,87371,Unclassified,,exact_primary_name,1831
+DRUG_48d865b5a18a0a80,Mitoxantrone,4212,DNA replication,TOP2,exact_primary_name,1810
+DRUG_5596f666414d92b5,Zoledronate,68740,Other, ,exact_primary_name,1802
+DRUG_c1febe65424a8d1e,Cyclophosphamide,2907,DNA replication,Alkylating agent,exact_primary_name,1512
+DRUG_94531f3b6140bfe6,1807,GDSC_1807,Unmapped,,unmapped,
+DRUG_38e62f91f7de5fa8,5-Fluorouracil,3385,Other,Antimetabolite (DNA & RNA),exact_primary_name,1073 | 179
+DRUG_e4a2686a497fad8c,741909,GDSC_741909,Unclassified,,exact_primary_name,1833
+DRUG_b6314ed709e994d9,KU-55933,5278396,Genome integrity,ATM,exact_primary_name,1030
+DRUG_64ece41849167aaf,NU7441,11327430,Genome integrity,DNAPK,exact_primary_name,1038
+DRUG_1f8aa1daa66a8fce,XAV-939,135418940,WNT signaling,"TNKS1, TNKS2",exact_primary_name,1268
+DRUG_630074c3d537e9c1,LJI308,118704762,PI3K/MTOR signaling,"RSK2, RSK1, RSK3",exact_primary_name,2107
+DRUG_cbc84a08edac30d5,123138,GDSC_123138,Unclassified,,exact_primary_name,1824
+DRUG_e4bd38c2c1d8f808,LY2109761,11655119,Other,TGFB1,exact_primary_name,1852
+DRUG_48fd03dfa7d23cb8,GSK-LSD1,71522234,Chromatin histone methylation,KDM1,exact_primary_name,1583
+DRUG_7938e8477ad31ef0,Serdemetan,11609586,p53 pathway,MDM2,exact_primary_name,1133
+DRUG_6a5a4fbbc66d48df,Entospletinib,59473233,"Other, kinases",SYK,exact_primary_name,1630
