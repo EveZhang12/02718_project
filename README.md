@@ -357,7 +357,7 @@ The following macro RMSE values use the same drug panels within each evaluation 
 | CTRPv2 held-out shared cells | 1.8182 | 1.6682 | 1.6066 +/- 0.0055 | 1.6297 +/- 0.0072 | 1.6740 +/- 0.0184 |
 | CTRPv2 naturally new cells | 1.8752 | 1.7665 | 1.6737 +/- 0.0013 | 1.7126 +/- 0.0081 | 1.7798 +/- 0.0195 |
 
-XGBoost, MLP, and GNN values are mean +/- sample SD across three seeds; drug-mean and Ridge are deterministic single fits. XGBoost has the lowest mean macro RMSE in all three groups. The GNN improves on Ridge internally, but has higher mean macro RMSE than Ridge in both external groups. RMSE ordering is descriptive and does not establish every pairwise difference. The [model comparison](reports/model_comparison/README.md) also reports Spearman, the observed ordering, and uncertainty interpretation.
+XGBoost, MLP, and GNN values are mean +/- sample SD across three seeds; drug-mean and Ridge are deterministic single fits. XGBoost has the lowest mean macro RMSE in all three groups. The GNN improves on Ridge internally, but has higher mean macro RMSE than Ridge in both external groups. RMSE ordering is descriptive and does not establish every pairwise difference. The [model comparison](reports/model_comparison/README.md) also reports Spearman, the observed ordering.
 
 ![Macro RMSE comparison across the completed models](reports/model_comparison/macro_rmse_comparison.png)
 
