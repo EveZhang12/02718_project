@@ -1,0 +1,35 @@
+{
+  "selection_seed": 718,
+  "training_seeds": [
+    608,
+    718,
+    828
+  ],
+  "learning_rate": 0.001,
+  "dropout": 0.1,
+  "expression_encoder": [
+    5000,
+    256,
+    128
+  ],
+  "drug_encoder": [
+    2048,
+    256,
+    128
+  ],
+  "prediction_head": [
+    256,
+    128,
+    1
+  ],
+  "batch_size": 256,
+  "max_epochs": 200,
+  "patience": 20,
+  "optimizer": "AdamW",
+  "weight_decay": 0.0001,
+  "selection_metric": "overall GDSC2 validation RMSE",
+  "refit_train_plus_validation": false,
+  "torch_version": "2.5.1+cpu",
+  "device": "cpu",
+  "cpu_threads": 8
+}
