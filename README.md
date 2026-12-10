@@ -114,7 +114,7 @@ For each drug, we calculate the mean of its **GDSC2 training log IC50 values** a
 | CTRPv2 held-out shared cells | 65 | 4,985 | 1.818 | 1.640 to 2.022 |
 | CTRPv2 naturally new cells | 71 | 10,889 | 1.875 | 1.686 to 2.085 |
 
-Results come from [drug_mean_summary.csv](reports/drug_mean_summary.csv). **Macro RMSE** is the equally weighted mean of per-drug RMSE values; lower is better. The confidence intervals use 5,000 bootstrap resamples of the eligible drugs with seed 718 and describe uncertainty across drugs for this fixed baseline.
+Results come from [drug_mean_summary.csv](reports/drug_mean_summary.csv). Training means and individual predictions are provided with a [short file guide](reports/drug_mean/README.md). **Macro RMSE** is the equally weighted mean of per-drug RMSE values; lower is better. The confidence intervals use 5,000 bootstrap resamples of the eligible drugs with seed 718 and describe uncertainty across drugs for this fixed baseline.
 
 This establishes the reference for improvement beyond average drug response. External errors are higher, although the three reporting panels contain different drugs and cells; direct screen comparisons will use matched pairs.
 
@@ -123,8 +123,6 @@ This establishes the reference for improvement beyond average drug response. Ext
 All four models will use the full preprocessed GDSC2 training set: **35,095 responses across 246 drugs**. The **134 drugs** in the internal-test results are the scoring panel, not the training set.
 
 A drug enters a primary scoring panel only if it has **at least 50 training cells and 30 cells in that evaluation group**. The training threshold ensures some data support for learning that drug's response. The evaluation threshold reduces unstable per-drug estimates from very small samples, especially because macro averaging gives every drug equal weight. For example, a drug with 80 training cells and 20 test cells remains in training but is omitted from the internal-test summary.
-
-Eligibility is determined separately for each evaluation group using cell counts, independently of prediction performance. A drug can qualify for internal testing but not an external panel. All four models will use the same eligible drugs within each group for fair comparison.
 
 ## Planned analyses
 
@@ -145,7 +143,9 @@ Eligibility is determined separately for each evaluation group using cell counts
 | [scripts/drug_mean_baseline.py](scripts/drug_mean_baseline.py) | Calculates training-only drug means and evaluates the three test groups with per-drug RMSE and bootstrap confidence intervals |
 | [reports/drug_mean_summary.csv](reports/drug_mean_summary.csv) | Drug-mean macro RMSE, confidence intervals, and scored panel sizes |
 | [reports/drug_mean_per_drug.csv](reports/drug_mean_per_drug.csv) | Per-drug RMSE, cell counts, and reporting eligibility for each evaluation group |
-| `runs/drug_mean/` | Local training means and row-level predictions; excluded from Git |
+| [reports/drug_mean/README.md](reports/drug_mean/README.md) | Short explanation of the training-means and individual-prediction CSV files |
+| [reports/drug_mean/training_means.csv](reports/drug_mean/training_means.csv) | Training-only mean log IC50 and training cell count for each of the 246 drugs |
+| [reports/drug_mean/predictions.csv](reports/drug_mean/predictions.csv) | Observed and predicted responses for all 28,080 primary evaluation pairs, before reporting filters |
 | [docs/data.md](docs/data.md) | Detailed data source, group definitions, column meanings, and feature layout |
 | [reports/data_summary.csv](reports/data_summary.csv) | Dataset sizes, target quartiles, missing-value counts, and duplicate-pair counts |
 | [reports/train_response_distribution.png](reports/train_response_distribution.png) | Histogram of the GDSC2 training log IC50 target |
