@@ -31,7 +31,12 @@ GDSC2 training, validation, and test sets contain different cell identities. Tra
 | Held-out shared cells | GDSC2 test cells measured in CTRPv2; main evaluation of cross-screen transfer |
 | Naturally new cells | Cells absent from the available GDSC2 source table; main evaluation on another screen and new cell identities |
 
-The two primary external groups use drugs represented in GDSC2 training. Held-out shared cells do not necessarily have the same measured drugs in both screens; identical combinations are examined in the matched-pair analysis.
+Both groups contain cell lines whose responses were not used for model training. The difference is whether those cells are represented in the available GDSC2 data.
+
+- **Held-out shared cells** appear in both the GDSC2 test set and CTRPv2. They were deliberately held out during training, allowing us to evaluate predictions for the same cell identities across two response screens.
+- **Naturally new cells** appear in CTRPv2 but are absent from the available GDSC2 source table. They test transfer to another screen and to cell identities outside the GDSC2 source cohort.
+
+BUT: *Shared cells do not necessarily have the same drugs measured in both screens. The matched-pair analysis further restricts the comparison to identical cell-drug combinations.*
 
 ## Data exploration results
 
