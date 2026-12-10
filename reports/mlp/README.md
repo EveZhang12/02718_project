@@ -100,7 +100,7 @@ The main results average each seed's metrics and report sample standard deviatio
 
 `rmse_change` is **MLP minus reference RMSE**, averaged over paired eligible drugs. Negative values favor the MLP. Confidence intervals resample paired drug differences. Drug-mean and Ridge are fixed references; each MLP seed is compared against the XGBoost model with the corresponding seed.
 
-The full MLP uses both expression and fingerprints. Retrained drug-only and shuffled-expression controls remain the next analyses for isolating expression contribution.
+The full MLP uses both expression and fingerprints. The completed [drug-only and shuffled-expression controls](../expression_controls/README.md) compare retrained models to assess expression contribution.
 
 ## Reproduction
 

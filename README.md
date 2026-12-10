@@ -167,7 +167,7 @@ Ridge fits a linear prediction from the 5,000 expression features and 2,048 fing
 
 Metrics use the same drug panels and macro averaging as the baseline. Ridge has lower average RMSE in all three groups. The paired drug-level bootstrap intervals for the RMSE changes are below zero in each group; values are recorded in [summary.csv](reports/ridge/summary.csv).
 
-This provides a linear benchmark using expression and drug structure. The planned drug-only controls will assess the contribution of expression beyond structure. Full tuning records, predictions, and method details are described in the [Ridge file guide](reports/ridge/README.md). The [Ridge explanation](docs/ridge.md) covers shared expression coefficients, parameter selection, and metric interpretation with examples tied to the code.
+This provides a linear benchmark using expression and drug structure. The [MLP expression controls](#expression-contribution-drug-only-and-shuffled-expression-controls) assess the contribution of expression beyond structure. Full tuning records, predictions, and method details are described in the [Ridge file guide](reports/ridge/README.md). The [Ridge explanation](docs/ridge.md) covers shared expression coefficients, parameter selection, and metric interpretation with examples tied to the code.
 
 ***The main limitation of our Ridge model is that it assumes the same gene-expression effects for every drug, preventing it from capturing drug-specific relationships between expression and response.***
 
@@ -182,7 +182,7 @@ XGBoost is the nonlinear tree-ensemble reference between the linear Ridge baseli
 - **Alongside the MLP-GNN comparison:** help distinguish gains from nonlinear modeling from gains associated with molecular graph representations.
 - **Across screens:** examine whether improvements within GDSC2 also persist in the independent CTRPv2 screen.
 
-A complex neural model does not need to win for this comparison to be useful. Comparable or better XGBoost results would show that fixed fingerprints and tree ensembles remain effective for this study cohort. Expression-specific benefit will be assessed separately with the planned drug-only and shuffled-expression controls.
+A complex neural model does not need to win for this comparison to be useful. Comparable or better XGBoost results would show that fixed fingerprints and tree ensembles remain effective for this study cohort. Expression-specific benefit is assessed with the [MLP expression controls](#expression-contribution-drug-only-and-shuffled-expression-controls).
 
 ### Model structure
 
@@ -296,7 +296,7 @@ XGBoost has lower mean macro RMSE than the fingerprint MLP in all three groups. 
 
 ![Fingerprint MLP validation curves for tuning and three-seed training](reports/mlp/validation_curves.png)
 
-Thin gray dashed vertical lines mark the best validation epochs. All results use the same count-based drug panels as the earlier models. The full model comparison does not isolate expression contribution; that question will be assessed with retrained drug-only and shuffled-expression controls. The completed GNN comparison uses the same expression-encoder and prediction-head architectures while replacing the fingerprint drug encoder with a molecular graph encoder. Each model learns its own weights.
+Thin gray dashed vertical lines mark the best validation epochs. All results use the same count-based drug panels as the earlier models. The retrained drug-only and shuffled-expression controls below assess expression contribution. The completed GNN comparison uses the same expression-encoder and prediction-head architectures while replacing the fingerprint drug encoder with a molecular graph encoder. Each model learns its own weights.
 
 ## Molecular GNN results
 
@@ -361,11 +361,41 @@ XGBoost, MLP, and GNN values are mean +/- sample SD across three seeds; drug-mea
 
 ![Macro RMSE comparison across the completed models](reports/model_comparison/macro_rmse_comparison.png)
 
-Error bars show seed SD for the three stochastic models. The complete values are in [model comparison summary.csv](reports/model_comparison/summary.csv). Drug-only and shuffled-expression controls, drug-class analysis, and matched cross-screen pairs remain the next analyses.
+Error bars show seed SD for the three stochastic models. The complete values are in [model comparison summary.csv](reports/model_comparison/summary.csv). Expression-control results follow below. Drug-class analysis and matched cross-screen pairs remain the next analyses.
 
-## Planned analyses
+## Expression contribution: drug-only and shuffled-expression controls
 
-- **Expression contribution:** compare the full MLP with drug-only and shuffled-expression controls.
+These experiments answer whether the fingerprint MLP gains useful information from a cell's expression profile beyond drug structure and average drug response.
+
+| Model or control | Inputs and purpose |
+|---|---|
+| Full MLP | Correctly matched expression plus fingerprints; the completed Model 2 |
+| Drug-only MLP | Fingerprints only; removes the expression encoder and uses a 128 -> 128 -> 1 head to test prediction from drug structure alone |
+| Shuffled-expression MLP | The exact full-MLP architecture, retrained after assigning expression profiles to different cells; tests whether correct cell-expression matching matters |
+
+Drug-only learns from fingerprints with shared network weights. Drug-mean instead looks up each drug's training response mean. Both give the same prediction to every cell for a given drug, so their within-drug Spearman correlations are undefined.
+
+Shuffling moves **whole expression vectors**, not individual genes or response rows. Profiles are permuted separately within training, validation, test, and naturally new cells, without self-matches. Each cell keeps one assigned profile throughout a run; held-out shared cells reuse their GDSC2 test-cell assignment in CTRPv2.
+
+Each control independently uses the same four-candidate learning-rate/dropout search as the full MLP at seed **718**, then evaluates the selected settings with seeds **608, 718, and 828**. Training data, stopping rules, and drug reporting panels are unchanged.
+
+| Evaluation group | Drug-mean RMSE | Drug-only RMSE | Shuffled-expression RMSE | Full MLP RMSE |
+|---|---:|---:|---:|---:|
+| GDSC2 test | 1.2017 | 1.2031 +/- 0.0014 | 1.2317 +/- 0.0056 | 1.0694 +/- 0.0022 |
+| CTRPv2 held-out shared cells | 1.8182 | 1.8108 +/- 0.0008 | 1.7948 +/- 0.0166 | 1.6297 +/- 0.0072 |
+| CTRPv2 naturally new cells | 1.8752 | 1.8700 +/- 0.0020 | 1.8758 +/- 0.0434 | 1.7126 +/- 0.0081 |
+
+Neural-model values are mean +/- sample SD of separately evaluated metrics, without prediction averaging. For shuffled expression, variation across seeds includes both training randomness and a different expression permutation.
+
+The full MLP has lower macro RMSE than both controls in every seed/group comparison. All **18 paired drug-bootstrap 95% intervals** for control-minus-full-MLP RMSE lie above zero (two controls x three seeds x three groups). Correctly matched expression therefore adds predictive information beyond the drug-only network for this fingerprint MLP, including both external groups.
+
+![Expression-control macro RMSE comparison](reports/expression_controls/macro_rmse_comparison.png)
+
+Blue bars show macro RMSE; gray error bars show seed SD for neural models. The [expression-control result guide](reports/expression_controls/README.md) includes selected settings, Spearman results, paired intervals, validation curves, and file descriptions.
+
+## Additional analyses
+
+- **Expression contribution:** completed drug-only and shuffled-expression comparisons; results are reported above.
 - **Stability across runs:** XGBoost, MLP, and GNN are complete for **608, 718, and 828**, with metric means and sample standard deviations.
 - **Drug-class transfer:** compare performance changes across drug classes.
 - **Matched-pair transfer:** compare the same cell-drug pairs across screens and examine response shifts and within-drug ranking.
@@ -381,6 +411,15 @@ Error bars show seed SD for the three stochastic models. The complete values are
 | [scripts/data_utils.py](scripts/data_utils.py) | Loads the five study response tables and feature arrays, assembles fingerprint inputs, and extracts individual drug graphs |
 | [scripts/drug_mean_baseline.py](scripts/drug_mean_baseline.py) | Calculates training-only drug means and evaluates the three test groups with per-drug RMSE and bootstrap confidence intervals |
 | [scripts/evaluation.py](scripts/evaluation.py) | Shared per-drug RMSE, Spearman, count-based reporting panels, and bootstrap summary metrics |
+| [scripts/train_expression_controls.py](scripts/train_expression_controls.py) | Defines the drug-only MLP, builds fixed within-cohort expression permutations, and independently tunes and evaluates both controls with three seeds |
+| [scripts/plot_expression_controls.py](scripts/plot_expression_controls.py) | Combines control/full-MLP results and paired comparisons, then plots macro RMSE and validation curves |
+| [reports/expression_controls/README.md](reports/expression_controls/README.md) | Explains the control designs, actual results, selected settings, and all control files and columns |
+| [reports/expression_controls/summary.csv](reports/expression_controls/summary.csv) | Drug-mean, full-MLP, and both controls' metric means and seed SD on the three common reporting panels |
+| [reports/expression_controls/comparisons_by_seed.csv](reports/expression_controls/comparisons_by_seed.csv) | Control-minus-reference paired RMSE changes and drug-bootstrap intervals against drug-mean and matching-seed full MLP |
+| [reports/expression_controls/macro_rmse_comparison.png](reports/expression_controls/macro_rmse_comparison.png) | Blue-bar expression-control RMSE comparison with gray seed-SD error bars |
+| [reports/expression_controls/validation_curves.png](reports/expression_controls/validation_curves.png) | Each control's four-candidate search and three-seed validation curves with gray dashed best-epoch guides |
+| `reports/expression_controls/drug_only/`, `shuffled_expression/` | Independent searches, selected configurations, per-seed predictions/metrics, and aggregate summaries; shuffled seed folders also record cell-to-donor expression mappings |
+| `runs/expression_controls/<control>/` | Local search and best-validation model checkpoints and execution logs; excluded from Git |
 | [scripts/train_ridge.py](scripts/train_ridge.py) | Fits five Ridge candidates on training data, selects alpha on validation, and evaluates the selected model |
 | [scripts/gnn_model.py](scripts/gnn_model.py) | Defines bond-aware message passing, molecule pooling, and the GNN with the MLP expression encoder and prediction head |
 | [scripts/train_gnn.py](scripts/train_gnn.py) | Runs the four-candidate validation search and three-seed evaluation for the molecular GNN |
@@ -468,7 +507,8 @@ Error bars show seed SD for the three stochastic models. The complete values are
 - [x] Build and evaluate the fingerprint MLP with three training seeds.
 - [x] Implement the molecular GNN and check graph batching and gradients.
 - [x] Train and evaluate the GNN with three seeds, then compare all four models.
-- [ ] Complete expression controls, drug-class analysis, and matched-pair transfer analysis.
+- [x] Retrain and evaluate drug-only and shuffled-expression MLP controls with three seeds.
+- [ ] Complete drug-class analysis and matched-pair transfer analysis.
 - [ ] Add paired cell-line bootstrap comparisons and multiple-testing-adjusted tests.
 - [ ] Investigate a focused model improvement.
 - [ ] Write the final report.

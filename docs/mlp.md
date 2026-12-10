@@ -67,6 +67,6 @@ Each seed is scored separately. The main summary reports mean and sample standar
 
 Per-seed RMSE confidence intervals use the shared 5,000-resample drug bootstrap with bootstrap seed 718. They describe drug variability for a fixed model; the across-seed standard deviation describes training randomness. Paired RMSE comparisons use drug-mean, Ridge, and the XGBoost model with the corresponding training seed.
 
-The full MLP uses both expression and structure. The planned retrained drug-only and shuffled-expression controls will assess which improvement is attributable to expression. The model comparison itself establishes predictive performance, while those controls address input contribution.
+The full MLP uses both expression and structure. The completed [retrained drug-only and shuffled-expression controls](../reports/expression_controls/README.md) assess the contribution of correctly matched expression on the same evaluation panels.
 
 See the [MLP result guide](../reports/mlp/README.md) for the selected configuration, actual training lengths, measurements, and file descriptions.

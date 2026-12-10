@@ -121,7 +121,7 @@ RMSE confidence intervals resample eligible drugs with replacement 5,000 times u
 
 The paired baseline comparison first calculates `Ridge RMSE - drug-mean RMSE` for each eligible drug and bootstraps the mean of those paired differences. Negative values favor Ridge. Both interval types describe variability across drugs for the fixed fitted models.
 
-Current results show lower average error than the drug-mean baseline in all three groups. The planned drug-only controls are still needed to assess expression's contribution beyond drug structure.
+Current results show lower average error than the drug-mean baseline in all three groups. The completed [MLP drug-only and shuffled-expression controls](../reports/expression_controls/README.md) assess expression contribution for the fingerprint MLP.
 
 ## Where to find the implementation and outputs
 
