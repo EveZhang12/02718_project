@@ -1,0 +1,50 @@
+{
+  "control": "shuffled_expression",
+  "selection_seed": 718,
+  "training_seeds": [
+    608,
+    718,
+    828
+  ],
+  "learning_rate": 0.0003,
+  "dropout": 0.3,
+  "expression_encoder": [
+    5000,
+    256,
+    128
+  ],
+  "drug_encoder": [
+    2048,
+    256,
+    128
+  ],
+  "prediction_head": [
+    256,
+    128,
+    1
+  ],
+  "trainable_parameters": 1903617,
+  "batch_size": 256,
+  "max_epochs": 200,
+  "patience": 20,
+  "optimizer": "AdamW",
+  "weight_decay": 0.0001,
+  "selection_metric": "overall GDSC2 validation RMSE",
+  "refit_train_plus_validation": false,
+  "torch_version": "2.5.1+cpu",
+  "device": "cpu",
+  "cpu_threads": 8,
+  "shuffle": {
+    "unit": "whole cell expression vector",
+    "seed": "same as training seed",
+    "cohorts": [
+      "GDSC2_train",
+      "GDSC2_validation",
+      "GDSC2_test",
+      "CTRPv2_naturally_new"
+    ],
+    "permutation": "one-to-one within cohort, without self-matches",
+    "heldout_shared": "reuse GDSC2 test-cell mapping",
+    "fixed_across": "all response rows, epochs, and tuning candidates for a seed"
+  }
+}

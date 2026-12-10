@@ -1,0 +1,4 @@
+dataset,seeds,drugs,response_pairs,macro_rmse_mean,macro_rmse_sd,macro_spearman_mean,macro_spearman_sd
+GDSC2_test,3,134,8688,1.2031295619559736,0.0013823961821153902,,
+CTRPv2_heldout_shared,3,65,4985,1.810763461070313,0.0007514779694657637,,
+CTRPv2_naturally_new,3,71,10889,1.869987789293079,0.0020464875367880546,,

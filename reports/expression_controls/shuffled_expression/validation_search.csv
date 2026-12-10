@@ -1,0 +1,5 @@
+control,seed,learning_rate,dropout,best_epoch,fitted_epochs,validation_rmse,seconds,selected
+shuffled_expression,718,0.001,0.1,9,29,1.2130721602600856,148.5418156000087,False
+shuffled_expression,718,0.001,0.3,8,28,1.2125934575416384,147.82341909999377,False
+shuffled_expression,718,0.0003,0.1,10,30,1.212572890461377,193.64850360000855,False
+shuffled_expression,718,0.0003,0.3,10,30,1.2006272796498287,216.4733121000172,True
