@@ -1,0 +1,39 @@
+{
+  "selection_seed": 718,
+  "training_seeds": [
+    608,
+    718,
+    828
+  ],
+  "learning_rate": 0.001,
+  "dropout": 0.3,
+  "expression_encoder": [
+    5000,
+    256,
+    128
+  ],
+  "drug_encoder": {
+    "kind": "bond-aware mean message passing",
+    "atom_features": 53,
+    "bond_features": 14,
+    "hidden_width": 64,
+    "message_layers": 2,
+    "pooling": "mean",
+    "embedding_width": 128
+  },
+  "prediction_head": [
+    256,
+    128,
+    1
+  ],
+  "batch_size": 256,
+  "max_epochs": 200,
+  "patience": 20,
+  "optimizer": "AdamW",
+  "weight_decay": 0.0001,
+  "selection_metric": "overall GDSC2 validation RMSE",
+  "refit_train_plus_validation": false,
+  "torch_version": "2.5.1+cpu",
+  "device": "cpu",
+  "cpu_threads": 8
+}
