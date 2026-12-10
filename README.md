@@ -124,6 +124,59 @@ All four models will use the full preprocessed GDSC2 training set: **35,095 resp
 
 A drug enters a primary scoring panel only if it has **at least 50 training cells and 30 cells in that evaluation group**. The training threshold ensures some data support for learning that drug's response. The evaluation threshold reduces unstable per-drug estimates from very small samples, especially because macro averaging gives every drug equal weight. For example, a drug with 80 training cells and 20 test cells remains in training but is omitted from the internal-test summary.
 
+## Ridge regression results
+
+### Model structure
+
+```mermaid
+flowchart TD
+    A["Cell features: gene expression<br/>5,000 continuous values"] --> C["Concatenation<br/>7,048-dimensional vector"]
+    B["Drug features: Morgan fingerprint<br/>2,048 binary bits"] --> C
+    C --> D["Ridge regression<br/>7,048 coefficients + 1 intercept"]
+    D --> E["Predicted log IC50<br/>One continuous value; lower means more sensitive"]
+```
+
+For cell c and drug d, the prediction is:
+
+$$
+\hat y_{c,d}
+=
+b
++
+\underbrace{\sum_{i=1}^{5000} w_i x_{c,i}}_{\text{Cell contribution}}
++
+\underbrace{\sum_{j=1}^{2048} v_j f_{d,j}}_{\text{Drug contribution}}
+$$
+
+| Symbol | Meaning |
+|---|---|
+| $c$ | Cell line |
+| $d$ | Drug |
+| $b$ | Fitted intercept |
+| $x_{c,i}$ | Standardized expression value of gene $i$ in cell $c$ |
+| $w_i$ | Regression coefficient for gene $i$ |
+| $f_{d,j}$ | Morgan fingerprint bit $j$ for drug $d$, either 0 or 1 |
+| $v_j$ | Regression coefficient for fingerprint bit $j$ |
+| $\hat y_{c,d}$ | Predicted ln(IC50 / 1 micromolar) for the cell-drug pair |
+
+The model learns one set of expression coefficients shared by all drugs and one set of fingerprint coefficients shared by all cells. Its cell and drug contributions are added together, with no expression-by-drug interaction terms.
+
+### Fitting and results
+
+Ridge fits a linear prediction from the 5,000 expression features and 2,048 fingerprint bits, with an L2 penalty to constrain coefficient size. We tested **alpha = 1, 10, 100, 1,000, and 10,000** using training data only. **Alpha = 1** had the lowest overall validation RMSE (**1.127**) among these candidates. The selected training-only model was then evaluated without a train-plus-validation refit.
+
+| Evaluation group | Drug-mean RMSE | Ridge RMSE (95% CI) | Ridge Spearman |
+|---|---:|---|---:|
+| GDSC2 test | 1.202 | 1.132 (1.060 to 1.207) | 0.373 |
+| CTRPv2 held-out shared cells | 1.818 | 1.668 (1.497 to 1.862) | 0.385 |
+| CTRPv2 naturally new cells | 1.875 | 1.766 (1.580 to 1.975) | 0.343 |
+
+Metrics use the same drug panels and macro averaging as the baseline. Ridge has lower average RMSE in all three groups. The paired drug-level bootstrap intervals for the RMSE changes are below zero in each group; values are recorded in [summary.csv](reports/ridge/summary.csv).
+
+This provides a linear benchmark using expression and drug structure. The planned drug-only controls will assess the contribution of expression beyond structure. Full tuning records, predictions, and method details are described in the [Ridge file guide](reports/ridge/README.md). The [Ridge explanation](docs/ridge.md) covers shared expression coefficients, parameter selection, and metric interpretation with examples tied to the code.
+
+***The main limitation of our Ridge model is that it assumes the same gene-expression effects for every drug, preventing it from capturing drug-specific relationships between expression and response.***
+
 ## Planned analyses
 
 - **Expression contribution:** compare the full MLP with drug-only and shuffled-expression controls.
@@ -137,16 +190,25 @@ A drug enters a primary scoring panel only if it has **at least 50 training cell
 |---|---|
 | [README.md](README.md) | Project questions, data summary, model plan, file guide, and progress |
 | [.gitignore](.gitignore) | Excludes local data, Python caches, environments, and training weights from Git |
-| [requirements.txt](requirements.txt) | Package versions used by data exploration, loading, and the drug-mean baseline |
+| [requirements.txt](requirements.txt) | Package versions used by data exploration, baseline evaluation, and Ridge training |
 | [scripts/explore_data.py](scripts/explore_data.py) | Reads response tables and feature shapes, checks split overlap, and produces the data summary and histogram |
 | [scripts/data_utils.py](scripts/data_utils.py) | Loads the five study response tables and feature arrays, assembles fingerprint inputs, and extracts individual drug graphs |
 | [scripts/drug_mean_baseline.py](scripts/drug_mean_baseline.py) | Calculates training-only drug means and evaluates the three test groups with per-drug RMSE and bootstrap confidence intervals |
+| [scripts/evaluation.py](scripts/evaluation.py) | Shared per-drug RMSE, Spearman, count-based reporting panels, and bootstrap summary metrics |
+| [scripts/train_ridge.py](scripts/train_ridge.py) | Fits five Ridge candidates on training data, selects alpha on validation, and evaluates the selected model |
+| [reports/ridge/README.md](reports/ridge/README.md) | Ridge fitting choices and explanations of its result files |
+| [reports/ridge/validation_search.csv](reports/ridge/validation_search.csv) | Validation RMSE, solver iterations, runtime, and selection flag for the five alpha candidates |
+| [reports/ridge/predictions.csv](reports/ridge/predictions.csv) | Ridge predictions and observed responses for all 28,080 primary evaluation pairs |
+| [reports/ridge/per_drug.csv](reports/ridge/per_drug.csv) | Per-drug Ridge RMSE, Spearman correlation, and reporting eligibility |
+| [reports/ridge/summary.csv](reports/ridge/summary.csv) | Macro Ridge results and paired RMSE changes relative to the drug-mean baseline |
+| `runs/ridge/model.npz` | Fitted Ridge coefficients, intercept, and selected alpha; excluded from Git |
 | [reports/drug_mean_summary.csv](reports/drug_mean_summary.csv) | Drug-mean macro RMSE, confidence intervals, and scored panel sizes |
 | [reports/drug_mean_per_drug.csv](reports/drug_mean_per_drug.csv) | Per-drug RMSE, cell counts, and reporting eligibility for each evaluation group |
 | [reports/drug_mean/README.md](reports/drug_mean/README.md) | Short explanation of the training-means and individual-prediction CSV files |
 | [reports/drug_mean/training_means.csv](reports/drug_mean/training_means.csv) | Training-only mean log IC50 and training cell count for each of the 246 drugs |
 | [reports/drug_mean/predictions.csv](reports/drug_mean/predictions.csv) | Observed and predicted responses for all 28,080 primary evaluation pairs, before reporting filters |
 | [docs/data.md](docs/data.md) | Detailed data source, group definitions, column meanings, and feature layout |
+| [docs/ridge.md](docs/ridge.md) | Ridge concepts, shared expression coefficients, validation choices, metrics, and their implementation |
 | [reports/data_summary.csv](reports/data_summary.csv) | Dataset sizes, target quartiles, missing-value counts, and duplicate-pair counts |
 | [reports/train_response_distribution.png](reports/train_response_distribution.png) | Histogram of the GDSC2 training log IC50 target |
 | `data/shared_data_v1/` | Local shared response tables, feature matrices, registries, and preprocessing metadata; excluded from Git |
@@ -159,7 +221,8 @@ A drug enters a primary scoring panel only if it has **at least 50 training cell
 - [x] Explore the datasets and document their columns.
 - [x] Add shared data-loading functions for model inputs.
 - [x] Evaluate the drug-mean baseline.
-- [ ] Implement ridge regression and XGBoost.
+- [x] Fit and evaluate ridge regression.
+- [ ] Implement XGBoost.
 - [ ] Build and evaluate the fingerprint MLP.
 - [ ] Build the molecular GNN and compare all four models.
 - [ ] Run external evaluation and the planned analyses.
