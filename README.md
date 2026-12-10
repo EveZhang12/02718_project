@@ -102,7 +102,7 @@ The four models use the same cell-line splits and expression inputs. The MLP and
 
 The drug-mean comparison measures improvement beyond average drug response. Comparing against Ridge and XGBoost tests whether the neural models improve on conventional linear and nonlinear models. Drug-only and shuffled-expression controls separately assess the contribution of cellular expression.
 
-We will compare the models using per-drug RMSE and Spearman correlation, with confidence intervals and paired comparisons.
+We compare the models using per-drug RMSE and Spearman correlation, with confidence intervals and paired comparisons.
 
 ## Drug-mean baseline results
 
@@ -120,7 +120,7 @@ This establishes the reference for improvement beyond average drug response. Ext
 
 ### Training data and scoring panels
 
-All four models will use the full preprocessed GDSC2 training set: **35,095 responses across 246 drugs**. The **134 drugs** in the internal-test results are the scoring panel, not the training set.
+All four models use the full preprocessed GDSC2 training set: **35,095 responses across 246 drugs**. The **134 drugs** in the internal-test results are the scoring panel, not the training set.
 
 A drug enters a primary scoring panel only if it has **at least 50 training cells and 30 cells in that evaluation group**. The training threshold ensures some data support for learning that drug's response. The evaluation threshold reduces unstable per-drug estimates from very small samples, especially because macro averaging gives every drug equal weight. For example, a drug with 80 training cells and 20 test cells remains in training but is omitted from the internal-test summary.
 
@@ -296,12 +296,77 @@ XGBoost has lower mean macro RMSE than the fingerprint MLP in all three groups. 
 
 ![Fingerprint MLP validation curves for tuning and three-seed training](reports/mlp/validation_curves.png)
 
-Thin gray dashed vertical lines mark the best validation epochs. All results use the same count-based drug panels as the earlier models. The full model comparison does not isolate expression contribution; that question will be assessed with retrained drug-only and shuffled-expression controls. The later GNN comparison will keep the expression-encoder and prediction-head architectures the same while replacing the fingerprint drug encoder with a molecular graph encoder. The models will learn their own weights.
+Thin gray dashed vertical lines mark the best validation epochs. All results use the same count-based drug panels as the earlier models. The full model comparison does not isolate expression contribution; that question will be assessed with retrained drug-only and shuffled-expression controls. The completed GNN comparison uses the same expression-encoder and prediction-head architectures while replacing the fingerprint drug encoder with a molecular graph encoder. Each model learns its own weights.
+
+## Molecular GNN results
+
+Model 3 replaces the MLP's fingerprint drug encoder with a molecular graph encoder. It uses the exact same expression-encoder and prediction-head classes, with independently learned weights. The comparison asks whether the chosen graph encoder improves response prediction over the fingerprint MLP.
+
+### Model structure
+
+```mermaid
+flowchart TD
+    X["Gene expression<br/>5,000 values"] --> E["Expression encoder<br/>5,000 -> 256 -> 128"]
+    A["Molecular graph<br/>53 atom features; 14 bond features"] --> M["Atom projection and two message-passing layers<br/>64-dimensional atom states"]
+    M --> R["Mean pooling over atoms<br/>64 -> 128 drug embedding"]
+    E --> C["Concatenation<br/>128 + 128 = 256"]
+    R --> C
+    C --> H["Prediction head<br/>256 -> 128 -> 1"]
+    H --> Y["Predicted log IC50"]
+```
+
+Atoms receive messages from bonded neighbors, using both the neighbor's state and the bond features. Two rounds let each atom incorporate information up to two bonds away. The final atom states are averaged within each molecule and mapped to a 128-value drug embedding. Molecular graphs remain disconnected from each other; cells and response labels are not graph nodes or edges.
+
+The GNN has **1,384,577 trainable parameters**. Its expression encoder and prediction head match the MLP, while its drug encoder and total parameter count differ. The [GNN explanation](docs/gnn.md) describes the message equations, batching, assumptions, and relationship to the model comparison. This small bond-aware implementation follows the general [message-passing framework](https://proceedings.mlr.press/v70/gilmer17a.html).
+
+### Training and results
+
+The four-candidate search crossed learning rates **0.001 and 0.0003** with dropout probabilities **0.1 and 0.3**, using selection seed **718**. AdamW used weight decay **0.0001**, batch size **256**, at most **200 epochs**, and early stopping after **20 epochs** without improved overall validation RMSE. Graph depth and width were fixed. All **35,095 training responses** fit the models; all **6,183 validation responses** controlled selection. These choices match the MLP tuning budget.
+
+The selected seed-718 fit was reused. Seeds **608 and 828** used the same selected settings and their own best validation checkpoints. There was no training-plus-validation refit. Test and external labels were read only after all settings and checkpoints were fixed.
+
+The selected configuration is **learning rate 0.001, dropout 0.3**. Seed **718** reached validation RMSE **1.112667** at **epoch 143**, completed **163 epochs**, and restored its best weights before evaluation.
+
+| Seed | Best epoch | Fitted epochs | Validation RMSE |
+|---|---|---|---|
+| 608 | 81 | 101 | 1.124716 |
+| 718 | 143 | 163 | 1.112667 |
+| 828 | 105 | 125 | 1.108935 |
+
+| Evaluation group | Drugs | Response pairs | GNN macro RMSE (mean +/- SD) | GNN macro Spearman (mean +/- SD) |
+|---|---|---|---|---|
+| GDSC2 test | 134 | 8,688 | 1.1077 +/- 0.0085 | 0.3930 +/- 0.0018 |
+| CTRPv2 held-out shared cells | 65 | 4,985 | 1.6740 +/- 0.0184 | 0.3784 +/- 0.0178 |
+| CTRPv2 naturally new cells | 71 | 10,889 | 1.7798 +/- 0.0195 | 0.3485 +/- 0.0099 |
+
+Results report means and sample standard deviations of metrics across **608, 718, and 828**, without averaging predictions. The [GNN result guide](reports/gnn/README.md) gives all four search candidates, per-seed drug-bootstrap intervals, paired comparisons, and file descriptions.
+
+With this cohort and tuning budget, the fingerprint MLP has lower mean macro RMSE than the GNN in all three groups. Seven of nine paired seed/group drug-bootstrap intervals favor MLP; the other two include zero.
+
+![Molecular GNN validation learning curves](reports/gnn/validation_curves.png)
+
+Thin gray dashed vertical lines mark best validation epochs. Earlier smoke checks were separate from these formal results.
+
+## Four-model results
+
+The following macro RMSE values use the same drug panels within each evaluation group. Lower is better. Drug-mean is an additional reference.
+
+| Evaluation group | Drug mean | Ridge | XGBoost | MLP | GNN |
+|---|---|---|---|---|---|
+| GDSC2 test | 1.2017 | 1.1323 | 1.0557 +/- 0.0052 | 1.0694 +/- 0.0022 | 1.1077 +/- 0.0085 |
+| CTRPv2 held-out shared cells | 1.8182 | 1.6682 | 1.6066 +/- 0.0055 | 1.6297 +/- 0.0072 | 1.6740 +/- 0.0184 |
+| CTRPv2 naturally new cells | 1.8752 | 1.7665 | 1.6737 +/- 0.0013 | 1.7126 +/- 0.0081 | 1.7798 +/- 0.0195 |
+
+XGBoost, MLP, and GNN values are mean +/- sample SD across three seeds; drug-mean and Ridge are deterministic single fits. XGBoost has the lowest mean macro RMSE in all three groups. The GNN improves on Ridge internally, but has higher mean macro RMSE than Ridge in both external groups. RMSE ordering is descriptive and does not establish every pairwise difference. The [model comparison](reports/model_comparison/README.md) also reports Spearman, the observed ordering, and uncertainty interpretation.
+
+![Macro RMSE comparison across the completed models](reports/model_comparison/macro_rmse_comparison.png)
+
+Error bars show seed SD for the three stochastic models. The complete values are in [model comparison summary.csv](reports/model_comparison/summary.csv). Drug-only and shuffled-expression controls, drug-class analysis, and matched cross-screen pairs remain the next analyses.
 
 ## Planned analyses
 
 - **Expression contribution:** compare the full MLP with drug-only and shuffled-expression controls.
-- **Stability across runs:** XGBoost and MLP are complete for **608, 718, and 828**. GNN will use the same training seeds, with metric means and sample standard deviations.
+- **Stability across runs:** XGBoost, MLP, and GNN are complete for **608, 718, and 828**, with metric means and sample standard deviations.
 - **Drug-class transfer:** compare performance changes across drug classes.
 - **Matched-pair transfer:** compare the same cell-drug pairs across screens and examine response shifts and within-drug ranking.
 
@@ -317,6 +382,26 @@ Thin gray dashed vertical lines mark the best validation epochs. All results use
 | [scripts/drug_mean_baseline.py](scripts/drug_mean_baseline.py) | Calculates training-only drug means and evaluates the three test groups with per-drug RMSE and bootstrap confidence intervals |
 | [scripts/evaluation.py](scripts/evaluation.py) | Shared per-drug RMSE, Spearman, count-based reporting panels, and bootstrap summary metrics |
 | [scripts/train_ridge.py](scripts/train_ridge.py) | Fits five Ridge candidates on training data, selects alpha on validation, and evaluates the selected model |
+| [scripts/gnn_model.py](scripts/gnn_model.py) | Defines bond-aware message passing, molecule pooling, and the GNN with the MLP expression encoder and prediction head |
+| [scripts/train_gnn.py](scripts/train_gnn.py) | Runs the four-candidate validation search and three-seed evaluation for the molecular GNN |
+| [docs/gnn.md](docs/gnn.md) | Explains graph features, message passing, batching, tuning, evaluation, and separate smoke checks |
+| [scripts/plot_gnn_results.py](scripts/plot_gnn_results.py) | Plots GNN search and three-seed validation curves with gray dashed best-epoch guides |
+| [scripts/compare_models.py](scripts/compare_models.py) | Combines completed model summaries on common panels and plots macro RMSE with seed SD |
+| [reports/gnn/README.md](reports/gnn/README.md) | GNN protocol, selected configuration, measured results, and file/column guide |
+| [reports/gnn/validation_search.csv](reports/gnn/validation_search.csv) | Four candidates' validation scores, best/fitted epochs, runtimes, and selection flag |
+| [reports/gnn/validation_history.csv](reports/gnn/validation_history.csv) | Epoch-level training MSE and validation RMSE for the four search candidates |
+| [reports/gnn/selected_config.json](reports/gnn/selected_config.json) | Selected hyperparameters, graph architecture, stopping settings, seeds, and environment |
+| [reports/gnn/seed_details.csv](reports/gnn/seed_details.csv) | Best/fitted epochs, validation RMSE, and runtime for each final seed |
+| [reports/gnn/summary_by_seed.csv](reports/gnn/summary_by_seed.csv) | Per-seed macro metrics and drug-bootstrap RMSE intervals |
+| [reports/gnn/stability_summary.csv](reports/gnn/stability_summary.csv) | Means and sample standard deviations of metrics across three seeds |
+| [reports/gnn/comparisons_by_seed.csv](reports/gnn/comparisons_by_seed.csv) | Paired RMSE changes and intervals against drug-mean, Ridge, XGBoost, and MLP |
+| [reports/gnn/validation_curves.png](reports/gnn/validation_curves.png) | GNN parameter-search and three-seed learning curves |
+| `reports/gnn/seed_608/`, `seed_718/`, `seed_828/` | Each seed's history, predictions, per-drug metrics, summary, and comparisons |
+| `reports/gnn/predictions.csv`, `per_drug.csv`, `summary.csv`, `comparisons.csv` | Primary seed-718 outputs, identical to corresponding seed-folder files |
+| `runs/gnn/seed_<seed>/model.pt` | Best-validation GNN weights and training metadata; excluded from Git |
+| [reports/model_comparison/README.md](reports/model_comparison/README.md) | Common-panel RMSE/Spearman comparison and uncertainty explanation |
+| [reports/model_comparison/summary.csv](reports/model_comparison/summary.csv) | All five methods' group-wise metric means, seed SDs, and panel counts |
+| [reports/model_comparison/macro_rmse_comparison.png](reports/model_comparison/macro_rmse_comparison.png) | Macro RMSE comparison with seed SD error bars for stochastic models |
 | [scripts/mlp_model.py](scripts/mlp_model.py) | Defines the expression encoder, fingerprint encoder, and nonlinear prediction head |
 | [scripts/train_mlp.py](scripts/train_mlp.py) | Tunes four learning-rate/dropout combinations on validation and evaluates three training seeds |
 | [scripts/plot_mlp_results.py](scripts/plot_mlp_results.py) | Plots MLP parameter-search and selected three-seed validation curves |
@@ -381,7 +466,9 @@ Thin gray dashed vertical lines mark the best validation epochs. All results use
 - [x] Fit and evaluate ridge regression.
 - [x] Fit and evaluate XGBoost with three training seeds.
 - [x] Build and evaluate the fingerprint MLP with three training seeds.
-- [ ] Build the molecular GNN and compare all four models.
-- [ ] Complete external model comparisons and the planned analyses.
+- [x] Implement the molecular GNN and check graph batching and gradients.
+- [x] Train and evaluate the GNN with three seeds, then compare all four models.
+- [ ] Complete expression controls, drug-class analysis, and matched-pair transfer analysis.
+- [ ] Add paired cell-line bootstrap comparisons and multiple-testing-adjusted tests.
 - [ ] Investigate a focused model improvement.
 - [ ] Write the final report.
