@@ -231,10 +231,77 @@ XGBoost has lower mean macro RMSE than drug-mean and Ridge in all three evaluati
 
 The left panel shows all four search candidates and the original 1,000-round limit. The right panel shows the selected configuration from round 500 onward; dots mark the best validation round of each fit.
 
+## Fingerprint MLP results
+
+Model 2 is a multilayer perceptron (MLP). It uses the same expression and Morgan fingerprint inputs as Ridge and XGBoost, but learns separate neural encoders and a nonlinear prediction head. This comparison asks whether neural feature learning improves on the tree ensemble before introducing molecular graphs.
+
+### Model structure
+
+```mermaid
+flowchart TD
+    X["Gene expression<br/>5,000 values"] --> E["Expression encoder<br/>5,000 -> 256 -> 128"]
+    F["Morgan fingerprint<br/>2,048 bits"] --> D["Drug encoder<br/>2,048 -> 256 -> 128"]
+    E --> C["Concatenation<br/>128 + 128 = 256"]
+    D --> C
+    C --> H["Prediction head<br/>256 -> 128 -> 1"]
+    H --> Y["Predicted log IC50<br/>Lower means greater sensitivity"]
+```
+
+```math
+e_c=E_\theta(x_c),\qquad g_d=D_\phi(f_d),\qquad \hat y_{c,d}=H_\psi([e_c,g_d]).
+```
+
+The encoders learn 128-value representations for the cell and drug. ReLU activations introduce nonlinear relationships, and dropout regularizes hidden activations during training. The final linear layer returns one unrestricted continuous prediction. The model has **1,903,617 trainable parameters**. Each embedding is a learned combination of inputs, not a selection of 128 genes or fingerprint bits. Both encoders and the prediction head are trained jointly by backpropagation to minimize response-prediction MSE.
+
+All drugs share the expression-encoder weights, while the nonlinear prediction head combines the cell representation with each drug representation. Expression effects on the final prediction can therefore depend on the drug. See [the MLP explanation](docs/mlp.md) for the layers, learning process, and parameter choices.
+
+### Training and results
+
+All **35,095 GDSC2 training responses** fit the network, and all **6,183 validation responses** control configuration and checkpoint selection. The supplied expression preprocessing is reused unchanged.
+
+The four-candidate search crosses learning rates **0.001 and 0.0003** with dropout probabilities **0.1 and 0.3**, using selection seed **718**. AdamW uses weight decay **0.0001**, batch size **256**, at most **200 epochs**, and early stopping after **20 epochs** without a new minimum overall validation RMSE. Best validation weights are restored, and the training-only model is retained without refitting on training plus validation. Test and external labels are used only after settings and checkpoints are fixed.
+
+Learning rate controls the size of weight updates. Dropout temporarily masks hidden activations during training and is disabled during evaluation. The four combinations compare two update sizes and two regularization levels. Encoder widths, batch size, optimizer, and weight decay are fixed design choices rather than searched settings.
+
+The lowest overall validation RMSE at seed **718** selects the configuration. That fitted model is reused, and the same configuration is trained with seeds **608 and 828**. Each seed selects its own best validation checkpoint; test scores do not select a seed. All models use the same data splits and group-specific scoring panels. The [MLP result guide](reports/mlp/README.md) explains the tuning records, checkpoints, per-seed outputs, and paired comparisons.
+
+The selected configuration is **learning rate 0.001, dropout 0.1**, with seed-718 validation RMSE **1.080914** at **epoch 33**. That fit completed **53 epochs** before early stopping, and its best weights were restored.
+
+| Learning rate | Dropout | Best epoch | Validation RMSE | Selected |
+|---:|---:|---:|---:|---|
+| 0.001 | 0.1 | 33 | 1.080914 | Yes |
+| 0.001 | 0.3 | 52 | 1.084766 | No |
+| 0.0003 | 0.1 | 38 | 1.084918 | No |
+| 0.0003 | 0.3 | 42 | 1.084680 | No |
+
+An epoch is one full pass through the training responses. With batch size 256, weights are updated using groups of 256 response pairs. An MLP epoch differs from an XGBoost boosting round, which adds a tree.
+
+| Seed | Best epoch | Fitted epochs |
+|---:|---:|---:|
+| 608 | 16 | 36 |
+| 718 | 33 | 53 |
+| 828 | 21 | 41 |
+
+For example, seed 718 reached its best validation result at epoch 33, completed another 20 epochs without improvement, then restored the epoch-33 weights for prediction.
+
+| Evaluation group | Ridge RMSE | XGBoost RMSE (mean +/- SD) | MLP RMSE (mean +/- SD) | MLP Spearman (mean +/- SD) |
+|---|---:|---:|---:|---:|
+| GDSC2 test | 1.1323 | 1.0557 +/- 0.0052 | 1.0694 +/- 0.0022 | 0.4164 +/- 0.0050 |
+| CTRPv2 held-out shared cells | 1.6682 | 1.6066 +/- 0.0055 | 1.6297 +/- 0.0072 | 0.3766 +/- 0.0011 |
+| CTRPv2 naturally new cells | 1.7665 | 1.6737 +/- 0.0013 | 1.7126 +/- 0.0081 | 0.3623 +/- 0.0083 |
+
+The table reports mean and sample standard deviation (ddof=1) of separately evaluated metrics across **608, 718, and 828**. Predictions are not averaged into an ensemble. Seed SD describes training variation; the drug-bootstrap intervals describe variation across eligible drugs for a fixed model. Per-seed drug-bootstrap confidence intervals are in [summary_by_seed.csv](reports/mlp/summary_by_seed.csv).
+
+XGBoost has lower mean macro RMSE than the fingerprint MLP in all three groups. MLP has lower mean macro RMSE than Ridge in all three groups. For this cohort and tuning budget, the neural fingerprint model does not improve macro RMSE over the tree ensemble. Paired drug-bootstrap RMSE-change intervals against Ridge lie below zero in **7 of 9** seed/group comparisons; the other two include zero. This distinguishes lower average error from evidence in every individual comparison. Paired per-seed RMSE differences against drug-mean, Ridge, and the matching-seed XGBoost model are provided in [comparisons_by_seed.csv](reports/mlp/comparisons_by_seed.csv). Negative changes favor the MLP.
+
+![Fingerprint MLP validation curves for tuning and three-seed training](reports/mlp/validation_curves.png)
+
+Thin gray dashed vertical lines mark the best validation epochs. All results use the same count-based drug panels as the earlier models. The full model comparison does not isolate expression contribution; that question will be assessed with retrained drug-only and shuffled-expression controls. The later GNN comparison will keep the expression-encoder and prediction-head architectures the same while replacing the fingerprint drug encoder with a molecular graph encoder. The models will learn their own weights.
+
 ## Planned analyses
 
 - **Expression contribution:** compare the full MLP with drug-only and shuffled-expression controls.
-- **Stability across runs:** XGBoost is complete for **608, 718, and 828**. MLP and GNN will use the same training seeds, with metric means and sample standard deviations.
+- **Stability across runs:** XGBoost and MLP are complete for **608, 718, and 828**. GNN will use the same training seeds, with metric means and sample standard deviations.
 - **Drug-class transfer:** compare performance changes across drug classes.
 - **Matched-pair transfer:** compare the same cell-drug pairs across screens and examine response shifts and within-drug ranking.
 
@@ -244,12 +311,28 @@ The left panel shows all four search candidates and the original 1,000-round lim
 |---|---|
 | [README.md](README.md) | Project questions, data summary, model plan, file guide, and progress |
 | [.gitignore](.gitignore) | Excludes local data, Python caches, environments, and training weights from Git |
-| [requirements.txt](requirements.txt) | Package versions used by data exploration, evaluation, Ridge, and XGBoost |
+| [requirements.txt](requirements.txt) | Package versions used by data exploration, evaluation, Ridge, XGBoost, and the fingerprint MLP |
 | [scripts/explore_data.py](scripts/explore_data.py) | Reads response tables and feature shapes, checks split overlap, and produces the data summary and histogram |
 | [scripts/data_utils.py](scripts/data_utils.py) | Loads the five study response tables and feature arrays, assembles fingerprint inputs, and extracts individual drug graphs |
 | [scripts/drug_mean_baseline.py](scripts/drug_mean_baseline.py) | Calculates training-only drug means and evaluates the three test groups with per-drug RMSE and bootstrap confidence intervals |
 | [scripts/evaluation.py](scripts/evaluation.py) | Shared per-drug RMSE, Spearman, count-based reporting panels, and bootstrap summary metrics |
 | [scripts/train_ridge.py](scripts/train_ridge.py) | Fits five Ridge candidates on training data, selects alpha on validation, and evaluates the selected model |
+| [scripts/mlp_model.py](scripts/mlp_model.py) | Defines the expression encoder, fingerprint encoder, and nonlinear prediction head |
+| [scripts/train_mlp.py](scripts/train_mlp.py) | Tunes four learning-rate/dropout combinations on validation and evaluates three training seeds |
+| [scripts/plot_mlp_results.py](scripts/plot_mlp_results.py) | Plots MLP parameter-search and selected three-seed validation curves |
+| [docs/mlp.md](docs/mlp.md) | MLP architecture, embedding meanings, optimization, tuning, and evaluation explanation |
+| [reports/mlp/README.md](reports/mlp/README.md) | MLP training settings, measured results, and output-file guide |
+| [reports/mlp/validation_search.csv](reports/mlp/validation_search.csv) | Four candidates' settings, best/fitted epochs, validation RMSE, runtime, and selection flag |
+| [reports/mlp/validation_history.csv](reports/mlp/validation_history.csv) | Training MSE and validation RMSE at every epoch for all four search candidates |
+| [reports/mlp/selected_config.json](reports/mlp/selected_config.json) | Selected learning rate and dropout, architecture, optimizer, and stopping settings |
+| [reports/mlp/seed_details.csv](reports/mlp/seed_details.csv) | Best/fitted epochs, validation RMSE, and runtime for each training seed |
+| [reports/mlp/summary_by_seed.csv](reports/mlp/summary_by_seed.csv) | Each seed's macro metrics and drug-bootstrap RMSE confidence intervals |
+| [reports/mlp/stability_summary.csv](reports/mlp/stability_summary.csv) | Mean and sample standard deviation of metrics across the three seeds |
+| [reports/mlp/comparisons_by_seed.csv](reports/mlp/comparisons_by_seed.csv) | Paired RMSE changes against drug-mean, Ridge, and the matching-seed XGBoost model |
+| [reports/mlp/validation_curves.png](reports/mlp/validation_curves.png) | Validation learning curves for the parameter search and three selected-configuration fits |
+| `reports/mlp/seed_608/`, `seed_718/`, `seed_828/` | Each seed's training history, predictions, per-drug metrics, macro summary, and comparisons |
+| `reports/mlp/predictions.csv`, `per_drug.csv`, `summary.csv`, `comparisons.csv` | Primary seed-718 outputs, identical to the corresponding seed-folder files |
+| `runs/mlp/seed_<seed>/model.pt` | Best-validation model weights and training metadata for each seed; excluded from Git |
 | [scripts/train_xgboost.py](scripts/train_xgboost.py) | Runs the 3,000-round four-candidate validation search and evaluates the selected configuration with three training seeds |
 | [scripts/plot_xgboost_results.py](scripts/plot_xgboost_results.py) | Plots the four-candidate and selected three-seed validation curves |
 | [reports/xgboost/README.md](reports/xgboost/README.md) | XGBoost settings, selection procedure, and explanations of its result files |
@@ -297,8 +380,8 @@ The left panel shows all four search candidates and the original 1,000-round lim
 - [x] Evaluate the drug-mean baseline.
 - [x] Fit and evaluate ridge regression.
 - [x] Fit and evaluate XGBoost with three training seeds.
-- [ ] Build and evaluate the fingerprint MLP.
+- [x] Build and evaluate the fingerprint MLP with three training seeds.
 - [ ] Build the molecular GNN and compare all four models.
-- [ ] Run external evaluation and the planned analyses.
+- [ ] Complete external model comparisons and the planned analyses.
 - [ ] Investigate a focused model improvement.
 - [ ] Write the final report.
