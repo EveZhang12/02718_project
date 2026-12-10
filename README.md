@@ -64,7 +64,15 @@ These counts cover the selected response tables before per-drug reporting filter
 
 Each response row uses `cell_index` and `drug_index` to retrieve its expression vector and drug representation. The 886-row expression registry covers both screens and includes additional cells beyond the primary evaluation groups; only **427 cells** belong to training.
 
-Expression uses a common-source RNA-seq matrix with `log2(TPM + 1)` applied once. Gene selection and scaling were fitted only on GDSC2 training cells, then applied to all other groups. The supplied features are already processed.
+### Expression preprocessing
+
+We use the supplied features, which were constructed as follows:
+
+1. Apply `log2(TPM + 1)` once to the common-source RNA-seq matrix containing **42,209 genes**.
+2. Using only the **427 unique GDSC2 training cells**, remove genes with zero expression variance and retain the **5,000 genes with the highest variance**.
+3. Standardize each selected gene using its training-cell mean and population standard deviation. Apply the same selected genes and scaling parameters to validation, test, and external cells.
+
+Each cell is therefore represented by 5,000 expression values. This feature count was fixed during team preprocessing; it has not been optimized in this rebuild.
 
 ### Training response distribution
 
@@ -109,18 +117,21 @@ We will compare the models using per-drug RMSE and Spearman correlation, with co
 |---|---|
 | [README.md](README.md) | Project questions, data summary, model plan, file guide, and progress |
 | [.gitignore](.gitignore) | Excludes local data, Python caches, environments, and training weights from Git |
-| [requirements.txt](requirements.txt) | Package versions used by the current exploration script |
+| [requirements.txt](requirements.txt) | Package versions used by data exploration and loading |
 | [scripts/explore_data.py](scripts/explore_data.py) | Reads response tables and feature shapes, checks split overlap, and produces the data summary and histogram |
+| [scripts/data_utils.py](scripts/data_utils.py) | Loads the five study response tables and feature arrays, assembles fingerprint inputs, and extracts individual drug graphs |
 | [docs/data.md](docs/data.md) | Detailed data source, group definitions, column meanings, and feature layout |
 | [reports/data_summary.csv](reports/data_summary.csv) | Dataset sizes, target quartiles, missing-value counts, and duplicate-pair counts |
 | [reports/train_response_distribution.png](reports/train_response_distribution.png) | Histogram of the GDSC2 training log IC50 target |
 | `data/shared_data_v1/` | Local shared response tables, feature matrices, registries, and preprocessing metadata; excluded from Git |
 
+`data_utils.py` provides shared data-loading functions for the models. It uses each response row's `cell_index` and `drug_index` to retrieve the corresponding expression and drug features. For Ridge and XGBoost, it combines 5,000 expression values and 2,048 fingerprint bits into a 7,048-feature input vector and returns the response as the target. It also extracts individual molecular graphs for the GNN. It reads the team's preprocessed features without fitting additional preprocessing.
+
 ## Project steps
 
 - [x] Define the prediction task and research questions.
 - [x] Explore the datasets and document their columns.
-- [ ] Prepare model inputs and inspect the cell-line splits.
+- [x] Add shared data-loading functions for model inputs.
 - [ ] Implement the drug-mean control, ridge regression, and XGBoost.
 - [ ] Build and evaluate the fingerprint MLP.
 - [ ] Build the molecular GNN and compare all four models.
