@@ -138,15 +138,9 @@ flowchart TD
 
 For cell c and drug d, the prediction is:
 
-$$
-\hat y_{c,d}
-=
-b
-+
-\underbrace{\sum_{i=1}^{5000} w_i x_{c,i}}_{\text{Cell contribution}}
-+
-\underbrace{\sum_{j=1}^{2048} v_j f_{d,j}}_{\text{Drug contribution}}
-$$
+```math
+\hat{y}_{c,d} = b + \underbrace{\sum_{i=1}^{5000} w_i x_{c,i}}_{\text{Cell contribution}} + \underbrace{\sum_{j=1}^{2048} v_j f_{d,j}}_{\text{Drug contribution}}
+```
 
 | Symbol | Meaning |
 |---|---|
