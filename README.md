@@ -1,6 +1,6 @@
 # Cross Screen Generalization of Cancer Drug Response Models
 
-This project uses gene expression and drug structure to predict how sensitive a cancer cell line is to a drug. We develop models on GDSC2 and evaluate their performance on the independent CTRPv2 drug-response screen.
+This project uses gene expression and drug structure to predict how sensitive a cancer cell line is to a drug. After preprocessing, we use selected GDSC2 cell-drug responses for model development and selected responses from the independent CTRPv2 screen for external evaluation.
 
 ## Research questions
 
@@ -18,10 +18,56 @@ Each sample is a cell-line and drug pair.
 
 ## Data
 
-- **GDSC2:** training, validation, and internal testing.
-- **CTRPv2:** external evaluation.
+After preprocessing, we use **629 cell lines, 246 drugs, and 51,446 measured cell-drug pairs from GDSC2**. These counts describe the selected study cohort. The team's existing **shared_data_v1** package, stored locally in `data/shared_data_v1/`, supplies the processed responses, fixed splits, and features. This rebuild reads and summarizes that package.
 
-The GDSC2 splits are separated by cell line. Gene selection and scaling are fitted on the training cells.
+The earlier preparation retained finite log IC50 targets with matched cell identities, valid drug structures, and common expression coverage, then removed unresolved duplicate cell-drug pairs. The selected GDSC2 cohort was split by cell line, and the selected CTRPv2 responses were restricted to drugs represented in GDSC2 training. Source and preprocessing records are saved in the package's `manifest.json` and `audit_provenance/`; see the [data overview](docs/data.md) for details.
+
+### Splits and evaluation groups
+
+GDSC2 training, validation, and test sets contain different cell identities. Training fits model parameters, validation selects settings, and the test set evaluates held-out cells. CTRPv2 labels are reserved for external evaluation.
+
+| CTRPv2 group | Definition and role |
+|---|---|
+| Held-out shared cells | GDSC2 test cells measured in CTRPv2; main evaluation of cross-screen transfer |
+| Naturally new cells | Cells absent from the available GDSC2 source table; main evaluation on another screen and new cell identities |
+
+The two primary external groups use drugs represented in GDSC2 training. Held-out shared cells do not necessarily have the same measured drugs in both screens; identical combinations are examined in the matched-pair analysis.
+
+## Data exploration results
+
+The table summarizes the selected data used for model development and primary evaluation. Counts and target summaries come from [data_summary.csv](reports/data_summary.csv).
+
+| Dataset or group | Cell lines | Drugs | Response pairs | Median log IC50 |
+|---|---:|---:|---:|---:|
+| GDSC2 training | 427 | 246 | 35,095 | 1.190 |
+| GDSC2 validation | 76 | 242 | 6,183 | 1.211 |
+| GDSC2 test | 126 | 244 | 10,168 | 1.184 |
+| CTRPv2 held-out shared cells | 116 | 87 | 5,759 | 1.745 |
+| CTRPv2 naturally new cells | 256 | 87 | 12,153 | 1.709 |
+
+Each row is one measured cell-drug combination; not every cell was tested against every drug. The three GDSC2 splits have **no overlapping cells**. All five tables shown above have **no missing or nonfinite targets and no duplicate pairs within a table**.
+
+These counts cover the selected response tables before per-drug reporting filters. Later per-drug reporting requires at least 50 training cells and 30 evaluation cells per drug, so scored panels will be smaller.
+
+### Model inputs
+
+| Feature file | Contents |
+|---|---|
+| `expression_features.npz` | 886 cells by 5,000 genes |
+| `drug_fingerprints.npz` | 246 drugs by 2,048 Morgan fingerprint bits |
+| `drug_graphs.npz` | Molecular graphs with 53 features per atom and 14 per directed bond |
+
+Each response row uses `cell_index` and `drug_index` to retrieve its expression vector and drug representation. The 886-row expression registry covers both screens and includes additional cells beyond the primary evaluation groups; only **427 cells** belong to training.
+
+Expression uses a common-source RNA-seq matrix with `log2(TPM + 1)` applied once. Gene selection and scaling were fitted only on GDSC2 training cells, then applied to all other groups. The supplied features are already processed.
+
+### Training response distribution
+
+![Distribution of GDSC2 training log IC50 values](reports/train_response_distribution.png)
+
+The training median is **1.190**, and the middle 50% lies between **-0.748 and 2.395**. Negative log IC50 values are valid and correspond to IC50 below one micromolar. Finite fitted IC50 values outside the tested dose range are retained and flagged.
+
+Higher pooled CTRPv2 medians reflect different cell and drug mixtures as well as screen differences. The matched-pair analysis will compare identical combinations across screens.
 
 ## Four-model comparison
 
@@ -52,10 +98,23 @@ We will compare the models using per-drug RMSE and Spearman correlation, with co
 - **Drug-class transfer:** compare performance changes across drug classes.
 - **Matched-pair transfer:** compare the same cell-drug pairs across screens and examine response shifts and within-drug ranking.
 
+## Repository files
+
+| File or folder | Purpose |
+|---|---|
+| [README.md](README.md) | Project questions, data summary, model plan, file guide, and progress |
+| [.gitignore](.gitignore) | Excludes local data, Python caches, environments, and training weights from Git |
+| [requirements.txt](requirements.txt) | Package versions used by the current exploration script |
+| [scripts/explore_data.py](scripts/explore_data.py) | Reads response tables and feature shapes, checks split overlap, and produces the data summary and histogram |
+| [docs/data.md](docs/data.md) | Detailed data source, group definitions, column meanings, and feature layout |
+| [reports/data_summary.csv](reports/data_summary.csv) | Dataset sizes, target quartiles, missing-value counts, and duplicate-pair counts |
+| [reports/train_response_distribution.png](reports/train_response_distribution.png) | Histogram of the GDSC2 training log IC50 target |
+| `data/shared_data_v1/` | Local shared response tables, feature matrices, registries, and preprocessing metadata; excluded from Git |
+
 ## Project steps
 
 - [x] Define the prediction task and research questions.
-- [ ] Explore the datasets and document their columns.
+- [x] Explore the datasets and document their columns.
 - [ ] Prepare model inputs and inspect the cell-line splits.
 - [ ] Implement the drug-mean control, ridge regression, and XGBoost.
 - [ ] Build and evaluate the fingerprint MLP.
