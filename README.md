@@ -171,10 +171,70 @@ This provides a linear benchmark using expression and drug structure. The planne
 
 ***The main limitation of our Ridge model is that it assumes the same gene-expression effects for every drug, preventing it from capturing drug-specific relationships between expression and response.***
 
+## XGBoost results
+
+### Why include XGBoost?
+
+XGBoost is the nonlinear tree-ensemble reference between the linear Ridge baseline and the neural models. It uses the same inputs as Ridge and the fingerprint MLP, so it provides a competitive comparison without requiring a learned molecular graph representation.
+
+- **Against Ridge:** assess whether this nonlinear predictor improves on the additive linear model.
+- **Against the fingerprint MLP:** assess whether the neural model improves on a conventional nonlinear method using the same features.
+- **Alongside the MLP-GNN comparison:** help distinguish gains from nonlinear modeling from gains associated with molecular graph representations.
+- **Across screens:** examine whether improvements within GDSC2 also persist in the independent CTRPv2 screen.
+
+A complex neural model does not need to win for this comparison to be useful. Comparable or better XGBoost results would show that fixed fingerprints and tree ensembles remain effective for this study cohort. Expression-specific benefit will be assessed separately with the planned drug-only and shuffled-expression controls.
+
+### Model structure
+
+```mermaid
+flowchart TD
+    A["Cell features: gene expression<br/>5,000 continuous values"] --> C["Concatenation<br/>7,048-dimensional vector"]
+    B["Drug features: Morgan fingerprint<br/>2,048 binary bits"] --> C
+    C --> T1["Regression tree 1<br/>Leaf correction h1"]
+    C --> T2["Regression tree 2<br/>Leaf correction h2"]
+    C --> TT["... Regression tree T<br/>Leaf correction hT"]
+    T1 --> S["Initial prediction + 0.05 x sum of corrections"]
+    T2 --> S
+    TT --> S
+    S --> Y["Predicted log IC50<br/>One continuous value; lower means more sensitive"]
+```
+
+```math
+\hat y_{c,d}=b+\eta\sum_{t=1}^{T}h_t([x_c,f_d]).
+```
+
+Here $b$ is the initial constant prediction, $\eta=0.05$ is the learning rate, and $h_t$ is the correction from tree $t$ before learning-rate shrinkage. $T$ is selected using validation performance. During training, trees are added sequentially to correct the current errors. During prediction, each tree receives the same input vector, routes the pair through feature thresholds, and returns a numeric leaf value. All drugs and cells share one fitted ensemble.
+
+Unlike our Ridge model, a tree can branch on a drug fingerprint bit and then on an expression feature. The relationship between expression and predicted response can therefore depend on drug structure. The [XGBoost model explanation](docs/xgboost.md) develops this mechanism, parameter choices, and metric interpretation.
+
+### Training and results
+
+The updated experiment compares maximum depths **3 and 5** with minimum child weights **1 and 5**: two hyperparameters and four combinations. The search uses seed **718**, learning rate **0.05**, at most **3,000 rounds**, and early stopping after **50 rounds** without improved validation RMSE. *The initial 1,000-round experiment reached its ceiling in every candidate, motivating this extension.*
+
+The lowest overall GDSC2 validation RMSE selects the parameter combination. That combination is then evaluated using training seeds **608, 718, and 828**, keeping the data split, preprocessing, and training procedure fixed. Each seed uses its own validation curve to choose its best iteration. Final results report the **mean and sample standard deviation of metrics**, rather than averaging predictions.
+
+The selected training-only models are evaluated on the same eligible drug panels as the baselines. The [result](reports/xgboost/README.md) explains the tuning records, per-seed predictions, paired comparisons, and uncertainty summaries. The [initial experiment](reports/xgboost/initial_1000/README.md) preserves the earlier code and results.
+
+The selected settings are **maximum depth 5 and minimum child weight 5**. The seed-718 fit selected **1,327 trees**, with validation RMSE **1.068784**, and stopped after **1,377 fitted rounds**. Extending the limit improved its validation RMSE from **1.074644** in the initial experiment. Three candidates stopped early; one shallow-tree candidate reached the 3,000-round ceiling.
+
+| Evaluation group | Drug-mean RMSE | Ridge RMSE | XGBoost RMSE (mean +/- SD) | XGBoost Spearman (mean +/- SD) |
+|---|---:|---:|---:|---:|
+| GDSC2 test | 1.2017 | 1.1323 | 1.0557 +/- 0.0052 | 0.4246 +/- 0.0061 |
+| CTRPv2 held-out shared cells | 1.8182 | 1.6682 | 1.6066 +/- 0.0055 | 0.3990 +/- 0.0076 |
+| CTRPv2 naturally new cells | 1.8752 | 1.7665 | 1.6737 +/- 0.0013 | 0.3960 +/- 0.0046 |
+
+Results report the mean and sample standard deviation across training seeds **608, 718, and 828**. Standard deviation describes run-to-run variation. Per-seed drug-bootstrap 95% confidence intervals are provided in [summary_by_seed.csv](reports/xgboost/summary_by_seed.csv).
+
+XGBoost has lower mean macro RMSE than drug-mean and Ridge in all three evaluation groups. Paired drug-bootstrap intervals for **18 of 18** seed/group/reference comparisons lie below zero; negative RMSE changes favor XGBoost. Full values are in [comparisons_by_seed.csv](reports/xgboost/comparisons_by_seed.csv).
+
+![XGBoost validation curves for the four-candidate search and three training seeds](reports/xgboost/validation_curves.png)
+
+The left panel shows all four search candidates and the original 1,000-round limit. The right panel shows the selected configuration from round 500 onward; dots mark the best validation round of each fit.
+
 ## Planned analyses
 
 - **Expression contribution:** compare the full MLP with drug-only and shuffled-expression controls.
-- **Stability across runs:** evaluate XGBoost, MLP, and GNN over three random seeds.
+- **Stability across runs:** XGBoost is complete for **608, 718, and 828**. MLP and GNN will use the same training seeds, with metric means and sample standard deviations.
 - **Drug-class transfer:** compare performance changes across drug classes.
 - **Matched-pair transfer:** compare the same cell-drug pairs across screens and examine response shifts and within-drug ranking.
 
@@ -184,12 +244,31 @@ This provides a linear benchmark using expression and drug structure. The planne
 |---|---|
 | [README.md](README.md) | Project questions, data summary, model plan, file guide, and progress |
 | [.gitignore](.gitignore) | Excludes local data, Python caches, environments, and training weights from Git |
-| [requirements.txt](requirements.txt) | Package versions used by data exploration, baseline evaluation, and Ridge training |
+| [requirements.txt](requirements.txt) | Package versions used by data exploration, evaluation, Ridge, and XGBoost |
 | [scripts/explore_data.py](scripts/explore_data.py) | Reads response tables and feature shapes, checks split overlap, and produces the data summary and histogram |
 | [scripts/data_utils.py](scripts/data_utils.py) | Loads the five study response tables and feature arrays, assembles fingerprint inputs, and extracts individual drug graphs |
 | [scripts/drug_mean_baseline.py](scripts/drug_mean_baseline.py) | Calculates training-only drug means and evaluates the three test groups with per-drug RMSE and bootstrap confidence intervals |
 | [scripts/evaluation.py](scripts/evaluation.py) | Shared per-drug RMSE, Spearman, count-based reporting panels, and bootstrap summary metrics |
 | [scripts/train_ridge.py](scripts/train_ridge.py) | Fits five Ridge candidates on training data, selects alpha on validation, and evaluates the selected model |
+| [scripts/train_xgboost.py](scripts/train_xgboost.py) | Runs the 3,000-round four-candidate validation search and evaluates the selected configuration with three training seeds |
+| [scripts/plot_xgboost_results.py](scripts/plot_xgboost_results.py) | Plots the four-candidate and selected three-seed validation curves |
+| [reports/xgboost/README.md](reports/xgboost/README.md) | XGBoost settings, selection procedure, and explanations of its result files |
+| [reports/xgboost/validation_search.csv](reports/xgboost/validation_search.csv) | Candidate settings, best and fitted rounds, validation RMSE, runtime, and selection flag |
+| [reports/xgboost/validation_history.csv](reports/xgboost/validation_history.csv) | Round-by-round validation RMSE for all four candidates |
+| [reports/xgboost/validation_curves.png](reports/xgboost/validation_curves.png) | Validation learning curves for parameter selection and three-seed training |
+| [reports/xgboost/predictions.csv](reports/xgboost/predictions.csv) | Primary seed-718 observed and predicted responses for all 28,080 primary evaluation pairs |
+| [reports/xgboost/per_drug.csv](reports/xgboost/per_drug.csv) | Primary seed-718 per-drug RMSE, Spearman, cell counts, and reporting eligibility |
+| [reports/xgboost/summary.csv](reports/xgboost/summary.csv) | Primary seed-718 macro metrics and drug-bootstrap RMSE confidence intervals |
+| [reports/xgboost/comparisons.csv](reports/xgboost/comparisons.csv) | Paired RMSE changes against drug-mean and Ridge with bootstrap intervals |
+| [reports/xgboost/selected_config.json](reports/xgboost/selected_config.json) | Selected tree settings, fixed training parameters, and the three training seeds |
+| [reports/xgboost/seed_details.csv](reports/xgboost/seed_details.csv) | Best and fitted rounds, validation RMSE, and training time for each seed |
+| [reports/xgboost/summary_by_seed.csv](reports/xgboost/summary_by_seed.csv) | Macro metrics and drug-bootstrap intervals for each seed and evaluation group |
+| [reports/xgboost/stability_summary.csv](reports/xgboost/stability_summary.csv) | Mean and sample standard deviation of RMSE and Spearman across the three seeds |
+| [reports/xgboost/comparisons_by_seed.csv](reports/xgboost/comparisons_by_seed.csv) | Paired RMSE changes against drug-mean and Ridge, separately for each seed |
+| `reports/xgboost/seed_608/`, `seed_718/`, `seed_828/` | Each seed's validation history, predictions, per-drug metrics, summary, and paired comparisons |
+| [reports/xgboost/initial_1000/README.md](reports/xgboost/initial_1000/README.md) | Preserved original 1,000-round experiment, including its original training script |
+| `runs/xgboost/seed_<seed>/model.ubj` | Each seed's trained model and best-iteration metadata; excluded from Git |
+| `runs/xgboost/model.ubj` | Selected seed-718 model, retained as the primary-model path; excluded from Git |
 | [reports/ridge/README.md](reports/ridge/README.md) | Ridge fitting choices and explanations of its result files |
 | [reports/ridge/validation_search.csv](reports/ridge/validation_search.csv) | Validation RMSE, solver iterations, runtime, and selection flag for the five alpha candidates |
 | [reports/ridge/predictions.csv](reports/ridge/predictions.csv) | Ridge predictions and observed responses for all 28,080 primary evaluation pairs |
@@ -202,6 +281,7 @@ This provides a linear benchmark using expression and drug structure. The planne
 | [reports/drug_mean/training_means.csv](reports/drug_mean/training_means.csv) | Training-only mean log IC50 and training cell count for each of the 246 drugs |
 | [reports/drug_mean/predictions.csv](reports/drug_mean/predictions.csv) | Observed and predicted responses for all 28,080 primary evaluation pairs, before reporting filters |
 | [docs/data.md](docs/data.md) | Detailed data source, group definitions, column meanings, and feature layout |
+| [docs/xgboost.md](docs/xgboost.md) | XGBoost model role, tree prediction, search rationale, and three-seed interpretation |
 | [docs/ridge.md](docs/ridge.md) | Ridge concepts, shared expression coefficients, validation choices, metrics, and their implementation |
 | [reports/data_summary.csv](reports/data_summary.csv) | Dataset sizes, target quartiles, missing-value counts, and duplicate-pair counts |
 | [reports/train_response_distribution.png](reports/train_response_distribution.png) | Histogram of the GDSC2 training log IC50 target |
@@ -216,7 +296,7 @@ This provides a linear benchmark using expression and drug structure. The planne
 - [x] Add shared data-loading functions for model inputs.
 - [x] Evaluate the drug-mean baseline.
 - [x] Fit and evaluate ridge regression.
-- [ ] Implement XGBoost.
+- [x] Fit and evaluate XGBoost with three training seeds.
 - [ ] Build and evaluate the fingerprint MLP.
 - [ ] Build the molecular GNN and compare all four models.
 - [ ] Run external evaluation and the planned analyses.
