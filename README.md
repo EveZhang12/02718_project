@@ -22,6 +22,8 @@ After preprocessing, we use **629 cell lines, 246 drugs, and 51,446 measured cel
 
 The earlier preparation retained finite log IC50 targets with matched cell identities, valid drug structures, and common expression coverage, then removed unresolved duplicate cell-drug pairs. The selected GDSC2 cohort was split by cell line, and the selected CTRPv2 responses were restricted to drugs represented in GDSC2 training. Source and preprocessing records are saved in the package's `manifest.json` and `audit_provenance/`; see the [data overview](docs/data.md) for details.
 
+The [preprocessing guide](preprocessing/README.md) links the original audit and build code. Run `python preprocessing/shared_preprocessing.py verify` to check the frozen split, package hashes, and training-only expression fit.
+
 ### Splits and evaluation groups
 
 GDSC2 training, validation, and test sets contain different cell identities. Training fits model parameters, validation selects settings, and the test set evaluates held-out cells. CTRPv2 labels are reserved for external evaluation.

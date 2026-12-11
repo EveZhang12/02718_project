@@ -93,8 +93,8 @@ The selected seed-718 fit is reused. Seeds 608 and 828 use the selected settings
 
 To reproduce the formal training, run this from the project root:
 
-```powershell
-& "D:\download\anaconda\envs\compmed_project\python.exe" -B -X utf8 scripts/train_gnn.py
+```sh
+python -B -X utf8 scripts/train_gnn.py
 ```
 
 ## Evaluation

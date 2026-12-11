@@ -8,7 +8,13 @@ After preprocessing, we use a selected cohort of 629 cell lines, 246 drugs, and 
 
 Place the complete package at `data/shared_data_v1/`. The data directory is excluded from Git; the exploration script, this guide, and the small summary outputs are included in the repository.
 
-The manifest records [Zenodo release 21805736](https://zenodo.org/records/21805736) as the source release. Baseline expression uses the common Salmon TPM source distributed with CTRPv2.
+The study uses GDSC2 for model development and CTRPv2 for external evaluation. Both processed archives come from DrEval v46, and both cohorts use the baseline Salmon TPM matrix distributed with CTRPv2. [GDSC resource](https://pubmed.ncbi.nlm.nih.gov/27397505/) · [CTRPv2 resource](https://pubmed.ncbi.nlm.nih.gov/26482930/) · [DrEval v46 data release](https://zenodo.org/records/21805736)
+
+The [preprocessing guide](../preprocessing/README.md) links the source audit, build script, and verification command for the frozen package.
+
+## Cohort selection and split
+
+The audit matches cell lines by Cellosaurus accession and compounds by exact canonical isomeric SMILES. The selected study cohort requires common baseline expression coverage, a valid structure, and a finite CurveCurator log IC50. All rows from unresolved duplicate cell–drug pairs are quarantined. The resulting GDSC2 cell IDs are sorted and permuted with seed 718. The first 20% are reserved for test, then 15% of the remaining cells are assigned to validation. Each count is rounded up, and all responses for a cell follow its assignment. CTRPv2 scoring uses drugs represented in GDSC2 training.
 
 ## Model development and primary evaluation tables
 
@@ -23,6 +29,8 @@ The manifest records [Zenodo release 21805736](https://zenodo.org/records/218057
 The selected GDSC2 cohort has 629 distinct cells, 246 drugs, and 51,446 response pairs. The matrix is incomplete: not every cell has a response for every drug.
 
 These counts describe the selected tables used for model development and primary evaluation. Later per-drug evaluation uses minimum sample counts, so its scored drug panels are smaller.
+
+The regression target is continuous. Finite IC50 estimates outside the tested dose range are retained and flagged. These flags cover 11,424 training responses (32.6%), 2,077 validation responses (33.6%), 3,328 GDSC2 test responses (32.7%), 570 held-out shared CTRPv2 responses (9.9%), and 1,171 naturally new CTRPv2 responses (9.6%). The estimates can therefore reflect extrapolation beyond measured doses, including in the held-out panels. Counts are recorded in the frozen package's `split_summary.csv`.
 
 ## Important columns
 

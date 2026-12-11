@@ -16,7 +16,7 @@ Drug-mean and Ridge are deterministic single fits. XGBoost, MLP, and GNN report 
 
 ![Macro RMSE comparison](macro_rmse_comparison.png)
 
-Bars show macro RMSE. Error bars show seed SD for XGBoost, MLP, and GNN; deterministic references have no seed error bars. The vertical axis starts at zero.
+Bars show macro RMSE on a shared vertical scale starting at zero. Error bars show sample SD across training seeds for XGBoost, MLP, and GNN. Ridge and drug mean each use one fit.
 
 ## Macro within-drug Spearman
 
