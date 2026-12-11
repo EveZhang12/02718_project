@@ -1,0 +1,18 @@
+{
+  "original_retrieved_date": "2026-11-28",
+  "copied_from": "previously cached raw annotation sources; no earlier performance results used",
+  "sources": [
+    {
+      "file": "GDSC2_drug_names.csv",
+      "bytes": 5445,
+      "sha256": "f35b9c9ac57a0779cd4bbd90d0b7ce4148550ed7537cbef053b58f059dee779f",
+      "url": "https://zenodo.org/records/21805736/files/GDSC2.zip"
+    },
+    {
+      "file": "sanger_compounds.csv",
+      "bytes": 46414,
+      "sha256": "d3cbb8b595980b36bf92d54af1da1dd995d2e2ce624c7cc70aacf2a754dce782",
+      "url": "https://ftp.sanger.ac.uk/pub/project/cancerrxgene/releases/current_release/screened_compounds_rel_8.4.csv"
+    }
+  ]
+}

@@ -1,0 +1,727 @@
+model,seed,dataset,pathway,drugs,response_pairs,macro_rmse,macro_spearman,interpret_class
+drug_mean,,CTRPv2_heldout_shared,Apoptosis regulation,4,279,1.772784521715518,,True
+drug_mean,,CTRPv2_heldout_shared,Cell cycle,4,338,1.9245302521577536,,True
+drug_mean,,CTRPv2_heldout_shared,Chromatin histone acetylation,3,272,1.3493938703227493,,True
+drug_mean,,CTRPv2_heldout_shared,Chromatin histone methylation,1,68,1.1686887404960666,,False
+drug_mean,,CTRPv2_heldout_shared,Chromatin other,2,130,2.2122668240893657,,False
+drug_mean,,CTRPv2_heldout_shared,DNA replication,8,598,2.330267106583209,,True
+drug_mean,,CTRPv2_heldout_shared,EGFR signaling,2,152,1.7678813290340618,,False
+drug_mean,,CTRPv2_heldout_shared,ERK MAPK signaling,2,131,2.3901135269654485,,False
+drug_mean,,CTRPv2_heldout_shared,Genome integrity,3,283,1.6719426727506803,,True
+drug_mean,,CTRPv2_heldout_shared,Hormone-related,1,49,1.346371031718827,,False
+drug_mean,,CTRPv2_heldout_shared,IGF1R signaling,3,240,1.1062298506458872,,True
+drug_mean,,CTRPv2_heldout_shared,Metabolism,1,65,1.917273745181031,,False
+drug_mean,,CTRPv2_heldout_shared,Mitosis,2,145,4.415692020405134,,False
+drug_mean,,CTRPv2_heldout_shared,Other,6,363,1.8213666866284008,,False
+drug_mean,,CTRPv2_heldout_shared,"Other, kinases",2,173,1.6265673405913788,,False
+drug_mean,,CTRPv2_heldout_shared,PI3K/MTOR signaling,6,506,1.7660725078858162,,True
+drug_mean,,CTRPv2_heldout_shared,Protein stability and degradation,3,230,1.50910191338804,,True
+drug_mean,,CTRPv2_heldout_shared,RTK signaling,5,425,1.5128875118605685,,True
+drug_mean,,CTRPv2_heldout_shared,Unmapped,5,416,1.431469505058286,,False
+drug_mean,,CTRPv2_heldout_shared,p53 pathway,2,122,1.1677267868370125,,False
+drug_mean,,CTRPv2_naturally_new,ABL signaling,1,56,2.253463499543874,,False
+drug_mean,,CTRPv2_naturally_new,Apoptosis regulation,4,563,1.929032321253809,,True
+drug_mean,,CTRPv2_naturally_new,Cell cycle,4,749,1.883677768964497,,True
+drug_mean,,CTRPv2_naturally_new,Chromatin histone acetylation,3,586,1.3973739549781523,,True
+drug_mean,,CTRPv2_naturally_new,Chromatin histone methylation,1,142,1.1782589775077903,,False
+drug_mean,,CTRPv2_naturally_new,Chromatin other,2,265,2.1052954683599228,,False
+drug_mean,,CTRPv2_naturally_new,DNA replication,8,1312,2.308602164859874,,True
+drug_mean,,CTRPv2_naturally_new,EGFR signaling,2,316,1.9658295795361185,,False
+drug_mean,,CTRPv2_naturally_new,ERK MAPK signaling,4,382,3.1737410717849555,,True
+drug_mean,,CTRPv2_naturally_new,Genome integrity,3,585,1.7064617065017893,,True
+drug_mean,,CTRPv2_naturally_new,Hormone-related,1,102,1.3806278248994088,,False
+drug_mean,,CTRPv2_naturally_new,IGF1R signaling,3,529,1.1946216037568984,,True
+drug_mean,,CTRPv2_naturally_new,JNK and p38 signaling,1,45,1.381447122763942,,False
+drug_mean,,CTRPv2_naturally_new,Metabolism,1,138,1.6939507914581002,,False
+drug_mean,,CTRPv2_naturally_new,Mitosis,3,334,4.114713203454316,,True
+drug_mean,,CTRPv2_naturally_new,Other,6,767,1.6468976445248467,,False
+drug_mean,,CTRPv2_naturally_new,"Other, kinases",2,352,1.6749148847275328,,False
+drug_mean,,CTRPv2_naturally_new,PI3K/MTOR signaling,6,1040,1.7681435312363536,,True
+drug_mean,,CTRPv2_naturally_new,Protein stability and degradation,3,467,1.4868107294097122,,True
+drug_mean,,CTRPv2_naturally_new,RTK signaling,5,929,1.3290251216525824,,True
+drug_mean,,CTRPv2_naturally_new,Unmapped,5,919,1.4735996708937467,,False
+drug_mean,,CTRPv2_naturally_new,p53 pathway,3,311,1.046477719856829,,True
+drug_mean,,GDSC2_test,ABL signaling,1,37,2.291783170369838,,False
+drug_mean,,GDSC2_test,Apoptosis regulation,10,717,1.3746368970066722,,True
+drug_mean,,GDSC2_test,Cell cycle,8,673,1.1286818057094803,,True
+drug_mean,,GDSC2_test,Chromatin histone acetylation,3,297,0.9404990751482134,,True
+drug_mean,,GDSC2_test,Chromatin histone methylation,2,80,0.7408560988299315,,False
+drug_mean,,GDSC2_test,Chromatin other,4,184,1.6602170374401397,,True
+drug_mean,,GDSC2_test,Cytoskeleton,1,39,0.8511674476350314,,False
+drug_mean,,GDSC2_test,DNA replication,15,980,1.3788223275585798,,True
+drug_mean,,GDSC2_test,EGFR signaling,2,140,1.4273554380203217,,False
+drug_mean,,GDSC2_test,ERK MAPK signaling,7,322,1.6496340307837858,,True
+drug_mean,,GDSC2_test,Genome integrity,8,540,1.1311609179128481,,True
+drug_mean,,GDSC2_test,Hormone-related,1,38,0.6659929690738196,,False
+drug_mean,,GDSC2_test,IGF1R signaling,3,214,0.8751887353184529,,True
+drug_mean,,GDSC2_test,Metabolism,3,155,1.1303910844578868,,True
+drug_mean,,GDSC2_test,Mitosis,6,403,1.404601306219705,,True
+drug_mean,,GDSC2_test,Other,5,353,1.0477345976996184,,False
+drug_mean,,GDSC2_test,"Other, kinases",5,287,1.1390727131238463,,True
+drug_mean,,GDSC2_test,PI3K/MTOR signaling,16,959,1.1981985417929844,,True
+drug_mean,,GDSC2_test,Protein stability and degradation,5,355,0.7169966723750353,,True
+drug_mean,,GDSC2_test,RTK signaling,6,445,1.1844842625674337,,True
+drug_mean,,GDSC2_test,Unclassified,12,728,1.0267283892518801,,False
+drug_mean,,GDSC2_test,Unmapped,7,529,1.2904030390307824,,False
+drug_mean,,GDSC2_test,WNT signaling,2,117,0.5760252371870483,,False
+drug_mean,,GDSC2_test,p53 pathway,2,96,0.8075616205527115,,False
+ridge,,CTRPv2_heldout_shared,Apoptosis regulation,4,279,1.6594970892767857,0.33664378362439207,True
+ridge,,CTRPv2_heldout_shared,Cell cycle,4,338,1.7646139582030438,0.514825721355509,True
+ridge,,CTRPv2_heldout_shared,Chromatin histone acetylation,3,272,1.1655432902564289,0.550684360864631,True
+ridge,,CTRPv2_heldout_shared,Chromatin histone methylation,1,68,1.0275328211352277,0.3872580829866014,False
+ridge,,CTRPv2_heldout_shared,Chromatin other,2,130,1.9092557776194257,0.4909199399492453,False
+ridge,,CTRPv2_heldout_shared,DNA replication,8,598,2.0886297964979734,0.5217117352613843,True
+ridge,,CTRPv2_heldout_shared,EGFR signaling,2,152,1.7459461294341576,0.1828945835760046,False
+ridge,,CTRPv2_heldout_shared,ERK MAPK signaling,2,131,2.3130841194818412,0.05899323190940095,False
+ridge,,CTRPv2_heldout_shared,Genome integrity,3,283,1.54923659529792,0.4539929826260862,True
+ridge,,CTRPv2_heldout_shared,Hormone-related,1,49,1.3154072544246596,0.1590816326530612,False
+ridge,,CTRPv2_heldout_shared,IGF1R signaling,3,240,1.0169397218042568,0.31208931573300386,True
+ridge,,CTRPv2_heldout_shared,Metabolism,1,65,1.7252022321970988,0.4477709790209789,False
+ridge,,CTRPv2_heldout_shared,Mitosis,2,145,4.192171314553074,0.33931411299697745,False
+ridge,,CTRPv2_heldout_shared,Other,6,363,1.5916760110755348,0.5318812289192267,False
+ridge,,CTRPv2_heldout_shared,"Other, kinases",2,173,1.4313667485438737,0.27183821952566545,False
+ridge,,CTRPv2_heldout_shared,PI3K/MTOR signaling,6,506,1.659438420388706,0.26153112065959516,True
+ridge,,CTRPv2_heldout_shared,Protein stability and degradation,3,230,1.491077609565666,0.22229490172707456,True
+ridge,,CTRPv2_heldout_shared,RTK signaling,5,425,1.357159714670641,0.39535461664875415,True
+ridge,,CTRPv2_heldout_shared,Unmapped,5,416,1.3866147831578222,0.2974947619358446,False
+ridge,,CTRPv2_heldout_shared,p53 pathway,2,122,0.9421791496402605,0.46862622423441547,False
+ridge,,CTRPv2_naturally_new,ABL signaling,1,56,2.176994792760889,0.0461380724538619,False
+ridge,,CTRPv2_naturally_new,Apoptosis regulation,4,563,1.8469482745236891,0.26022452366002274,True
+ridge,,CTRPv2_naturally_new,Cell cycle,4,749,1.7499512621308577,0.46362301414624774,True
+ridge,,CTRPv2_naturally_new,Chromatin histone acetylation,3,586,1.207186697469098,0.5287874356431018,True
+ridge,,CTRPv2_naturally_new,Chromatin histone methylation,1,142,1.129668036761928,0.2099306147852746,False
+ridge,,CTRPv2_naturally_new,Chromatin other,2,265,1.873052089598492,0.48300345560781516,False
+ridge,,CTRPv2_naturally_new,DNA replication,8,1312,2.125510472815016,0.4249160240163435,True
+ridge,,CTRPv2_naturally_new,EGFR signaling,2,316,1.9888073095342733,0.18721367887926949,False
+ridge,,CTRPv2_naturally_new,ERK MAPK signaling,4,382,3.1336082543960533,0.12469473124379607,True
+ridge,,CTRPv2_naturally_new,Genome integrity,3,585,1.5995663276954677,0.42018760857825566,True
+ridge,,CTRPv2_naturally_new,Hormone-related,1,102,1.419815829457313,0.0970025614783065,False
+ridge,,CTRPv2_naturally_new,IGF1R signaling,3,529,1.1224734801737946,0.31921659683499065,True
+ridge,,CTRPv2_naturally_new,JNK and p38 signaling,1,45,1.5561464424379488,0.4994729907773385,False
+ridge,,CTRPv2_naturally_new,Metabolism,1,138,1.5698169506351245,0.4108116870515012,False
+ridge,,CTRPv2_naturally_new,Mitosis,3,334,3.9618881093779876,0.23612326420192345,True
+ridge,,CTRPv2_naturally_new,Other,6,767,1.4533381510612269,0.5179646506786623,False
+ridge,,CTRPv2_naturally_new,"Other, kinases",2,352,1.5397453903833744,0.3217654836549336,False
+ridge,,CTRPv2_naturally_new,PI3K/MTOR signaling,6,1040,1.6496907237792982,0.3219739011354921,True
+ridge,,CTRPv2_naturally_new,Protein stability and degradation,3,467,1.4706392182853143,0.16444330350667305,True
+ridge,,CTRPv2_naturally_new,RTK signaling,5,929,1.238310657819263,0.31089267192944314,True
+ridge,,CTRPv2_naturally_new,Unmapped,5,919,1.4577228981944608,0.22816374189596877,False
+ridge,,CTRPv2_naturally_new,p53 pathway,3,311,0.8847100231613604,0.5237637087678572,True
+ridge,,GDSC2_test,ABL signaling,1,37,2.030495672486901,0.3677098150782361,False
+ridge,,GDSC2_test,Apoptosis regulation,10,717,1.2896527859405311,0.35972932327555646,True
+ridge,,GDSC2_test,Cell cycle,8,673,1.0144196170441093,0.4679031916401625,True
+ridge,,GDSC2_test,Chromatin histone acetylation,3,297,0.8351126996669439,0.46019124744353684,True
+ridge,,GDSC2_test,Chromatin histone methylation,2,80,0.7517850378401637,0.39268821678962884,False
+ridge,,GDSC2_test,Chromatin other,4,184,1.4581554856955514,0.5336690010922718,True
+ridge,,GDSC2_test,Cytoskeleton,1,39,0.9314076125364884,0.0593117408906882,False
+ridge,,GDSC2_test,DNA replication,15,980,1.1948990877818748,0.5476780584108238,True
+ridge,,GDSC2_test,EGFR signaling,2,140,1.4296710665359011,0.31547623318117546,False
+ridge,,GDSC2_test,ERK MAPK signaling,7,322,1.6602210362580234,0.11619709889338017,True
+ridge,,GDSC2_test,Genome integrity,8,540,1.0452461494438468,0.43973251863575535,True
+ridge,,GDSC2_test,Hormone-related,1,38,0.809192557938943,0.2296750191487033,False
+ridge,,GDSC2_test,IGF1R signaling,3,214,0.8285118532506927,0.3269858315220842,True
+ridge,,GDSC2_test,Metabolism,3,155,1.0664557368040415,0.33376589926706046,True
+ridge,,GDSC2_test,Mitosis,6,403,1.282598839745461,0.4568200627769143,True
+ridge,,GDSC2_test,Other,5,353,0.9978398947837392,0.4485427386695391,False
+ridge,,GDSC2_test,"Other, kinases",5,287,0.9672101441577737,0.598308615176701,True
+ridge,,GDSC2_test,PI3K/MTOR signaling,16,959,1.2060364336790024,0.1812310838764275,True
+ridge,,GDSC2_test,Protein stability and degradation,5,355,0.8209842899702082,0.15732816934038427,True
+ridge,,GDSC2_test,RTK signaling,6,445,1.1067723555434907,0.33542466067808685,True
+ridge,,GDSC2_test,Unclassified,12,728,0.9764759850959925,0.3933035847486153,False
+ridge,,GDSC2_test,Unmapped,7,529,1.235950021455698,0.37968889495479274,False
+ridge,,GDSC2_test,WNT signaling,2,117,0.6749949127956538,0.2156231571261799,False
+ridge,,GDSC2_test,p53 pathway,2,96,0.6881077483357622,0.5394844707893862,False
+xgboost,608,CTRPv2_heldout_shared,Apoptosis regulation,4,279,1.529466536593826,0.45509288672335435,True
+xgboost,608,CTRPv2_heldout_shared,Cell cycle,4,338,1.7151161569819888,0.4714668319343739,True
+xgboost,608,CTRPv2_heldout_shared,Chromatin histone acetylation,3,272,1.1484336871765533,0.512237366374184,True
+xgboost,608,CTRPv2_heldout_shared,Chromatin histone methylation,1,68,1.0734796994085578,0.4029087300072527,False
+xgboost,608,CTRPv2_heldout_shared,Chromatin other,2,130,1.7306056851797478,0.43265347808789156,False
+xgboost,608,CTRPv2_heldout_shared,DNA replication,8,598,1.950959046357868,0.5446473198662566,True
+xgboost,608,CTRPv2_heldout_shared,EGFR signaling,2,152,1.7128021470517645,0.2398324447829398,False
+xgboost,608,CTRPv2_heldout_shared,ERK MAPK signaling,2,131,2.1273787519098506,0.12143913857551306,False
+xgboost,608,CTRPv2_heldout_shared,Genome integrity,3,283,1.5762284964908464,0.38375485439551243,True
+xgboost,608,CTRPv2_heldout_shared,Hormone-related,1,49,1.3469364676399038,0.106734693877551,False
+xgboost,608,CTRPv2_heldout_shared,IGF1R signaling,3,240,0.9734866054180396,0.3404139873327307,True
+xgboost,608,CTRPv2_heldout_shared,Metabolism,1,65,1.620394672117742,0.5842657342657342,False
+xgboost,608,CTRPv2_heldout_shared,Mitosis,2,145,3.862636845465242,0.3524929156185045,False
+xgboost,608,CTRPv2_heldout_shared,Other,6,363,1.6096936605056704,0.4553164761990622,False
+xgboost,608,CTRPv2_heldout_shared,"Other, kinases",2,173,1.3805564094339917,0.28476356025224153,False
+xgboost,608,CTRPv2_heldout_shared,PI3K/MTOR signaling,6,506,1.6722753764641587,0.22156440419481468,True
+xgboost,608,CTRPv2_heldout_shared,Protein stability and degradation,3,230,1.4154537216691934,0.2633913513885998,True
+xgboost,608,CTRPv2_heldout_shared,RTK signaling,5,425,1.33335253386842,0.43199875094794243,True
+xgboost,608,CTRPv2_heldout_shared,Unmapped,5,416,1.3274979542116494,0.3902899228216388,False
+xgboost,608,CTRPv2_heldout_shared,p53 pathway,2,122,1.0669852455090343,0.33998619057741,False
+xgboost,608,CTRPv2_naturally_new,ABL signaling,1,56,1.9661958254211145,0.0201640464798359,False
+xgboost,608,CTRPv2_naturally_new,Apoptosis regulation,4,563,1.7243914017110864,0.4512228279446551,True
+xgboost,608,CTRPv2_naturally_new,Cell cycle,4,749,1.678049238121923,0.5137858708832679,True
+xgboost,608,CTRPv2_naturally_new,Chromatin histone acetylation,3,586,1.1577291833043564,0.6022877860328193,True
+xgboost,608,CTRPv2_naturally_new,Chromatin histone methylation,1,142,1.1006027526263955,0.2467251058800354,False
+xgboost,608,CTRPv2_naturally_new,Chromatin other,2,265,1.7443638427242054,0.46564623033018554,False
+xgboost,608,CTRPv2_naturally_new,DNA replication,8,1312,1.953569082647163,0.5121709641854679,True
+xgboost,608,CTRPv2_naturally_new,EGFR signaling,2,316,1.893509896626762,0.26038630692575726,False
+xgboost,608,CTRPv2_naturally_new,ERK MAPK signaling,4,382,2.74835056026717,0.3280517448019075,True
+xgboost,608,CTRPv2_naturally_new,Genome integrity,3,585,1.5938088494427254,0.4137489785038073,True
+xgboost,608,CTRPv2_naturally_new,Hormone-related,1,102,1.4019393166951726,0.1657949347190573,False
+xgboost,608,CTRPv2_naturally_new,IGF1R signaling,3,529,1.0812931405419886,0.3481918369570312,True
+xgboost,608,CTRPv2_naturally_new,JNK and p38 signaling,1,45,1.4801564885566312,0.3686429512516469,False
+xgboost,608,CTRPv2_naturally_new,Metabolism,1,138,1.4293777365744509,0.529020135208875,False
+xgboost,608,CTRPv2_naturally_new,Mitosis,3,334,3.7107176740571237,0.29263869525047104,True
+xgboost,608,CTRPv2_naturally_new,Other,6,767,1.4486003236865928,0.48412626897550043,False
+xgboost,608,CTRPv2_naturally_new,"Other, kinases",2,352,1.465348573313641,0.3771821119252666,False
+xgboost,608,CTRPv2_naturally_new,PI3K/MTOR signaling,6,1040,1.6313422749252204,0.3192628467125726,True
+xgboost,608,CTRPv2_naturally_new,Protein stability and degradation,3,467,1.381080057751482,0.3441597567777852,True
+xgboost,608,CTRPv2_naturally_new,RTK signaling,5,929,1.1749868689564813,0.3574568523275712,True
+xgboost,608,CTRPv2_naturally_new,Unmapped,5,919,1.3884111742150513,0.3119801445036393,False
+xgboost,608,CTRPv2_naturally_new,p53 pathway,3,311,0.9489402782155052,0.47852058093133687,True
+xgboost,608,GDSC2_test,ABL signaling,1,37,1.8719051442999,0.5742057847321004,False
+xgboost,608,GDSC2_test,Apoptosis regulation,10,717,1.1513502684713792,0.4645787711133039,True
+xgboost,608,GDSC2_test,Cell cycle,8,673,0.9934995469187222,0.43120598607797944,True
+xgboost,608,GDSC2_test,Chromatin histone acetylation,3,297,0.8215887508828147,0.4836327963729749,True
+xgboost,608,GDSC2_test,Chromatin histone methylation,2,80,0.7088240689329603,0.3064770274654741,False
+xgboost,608,GDSC2_test,Chromatin other,4,184,1.2985349243718036,0.5537952412602377,True
+xgboost,608,GDSC2_test,Cytoskeleton,1,39,0.8429884970751871,0.1479757085020243,False
+xgboost,608,GDSC2_test,DNA replication,15,980,1.137679493405731,0.5443076900364148,True
+xgboost,608,GDSC2_test,EGFR signaling,2,140,1.3134568496495138,0.30735828243966745,False
+xgboost,608,GDSC2_test,ERK MAPK signaling,7,322,1.5442228913889298,0.25726825383760993,True
+xgboost,608,GDSC2_test,Genome integrity,8,540,0.9912276671392668,0.47277805278714546,True
+xgboost,608,GDSC2_test,Hormone-related,1,38,0.6607612172043966,0.3406280774701827,False
+xgboost,608,GDSC2_test,IGF1R signaling,3,214,0.8179270181636085,0.31519501677163286,True
+xgboost,608,GDSC2_test,Metabolism,3,155,0.9902855107877481,0.45129149115369155,True
+xgboost,608,GDSC2_test,Mitosis,6,403,1.1776996449586765,0.48000744552335367,True
+xgboost,608,GDSC2_test,Other,5,353,0.9208213327040304,0.4942715578384719,False
+xgboost,608,GDSC2_test,"Other, kinases",5,287,0.9154587703642196,0.6086383307221391,True
+xgboost,608,GDSC2_test,PI3K/MTOR signaling,16,959,1.152523820032304,0.24594834036280977,True
+xgboost,608,GDSC2_test,Protein stability and degradation,5,355,0.7027346434401937,0.28109820255654616,True
+xgboost,608,GDSC2_test,RTK signaling,6,445,1.0746675930469716,0.3565525376418986,True
+xgboost,608,GDSC2_test,Unclassified,12,728,0.9025730484302278,0.4736447491976327,False
+xgboost,608,GDSC2_test,Unmapped,7,529,1.212564956955217,0.3886637469329371,False
+xgboost,608,GDSC2_test,WNT signaling,2,117,0.5582559121177177,0.3388869371659186,False
+xgboost,608,GDSC2_test,p53 pathway,2,96,0.7046249229401361,0.4506889116120807,False
+xgboost,718,CTRPv2_heldout_shared,Apoptosis regulation,4,279,1.5387198323591678,0.44952357129495046,True
+xgboost,718,CTRPv2_heldout_shared,Cell cycle,4,338,1.6831092061744553,0.5603544448541238,True
+xgboost,718,CTRPv2_heldout_shared,Chromatin histone acetylation,3,272,1.1321607135748568,0.5321935057573438,True
+xgboost,718,CTRPv2_heldout_shared,Chromatin histone methylation,1,68,1.1045240133007892,0.1897927243577508,False
+xgboost,718,CTRPv2_heldout_shared,Chromatin other,2,130,1.734961221158501,0.4572237577700041,False
+xgboost,718,CTRPv2_heldout_shared,DNA replication,8,598,1.9210429505736133,0.5961843219176621,True
+xgboost,718,CTRPv2_heldout_shared,EGFR signaling,2,152,1.718482275306253,0.22362886967429768,False
+xgboost,718,CTRPv2_heldout_shared,ERK MAPK signaling,2,131,2.1348881348783153,0.2125713895477449,False
+xgboost,718,CTRPv2_heldout_shared,Genome integrity,3,283,1.5897046437312026,0.3308249397087229,True
+xgboost,718,CTRPv2_heldout_shared,Hormone-related,1,49,1.324504014425976,0.021938775510204,False
+xgboost,718,CTRPv2_heldout_shared,IGF1R signaling,3,240,0.9773639989091816,0.3678068049824131,True
+xgboost,718,CTRPv2_heldout_shared,Metabolism,1,65,1.5817829838265078,0.641826923076923,False
+xgboost,718,CTRPv2_heldout_shared,Mitosis,2,145,3.88251581925505,0.3654061391563075,False
+xgboost,718,CTRPv2_heldout_shared,Other,6,363,1.6194851516485949,0.4690012237372314,False
+xgboost,718,CTRPv2_heldout_shared,"Other, kinases",2,173,1.41447698284658,0.2677620046756934,False
+xgboost,718,CTRPv2_heldout_shared,PI3K/MTOR signaling,6,506,1.6784757283578366,0.21750853958630242,True
+xgboost,718,CTRPv2_heldout_shared,Protein stability and degradation,3,230,1.4035435482378713,0.2883574166859822,True
+xgboost,718,CTRPv2_heldout_shared,RTK signaling,5,425,1.3296601257807312,0.4324367806641998,True
+xgboost,718,CTRPv2_heldout_shared,Unmapped,5,416,1.3189133294190376,0.37624944863243126,False
+xgboost,718,CTRPv2_heldout_shared,p53 pathway,2,122,1.0727557204281273,0.4354988505460362,False
+xgboost,718,CTRPv2_naturally_new,ABL signaling,1,56,2.117949461325371,0.1250170881749829,False
+xgboost,718,CTRPv2_naturally_new,Apoptosis regulation,4,563,1.7068318973941303,0.4644955289263093,True
+xgboost,718,CTRPv2_naturally_new,Cell cycle,4,749,1.6808029421708883,0.5070827800588061,True
+xgboost,718,CTRPv2_naturally_new,Chromatin histone acetylation,3,586,1.1600530906656792,0.5775731715665744,True
+xgboost,718,CTRPv2_naturally_new,Chromatin histone methylation,1,142,1.0859148007431385,0.2511677713955209,False
+xgboost,718,CTRPv2_naturally_new,Chromatin other,2,265,1.7371278744327814,0.49053195715431264,False
+xgboost,718,CTRPv2_naturally_new,DNA replication,8,1312,1.9370025852581765,0.543914276038534,True
+xgboost,718,CTRPv2_naturally_new,EGFR signaling,2,316,1.9077942976736324,0.2995099102659453,False
+xgboost,718,CTRPv2_naturally_new,ERK MAPK signaling,4,382,2.796684395533858,0.2812701459489009,True
+xgboost,718,CTRPv2_naturally_new,Genome integrity,3,585,1.591205378254065,0.39974210856546927,True
+xgboost,718,CTRPv2_naturally_new,Hormone-related,1,102,1.3936437743409067,0.1245059400286116,False
+xgboost,718,CTRPv2_naturally_new,IGF1R signaling,3,529,1.0872877771152454,0.33940449537058,True
+xgboost,718,CTRPv2_naturally_new,JNK and p38 signaling,1,45,1.3983605298951918,0.1996047430830039,False
+xgboost,718,CTRPv2_naturally_new,Metabolism,1,138,1.3964717098900274,0.5820990938128583,False
+xgboost,718,CTRPv2_naturally_new,Mitosis,3,334,3.693602530262904,0.3266262057027915,True
+xgboost,718,CTRPv2_naturally_new,Other,6,767,1.4586908827576537,0.47403763843256724,False
+xgboost,718,CTRPv2_naturally_new,"Other, kinases",2,352,1.4898121265492015,0.33437325319673616,False
+xgboost,718,CTRPv2_naturally_new,PI3K/MTOR signaling,6,1040,1.6344048259034727,0.3302856636840564,True
+xgboost,718,CTRPv2_naturally_new,Protein stability and degradation,3,467,1.3870332320406975,0.2874550527882282,True
+xgboost,718,CTRPv2_naturally_new,RTK signaling,5,929,1.1896969910380215,0.31039473420613284,True
+xgboost,718,CTRPv2_naturally_new,Unmapped,5,919,1.372527853934921,0.3616097747015409,False
+xgboost,718,CTRPv2_naturally_new,p53 pathway,3,311,0.9617988681368231,0.43449602488314426,True
+xgboost,718,GDSC2_test,ABL signaling,1,37,1.956309187327341,0.5310573731626362,False
+xgboost,718,GDSC2_test,Apoptosis regulation,10,717,1.1492763154238457,0.4747636367983098,True
+xgboost,718,GDSC2_test,Cell cycle,8,673,0.9631730900555928,0.4968011133415856,True
+xgboost,718,GDSC2_test,Chromatin histone acetylation,3,297,0.8106018512728879,0.4897359432558739,True
+xgboost,718,GDSC2_test,Chromatin histone methylation,2,80,0.6731227383680863,0.40278675111794504,False
+xgboost,718,GDSC2_test,Chromatin other,4,184,1.3281879163328452,0.5170527814465826,True
+xgboost,718,GDSC2_test,Cytoskeleton,1,39,0.8954664366880681,-0.1054655870445344,False
+xgboost,718,GDSC2_test,DNA replication,15,980,1.1090603299230675,0.5720013599541183,True
+xgboost,718,GDSC2_test,EGFR signaling,2,140,1.2982147539450901,0.30479145928058327,False
+xgboost,718,GDSC2_test,ERK MAPK signaling,7,322,1.5152737950449098,0.3106010271386796,True
+xgboost,718,GDSC2_test,Genome integrity,8,540,0.9976986330907263,0.4529764025837065,True
+xgboost,718,GDSC2_test,Hormone-related,1,38,0.6600107514328413,0.2747565379144326,False
+xgboost,718,GDSC2_test,IGF1R signaling,3,214,0.7808749175227149,0.37943470477913194,True
+xgboost,718,GDSC2_test,Metabolism,3,155,0.9962953989180079,0.45475457056316243,True
+xgboost,718,GDSC2_test,Mitosis,6,403,1.1936373294958111,0.46161667058616,True
+xgboost,718,GDSC2_test,Other,5,353,0.9297873698270301,0.5059676948459559,False
+xgboost,718,GDSC2_test,"Other, kinases",5,287,0.8962467113031881,0.6282342782907865,True
+xgboost,718,GDSC2_test,PI3K/MTOR signaling,16,959,1.1496802894592344,0.2492456231396296,True
+xgboost,718,GDSC2_test,Protein stability and degradation,5,355,0.7009247096424467,0.27427198551565024,True
+xgboost,718,GDSC2_test,RTK signaling,6,445,1.053055923351152,0.3782284233088993,True
+xgboost,718,GDSC2_test,Unclassified,12,728,0.8954336115610243,0.4827824616458897,False
+xgboost,718,GDSC2_test,Unmapped,7,529,1.1901249657334583,0.40697569278381324,False
+xgboost,718,GDSC2_test,WNT signaling,2,117,0.5791823159409397,0.24206807765730579,False
+xgboost,718,GDSC2_test,p53 pathway,2,96,0.6804287752720495,0.4985751675356658,False
+xgboost,828,CTRPv2_heldout_shared,Apoptosis regulation,4,279,1.50956558745163,0.48241132964892475,True
+xgboost,828,CTRPv2_heldout_shared,Cell cycle,4,338,1.68005715643864,0.5268522640359518,True
+xgboost,828,CTRPv2_heldout_shared,Chromatin histone acetylation,3,272,1.1288616115378802,0.5694172892623697,True
+xgboost,828,CTRPv2_heldout_shared,Chromatin histone methylation,1,68,1.0556624498289042,0.291216551513532,False
+xgboost,828,CTRPv2_heldout_shared,Chromatin other,2,130,1.658737130253432,0.5068531826485617,False
+xgboost,828,CTRPv2_heldout_shared,DNA replication,8,598,1.914825414794028,0.5641903979735117,True
+xgboost,828,CTRPv2_heldout_shared,EGFR signaling,2,152,1.7423891322514322,0.18140540298373725,False
+xgboost,828,CTRPv2_heldout_shared,ERK MAPK signaling,2,131,2.109859669350282,0.1895502594690557,False
+xgboost,828,CTRPv2_heldout_shared,Genome integrity,3,283,1.5624487380583014,0.3923838259612071,True
+xgboost,828,CTRPv2_heldout_shared,Hormone-related,1,49,1.3505706992340212,-0.0839795918367346,False
+xgboost,828,CTRPv2_heldout_shared,IGF1R signaling,3,240,0.985127067580212,0.32298041079706846,True
+xgboost,828,CTRPv2_heldout_shared,Metabolism,1,65,1.5807970617797682,0.625,False
+xgboost,828,CTRPv2_heldout_shared,Mitosis,2,145,3.8511555482764774,0.41565830992267927,False
+xgboost,828,CTRPv2_heldout_shared,Other,6,363,1.5922404924468496,0.5246880025406735,False
+xgboost,828,CTRPv2_heldout_shared,"Other, kinases",2,173,1.4003163598691684,0.2754767495145363,False
+xgboost,828,CTRPv2_heldout_shared,PI3K/MTOR signaling,6,506,1.6765976496386117,0.20607742644589985,True
+xgboost,828,CTRPv2_heldout_shared,Protein stability and degradation,3,230,1.423974426332044,0.22787593544036747,True
+xgboost,828,CTRPv2_heldout_shared,RTK signaling,5,425,1.3364980125632668,0.4043386223505593,True
+xgboost,828,CTRPv2_heldout_shared,Unmapped,5,416,1.3504298966516732,0.358994206463888,False
+xgboost,828,CTRPv2_heldout_shared,p53 pathway,2,122,1.0487604526060814,0.4296034461650486,False
+xgboost,828,CTRPv2_naturally_new,ABL signaling,1,56,2.042050187532209,0.1101161995898838,False
+xgboost,828,CTRPv2_naturally_new,Apoptosis regulation,4,563,1.715384083974081,0.45022477239078496,True
+xgboost,828,CTRPv2_naturally_new,Cell cycle,4,749,1.6815395802087743,0.4811561551881381,True
+xgboost,828,CTRPv2_naturally_new,Chromatin histone acetylation,3,586,1.1555829193117475,0.5619132605029089,True
+xgboost,828,CTRPv2_naturally_new,Chromatin histone methylation,1,142,1.0680020859969142,0.3389397536835355,False
+xgboost,828,CTRPv2_naturally_new,Chromatin other,2,265,1.74993318982989,0.4350649846777353,False
+xgboost,828,CTRPv2_naturally_new,DNA replication,8,1312,1.9353023070120292,0.5123278622256426,True
+xgboost,828,CTRPv2_naturally_new,EGFR signaling,2,316,1.907218267078278,0.30449470189399896,False
+xgboost,828,CTRPv2_naturally_new,ERK MAPK signaling,4,382,2.7690032029847345,0.28587656445764686,True
+xgboost,828,CTRPv2_naturally_new,Genome integrity,3,585,1.59966179348233,0.3857884880933313,True
+xgboost,828,CTRPv2_naturally_new,Hormone-related,1,102,1.3946931293231837,0.0700533217228062,False
+xgboost,828,CTRPv2_naturally_new,IGF1R signaling,3,529,1.0959760336529287,0.3067585171851204,True
+xgboost,828,CTRPv2_naturally_new,JNK and p38 signaling,1,45,1.4235731962352054,0.2907773386034255,False
+xgboost,828,CTRPv2_naturally_new,Metabolism,1,138,1.4090724527941283,0.5528563502736369,False
+xgboost,828,CTRPv2_naturally_new,Mitosis,3,334,3.7218269490677254,0.26487474900190233,True
+xgboost,828,CTRPv2_naturally_new,Other,6,767,1.4462414559928416,0.4774423360017485,False
+xgboost,828,CTRPv2_naturally_new,"Other, kinases",2,352,1.5003524851892411,0.280268892053789,False
+xgboost,828,CTRPv2_naturally_new,PI3K/MTOR signaling,6,1040,1.6377601784834395,0.32243324845028537,True
+xgboost,828,CTRPv2_naturally_new,Protein stability and degradation,3,467,1.3765286735325926,0.37138574434640564,True
+xgboost,828,CTRPv2_naturally_new,RTK signaling,5,929,1.1940029603609117,0.3344553178360469,True
+xgboost,828,CTRPv2_naturally_new,Unmapped,5,919,1.3880062917631455,0.3436342442957731,False
+xgboost,828,CTRPv2_naturally_new,p53 pathway,3,311,0.9308089611888558,0.510412430471377,True
+xgboost,828,GDSC2_test,ABL signaling,1,37,1.8667366070820617,0.4573257467994309,False
+xgboost,828,GDSC2_test,Apoptosis regulation,10,717,1.119398566058151,0.4998599307125378,True
+xgboost,828,GDSC2_test,Cell cycle,8,673,0.9738590396593974,0.47904287259267553,True
+xgboost,828,GDSC2_test,Chromatin histone acetylation,3,297,0.8121375571429401,0.4912219104860869,True
+xgboost,828,GDSC2_test,Chromatin histone methylation,2,80,0.7037137520034169,0.29008308764406326,False
+xgboost,828,GDSC2_test,Chromatin other,4,184,1.2907479072532038,0.566145872662527,True
+xgboost,828,GDSC2_test,Cytoskeleton,1,39,0.8640900667574448,0.0356275303643724,False
+xgboost,828,GDSC2_test,DNA replication,15,980,1.118594169789149,0.5621295876528095,True
+xgboost,828,GDSC2_test,EGFR signaling,2,140,1.3535516789173183,0.2040012248857321,False
+xgboost,828,GDSC2_test,ERK MAPK signaling,7,322,1.524174714018642,0.2957541673582185,True
+xgboost,828,GDSC2_test,Genome integrity,8,540,0.9989506553881925,0.441609993970975,True
+xgboost,828,GDSC2_test,Hormone-related,1,38,0.6693722021461646,0.2714739030528504,False
+xgboost,828,GDSC2_test,IGF1R signaling,3,214,0.8117511594666702,0.35663380258306193,True
+xgboost,828,GDSC2_test,Metabolism,3,155,0.9761219981684061,0.4827245034241993,True
+xgboost,828,GDSC2_test,Mitosis,6,403,1.1870154866779676,0.4649608987437552,True
+xgboost,828,GDSC2_test,Other,5,353,0.9240937814628353,0.5132162112637098,False
+xgboost,828,GDSC2_test,"Other, kinases",5,287,0.9023476676540803,0.6138505351968092,True
+xgboost,828,GDSC2_test,PI3K/MTOR signaling,16,959,1.1506519833384545,0.265018723834174,True
+xgboost,828,GDSC2_test,Protein stability and degradation,5,355,0.7087929134485199,0.2646099810044312,True
+xgboost,828,GDSC2_test,RTK signaling,6,445,1.0712855729443373,0.3570324834020863,True
+xgboost,828,GDSC2_test,Unclassified,12,728,0.8871874633333449,0.4933410755334095,False
+xgboost,828,GDSC2_test,Unmapped,7,529,1.1957223404661437,0.386634955263861,False
+xgboost,828,GDSC2_test,WNT signaling,2,117,0.5732365746223553,0.2784974413962543,False
+xgboost,828,GDSC2_test,p53 pathway,2,96,0.6778109049155159,0.538514848070815,False
+mlp,608,CTRPv2_heldout_shared,Apoptosis regulation,4,279,1.5783995973112401,0.39970416996941177,True
+mlp,608,CTRPv2_heldout_shared,Cell cycle,4,338,1.6470256984612741,0.4804706371644658,True
+mlp,608,CTRPv2_heldout_shared,Chromatin histone acetylation,3,272,1.0932754471268153,0.5648533123055617,True
+mlp,608,CTRPv2_heldout_shared,Chromatin histone methylation,1,68,1.1135453004011855,0.2991182196434706,False
+mlp,608,CTRPv2_heldout_shared,Chromatin other,2,130,1.6169314054939266,0.5540397817285689,False
+mlp,608,CTRPv2_heldout_shared,DNA replication,8,598,2.004319401969692,0.5580245879199337,True
+mlp,608,CTRPv2_heldout_shared,EGFR signaling,2,152,1.792782203224697,0.1881470364230993,False
+mlp,608,CTRPv2_heldout_shared,ERK MAPK signaling,2,131,1.9931664898730663,0.22867881925679867,False
+mlp,608,CTRPv2_heldout_shared,Genome integrity,3,283,1.6494855975941973,0.33204171152080336,True
+mlp,608,CTRPv2_heldout_shared,Hormone-related,1,49,1.3383901790208312,0.0635714285714285,False
+mlp,608,CTRPv2_heldout_shared,IGF1R signaling,3,240,1.0638895557533847,0.24640084934480547,True
+mlp,608,CTRPv2_heldout_shared,Metabolism,1,65,1.798471805960137,0.4380681818181818,False
+mlp,608,CTRPv2_heldout_shared,Mitosis,2,145,3.889461054779943,0.3962647434675971,False
+mlp,608,CTRPv2_heldout_shared,Other,6,363,1.5873974904264843,0.47379145284631563,False
+mlp,608,CTRPv2_heldout_shared,"Other, kinases",2,173,1.3977029791931115,0.2974332683383918,False
+mlp,608,CTRPv2_heldout_shared,PI3K/MTOR signaling,6,506,1.7309590496626948,0.15343295091014028,True
+mlp,608,CTRPv2_heldout_shared,Protein stability and degradation,3,230,1.611779985117444,0.21436085923755713,True
+mlp,608,CTRPv2_heldout_shared,RTK signaling,5,425,1.3678277787444808,0.4219292324053576,True
+mlp,608,CTRPv2_heldout_shared,Unmapped,5,416,1.3170809693855385,0.363341515949943,False
+mlp,608,CTRPv2_heldout_shared,p53 pathway,2,122,1.0802516977560126,0.33858024773762024,False
+mlp,608,CTRPv2_naturally_new,ABL signaling,1,56,2.1480647292460824,0.1442241968557757,False
+mlp,608,CTRPv2_naturally_new,Apoptosis regulation,4,563,1.8048681703083806,0.3729580476120679,True
+mlp,608,CTRPv2_naturally_new,Cell cycle,4,749,1.684606423111486,0.44134109597938487,True
+mlp,608,CTRPv2_naturally_new,Chromatin histone acetylation,3,586,1.1451353448426838,0.551020740736646,True
+mlp,608,CTRPv2_naturally_new,Chromatin histone methylation,1,142,1.1945775203387727,0.2934694912519306,False
+mlp,608,CTRPv2_naturally_new,Chromatin other,2,265,1.7129685025170094,0.4964612122505314,False
+mlp,608,CTRPv2_naturally_new,DNA replication,8,1312,2.047367535821812,0.4870045394651662,True
+mlp,608,CTRPv2_naturally_new,EGFR signaling,2,316,1.967020582683784,0.1742677413056189,False
+mlp,608,CTRPv2_naturally_new,ERK MAPK signaling,4,382,2.6602908259081612,0.2092633749627249,True
+mlp,608,CTRPv2_naturally_new,Genome integrity,3,585,1.6845026843427497,0.37854390399539956,True
+mlp,608,CTRPv2_naturally_new,Hormone-related,1,102,1.4176767749211283,0.0741584723863591,False
+mlp,608,CTRPv2_naturally_new,IGF1R signaling,3,529,1.169242854308066,0.305339519361907,True
+mlp,608,CTRPv2_naturally_new,JNK and p38 signaling,1,45,1.3999491733484295,0.0940711462450592,False
+mlp,608,CTRPv2_naturally_new,Metabolism,1,138,1.648889012249778,0.4245563244739022,False
+mlp,608,CTRPv2_naturally_new,Mitosis,3,334,3.7989536669055677,0.31464472074143685,True
+mlp,608,CTRPv2_naturally_new,Other,6,767,1.436678743042591,0.4524100259907989,False
+mlp,608,CTRPv2_naturally_new,"Other, kinases",2,352,1.546706103502568,0.28548785967708085,False
+mlp,608,CTRPv2_naturally_new,PI3K/MTOR signaling,6,1040,1.6909828928402597,0.3021774699613528,True
+mlp,608,CTRPv2_naturally_new,Protein stability and degradation,3,467,1.5950231184779584,0.2380284021495261,True
+mlp,608,CTRPv2_naturally_new,RTK signaling,5,929,1.241658410629452,0.3328355847029075,True
+mlp,608,CTRPv2_naturally_new,Unmapped,5,919,1.3877274821621075,0.3072235340688048,False
+mlp,608,CTRPv2_naturally_new,p53 pathway,3,311,0.9630218561759428,0.4500697903944127,True
+mlp,608,GDSC2_test,ABL signaling,1,37,2.0944541473156906,0.4798482693219534,False
+mlp,608,GDSC2_test,Apoptosis regulation,10,717,1.216162884765093,0.39616051372342814,True
+mlp,608,GDSC2_test,Cell cycle,8,673,0.9639073477351692,0.4830293036864606,True
+mlp,608,GDSC2_test,Chromatin histone acetylation,3,297,0.8241161520977031,0.4580121730085153,True
+mlp,608,GDSC2_test,Chromatin histone methylation,2,80,0.6773264610253245,0.3639390455500854,False
+mlp,608,GDSC2_test,Chromatin other,4,184,1.2719133562630387,0.5642322948678093,True
+mlp,608,GDSC2_test,Cytoskeleton,1,39,0.8574689743288069,0.1099190283400809,False
+mlp,608,GDSC2_test,DNA replication,15,980,1.161125758448193,0.5484407915027671,True
+mlp,608,GDSC2_test,EGFR signaling,2,140,1.3705878491517203,0.33539224742243384,False
+mlp,608,GDSC2_test,ERK MAPK signaling,7,322,1.4255987350636279,0.46720737081873726,True
+mlp,608,GDSC2_test,Genome integrity,8,540,1.032867911734685,0.46871031198871604,True
+mlp,608,GDSC2_test,Hormone-related,1,38,0.6528885134469291,0.3690775796038953,False
+mlp,608,GDSC2_test,IGF1R signaling,3,214,0.8316392295942877,0.2772636181757545,True
+mlp,608,GDSC2_test,Metabolism,3,155,1.0130521270742099,0.3534456247294809,True
+mlp,608,GDSC2_test,Mitosis,6,403,1.1330516913822735,0.48794855859169695,True
+mlp,608,GDSC2_test,Other,5,353,0.9741107817706215,0.4482275825212322,False
+mlp,608,GDSC2_test,"Other, kinases",5,287,0.971147375081787,0.593384917049496,True
+mlp,608,GDSC2_test,PI3K/MTOR signaling,16,959,1.1633016957342206,0.20963093089170837,True
+mlp,608,GDSC2_test,Protein stability and degradation,5,355,0.7236106744014441,0.2288814912279466,True
+mlp,608,GDSC2_test,RTK signaling,6,445,1.0528345068638896,0.35579536407157936,True
+mlp,608,GDSC2_test,Unclassified,12,728,0.9340963941560333,0.4263561326598309,False
+mlp,608,GDSC2_test,Unmapped,7,529,1.1855100187867085,0.45024425137809293,False
+mlp,608,GDSC2_test,WNT signaling,2,117,0.5766402295836621,0.16262346000938735,False
+mlp,608,GDSC2_test,p53 pathway,2,96,0.6825465600545462,0.5538595319735956,False
+mlp,718,CTRPv2_heldout_shared,Apoptosis regulation,4,279,1.5612360680244644,0.43576939984404817,True
+mlp,718,CTRPv2_heldout_shared,Cell cycle,4,338,1.6856435274122274,0.5135362959304536,True
+mlp,718,CTRPv2_heldout_shared,Chromatin histone acetylation,3,272,1.1587782195131917,0.5966302967453209,True
+mlp,718,CTRPv2_heldout_shared,Chromatin histone methylation,1,68,1.1680358716345909,0.5227697827995571,False
+mlp,718,CTRPv2_heldout_shared,Chromatin other,2,130,1.5747522435273706,0.492373908443887,False
+mlp,718,CTRPv2_heldout_shared,DNA replication,8,598,1.9711355290791581,0.4933673718308441,True
+mlp,718,CTRPv2_heldout_shared,EGFR signaling,2,152,1.7777269432499452,0.2935733166076788,False
+mlp,718,CTRPv2_heldout_shared,ERK MAPK signaling,2,131,1.9646066924783574,0.1434364139164712,False
+mlp,718,CTRPv2_heldout_shared,Genome integrity,3,283,1.6753577982513168,0.3698142974657171,True
+mlp,718,CTRPv2_heldout_shared,Hormone-related,1,49,1.397338433281867,0.1643877551020408,False
+mlp,718,CTRPv2_heldout_shared,IGF1R signaling,3,240,1.1018679570938337,0.28085593790422286,True
+mlp,718,CTRPv2_heldout_shared,Metabolism,1,65,1.7655283966993955,0.4351835664335665,False
+mlp,718,CTRPv2_heldout_shared,Mitosis,2,145,3.8416463384044848,0.388333452790311,False
+mlp,718,CTRPv2_heldout_shared,Other,6,363,1.60757097084747,0.4417632020631028,False
+mlp,718,CTRPv2_heldout_shared,"Other, kinases",2,173,1.369482443623095,0.31216370813970634,False
+mlp,718,CTRPv2_heldout_shared,PI3K/MTOR signaling,6,506,1.6791967825601037,0.12225489985291894,True
+mlp,718,CTRPv2_heldout_shared,Protein stability and degradation,3,230,1.3782627811343138,0.20808796648809305,True
+mlp,718,CTRPv2_heldout_shared,RTK signaling,5,425,1.3759448597606634,0.36960825185659757,True
+mlp,718,CTRPv2_heldout_shared,Unmapped,5,416,1.3109241143151689,0.3697987786179202,False
+mlp,718,CTRPv2_heldout_shared,p53 pathway,2,122,1.086227843748183,0.42409308418484437,False
+mlp,718,CTRPv2_naturally_new,ABL signaling,1,56,2.1790554888104703,0.052904989747095,False
+mlp,718,CTRPv2_naturally_new,Apoptosis regulation,4,563,1.7702556098469286,0.3929266452869224,True
+mlp,718,CTRPv2_naturally_new,Cell cycle,4,749,1.72904241342485,0.4560927682979063,True
+mlp,718,CTRPv2_naturally_new,Chromatin histone acetylation,3,586,1.2100173076892178,0.5461620937357571,True
+mlp,718,CTRPv2_naturally_new,Chromatin histone methylation,1,142,1.2365719911480986,0.2634018663386359,False
+mlp,718,CTRPv2_naturally_new,Chromatin other,2,265,1.7232612511648187,0.4817856726559461,False
+mlp,718,CTRPv2_naturally_new,DNA replication,8,1312,2.034664943353369,0.4159090177496594,True
+mlp,718,CTRPv2_naturally_new,EGFR signaling,2,316,1.904086966041199,0.3176477721295022,False
+mlp,718,CTRPv2_naturally_new,ERK MAPK signaling,4,382,2.6277236515421194,0.2859579959816632,True
+mlp,718,CTRPv2_naturally_new,Genome integrity,3,585,1.7132516059694118,0.37850051000435975,True
+mlp,718,CTRPv2_naturally_new,Hormone-related,1,102,1.5103717882433236,0.045806922211353,False
+mlp,718,CTRPv2_naturally_new,IGF1R signaling,3,529,1.1817641388918148,0.3468262995824469,True
+mlp,718,CTRPv2_naturally_new,JNK and p38 signaling,1,45,1.554963867924494,0.1849802371541501,False
+mlp,718,CTRPv2_naturally_new,Metabolism,1,138,1.6222122672508104,0.4479496060403343,False
+mlp,718,CTRPv2_naturally_new,Mitosis,3,334,3.7454570849646402,0.3166664563880906,True
+mlp,718,CTRPv2_naturally_new,Other,6,767,1.4656272787256306,0.4097272312973544,False
+mlp,718,CTRPv2_naturally_new,"Other, kinases",2,352,1.4888553936142865,0.27560793122025656,False
+mlp,718,CTRPv2_naturally_new,PI3K/MTOR signaling,6,1040,1.63559451592129,0.28739668788621725,True
+mlp,718,CTRPv2_naturally_new,Protein stability and degradation,3,467,1.3482029620333364,0.28789462544604916,True
+mlp,718,CTRPv2_naturally_new,RTK signaling,5,929,1.2597440750674642,0.28572220753661765,True
+mlp,718,CTRPv2_naturally_new,Unmapped,5,919,1.3718270253690261,0.3517909813657827,False
+mlp,718,CTRPv2_naturally_new,p53 pathway,3,311,0.9948126224274944,0.46104214200785737,True
+mlp,718,GDSC2_test,ABL signaling,1,37,2.0594523483339824,0.5037932669511617,False
+mlp,718,GDSC2_test,Apoptosis regulation,10,717,1.2021822568119247,0.4207906666578188,True
+mlp,718,GDSC2_test,Cell cycle,8,673,0.9345252322455333,0.502908082135866,True
+mlp,718,GDSC2_test,Chromatin histone acetylation,3,297,0.8124473404938127,0.5065547452331125,True
+mlp,718,GDSC2_test,Chromatin histone methylation,2,80,0.6842729241115488,0.3120635782702535,False
+mlp,718,GDSC2_test,Chromatin other,4,184,1.309372211457606,0.5384488113944133,True
+mlp,718,GDSC2_test,Cytoskeleton,1,39,0.8081346128484123,0.4131578947368421,False
+mlp,718,GDSC2_test,DNA replication,15,980,1.1758598432698362,0.5209346423655976,True
+mlp,718,GDSC2_test,EGFR signaling,2,140,1.2300769505539082,0.4271411211852172,False
+mlp,718,GDSC2_test,ERK MAPK signaling,7,322,1.3996093586235108,0.4742818255098752,True
+mlp,718,GDSC2_test,Genome integrity,8,540,1.0291557637127526,0.4401706794756421,True
+mlp,718,GDSC2_test,Hormone-related,1,38,0.6763373204877455,0.3714848451690556,False
+mlp,718,GDSC2_test,IGF1R signaling,3,214,0.8220910451319482,0.3604007408238419,True
+mlp,718,GDSC2_test,Metabolism,3,155,0.9882028600163894,0.4229673568250066,True
+mlp,718,GDSC2_test,Mitosis,6,403,1.1237268280461066,0.5146714328099992,True
+mlp,718,GDSC2_test,Other,5,353,0.9845622853482435,0.47369879258213443,False
+mlp,718,GDSC2_test,"Other, kinases",5,287,0.9348811382676196,0.6115037922555043,True
+mlp,718,GDSC2_test,PI3K/MTOR signaling,16,959,1.1807504174200305,0.18851999049898888,True
+mlp,718,GDSC2_test,Protein stability and degradation,5,355,0.7493671609173616,0.2684829393236268,True
+mlp,718,GDSC2_test,RTK signaling,6,445,1.0579624173855664,0.333117976905035,True
+mlp,718,GDSC2_test,Unclassified,12,728,0.9226222993315395,0.4476023552213011,False
+mlp,718,GDSC2_test,Unmapped,7,529,1.195840505979805,0.45644249526227537,False
+mlp,718,GDSC2_test,WNT signaling,2,117,0.6009118354657721,0.16755610789634,False
+mlp,718,GDSC2_test,p53 pathway,2,96,0.6697355018770521,0.5587883056391924,False
+mlp,828,CTRPv2_heldout_shared,Apoptosis regulation,4,279,1.602195106219658,0.4198312842728836,True
+mlp,828,CTRPv2_heldout_shared,Cell cycle,4,338,1.6652184790993116,0.5149836986470868,True
+mlp,828,CTRPv2_heldout_shared,Chromatin histone acetylation,3,272,1.1402665772377285,0.5934390811306693,True
+mlp,828,CTRPv2_heldout_shared,Chromatin histone methylation,1,68,1.1091737135698971,0.2429667519181585,False
+mlp,828,CTRPv2_heldout_shared,Chromatin other,2,130,1.6269099320118392,0.5126912105209883,False
+mlp,828,CTRPv2_heldout_shared,DNA replication,8,598,1.9875109951351715,0.5226961167307232,True
+mlp,828,CTRPv2_heldout_shared,EGFR signaling,2,152,1.763497402523639,0.23217821782178216,False
+mlp,828,CTRPv2_heldout_shared,ERK MAPK signaling,2,131,2.067160841865009,0.2488556278262511,False
+mlp,828,CTRPv2_heldout_shared,Genome integrity,3,283,1.6154239553084782,0.32440321101223607,True
+mlp,828,CTRPv2_heldout_shared,Hormone-related,1,49,1.5794058422690838,0.0442857142857142,False
+mlp,828,CTRPv2_heldout_shared,IGF1R signaling,3,240,1.0075544346231,0.2772510473009393,True
+mlp,828,CTRPv2_heldout_shared,Metabolism,1,65,1.777365293817309,0.3952797202797203,False
+mlp,828,CTRPv2_heldout_shared,Mitosis,2,145,3.855258754726386,0.4227777068805471,False
+mlp,828,CTRPv2_heldout_shared,Other,6,363,1.5788449811282357,0.44998856836216405,False
+mlp,828,CTRPv2_heldout_shared,"Other, kinases",2,173,1.3677764572313622,0.3270617549204874,False
+mlp,828,CTRPv2_heldout_shared,PI3K/MTOR signaling,6,506,1.641656797497798,0.16515478063549127,True
+mlp,828,CTRPv2_heldout_shared,Protein stability and degradation,3,230,1.577491409436333,0.12725213880749994,True
+mlp,828,CTRPv2_heldout_shared,RTK signaling,5,425,1.3858883028952327,0.3717902518984723,True
+mlp,828,CTRPv2_heldout_shared,Unmapped,5,416,1.3379623089915225,0.3780985418701001,False
+mlp,828,CTRPv2_heldout_shared,p53 pathway,2,122,1.14947455501047,0.47749370324251894,False
+mlp,828,CTRPv2_naturally_new,ABL signaling,1,56,2.172825491951328,0.055023923444976,False
+mlp,828,CTRPv2_naturally_new,Apoptosis regulation,4,563,1.789303002397094,0.3862220017402079,True
+mlp,828,CTRPv2_naturally_new,Cell cycle,4,749,1.718470626826777,0.4345806379193528,True
+mlp,828,CTRPv2_naturally_new,Chromatin histone acetylation,3,586,1.2107262276061015,0.5694478270281194,True
+mlp,828,CTRPv2_naturally_new,Chromatin histone methylation,1,142,1.1578552823340524,0.2076883260581193,False
+mlp,828,CTRPv2_naturally_new,Chromatin other,2,265,1.695038247271841,0.49880394484687507,False
+mlp,828,CTRPv2_naturally_new,DNA replication,8,1312,1.9684952458108183,0.5098917578155375,True
+mlp,828,CTRPv2_naturally_new,EGFR signaling,2,316,1.9608023316445358,0.2661444222112287,False
+mlp,828,CTRPv2_naturally_new,ERK MAPK signaling,4,382,2.6553663408915043,0.3469336611105162,True
+mlp,828,CTRPv2_naturally_new,Genome integrity,3,585,1.6456154466367163,0.36715481194756755,True
+mlp,828,CTRPv2_naturally_new,Hormone-related,1,102,1.662963022952709,0.11980141475027,False
+mlp,828,CTRPv2_naturally_new,IGF1R signaling,3,529,1.1172428676555926,0.32040309506222076,True
+mlp,828,CTRPv2_naturally_new,JNK and p38 signaling,1,45,1.4594268421420722,0.195125164690382,False
+mlp,828,CTRPv2_naturally_new,Metabolism,1,138,1.593601492703531,0.3816283057337056,False
+mlp,828,CTRPv2_naturally_new,Mitosis,3,334,3.738191722717742,0.3033178917137498,True
+mlp,828,CTRPv2_naturally_new,Other,6,767,1.437636205118565,0.4349062676035269,False
+mlp,828,CTRPv2_naturally_new,"Other, kinases",2,352,1.5076911905464851,0.33806292933768667,False
+mlp,828,CTRPv2_naturally_new,PI3K/MTOR signaling,6,1040,1.5987168655224036,0.302611637469551,True
+mlp,828,CTRPv2_naturally_new,Protein stability and degradation,3,467,1.5248621503300785,0.23870848864879632,True
+mlp,828,CTRPv2_naturally_new,RTK signaling,5,929,1.2582849964897738,0.29238115363281547,True
+mlp,828,CTRPv2_naturally_new,Unmapped,5,919,1.4080883663129362,0.32954460969043164,False
+mlp,828,CTRPv2_naturally_new,p53 pathway,3,311,1.0219118057525975,0.5172157047758921,True
+mlp,828,GDSC2_test,ABL signaling,1,37,2.0483607883759185,0.4035087719298245,False
+mlp,828,GDSC2_test,Apoptosis regulation,10,717,1.1963181409890562,0.4326698419107949,True
+mlp,828,GDSC2_test,Cell cycle,8,673,0.954832318190233,0.49450756946539465,True
+mlp,828,GDSC2_test,Chromatin histone acetylation,3,297,0.8289412448958858,0.47013510715712553,True
+mlp,828,GDSC2_test,Chromatin histone methylation,2,80,0.6931588620570017,0.3573135465304913,False
+mlp,828,GDSC2_test,Chromatin other,4,184,1.3098640247447593,0.5651254706187063,True
+mlp,828,GDSC2_test,Cytoskeleton,1,39,0.8242325299895379,0.3202429149797571,False
+mlp,828,GDSC2_test,DNA replication,15,980,1.1512944755919166,0.5430302288735113,True
+mlp,828,GDSC2_test,EGFR signaling,2,140,1.3053019266246069,0.3810616710161694,False
+mlp,828,GDSC2_test,ERK MAPK signaling,7,322,1.4262493880830867,0.45088622234717585,True
+mlp,828,GDSC2_test,Genome integrity,8,540,1.0167720567717424,0.44570066865852465,True
+mlp,828,GDSC2_test,Hormone-related,1,38,0.8138084921363918,0.2419301892986103,False
+mlp,828,GDSC2_test,IGF1R signaling,3,214,0.8266078604829499,0.3249310603883546,True
+mlp,828,GDSC2_test,Metabolism,3,155,1.030901132436161,0.36703499180552496,True
+mlp,828,GDSC2_test,Mitosis,6,403,1.0990499036251766,0.5011413037246367,True
+mlp,828,GDSC2_test,Other,5,353,0.9751424422791368,0.4542981971015584,False
+mlp,828,GDSC2_test,"Other, kinases",5,287,0.9454525258068349,0.6439804319784819,True
+mlp,828,GDSC2_test,PI3K/MTOR signaling,16,959,1.2003458514447427,0.17897867290873107,True
+mlp,828,GDSC2_test,Protein stability and degradation,5,355,0.7266841931883786,0.2780424339644206,True
+mlp,828,GDSC2_test,RTK signaling,6,445,1.0624830539678052,0.33427109064828303,True
+mlp,828,GDSC2_test,Unclassified,12,728,0.9451687463064774,0.4120289750368224,False
+mlp,828,GDSC2_test,Unmapped,7,529,1.1755770039206568,0.42144215197750706,False
+mlp,828,GDSC2_test,WNT signaling,2,117,0.581682632315561,0.18212191034771674,False
+mlp,828,GDSC2_test,p53 pathway,2,96,0.6964559292919044,0.5187150533825904,False
+gnn,608,CTRPv2_heldout_shared,Apoptosis regulation,4,279,1.632848139690768,0.36306794423110644,True
+gnn,608,CTRPv2_heldout_shared,Cell cycle,4,338,1.7123379591192536,0.5287383320802541,True
+gnn,608,CTRPv2_heldout_shared,Chromatin histone acetylation,3,272,1.2247483696062853,0.581310681404057,True
+gnn,608,CTRPv2_heldout_shared,Chromatin histone methylation,1,68,1.0708531618722152,0.375250531400383,False
+gnn,608,CTRPv2_heldout_shared,Chromatin other,2,130,1.8840549259219896,0.5024778477404,False
+gnn,608,CTRPv2_heldout_shared,DNA replication,8,598,2.0499363493411695,0.5273500264977347,True
+gnn,608,CTRPv2_heldout_shared,EGFR signaling,2,152,1.8289846647956303,0.20021180110445028,False
+gnn,608,CTRPv2_heldout_shared,ERK MAPK signaling,2,131,2.2970497656476176,0.077331486256755,False
+gnn,608,CTRPv2_heldout_shared,Genome integrity,3,283,1.654972567533316,0.45721770660316663,True
+gnn,608,CTRPv2_heldout_shared,Hormone-related,1,49,1.3136835247713992,0.0935227939792577,False
+gnn,608,CTRPv2_heldout_shared,IGF1R signaling,3,240,1.0882732909071062,0.3161120978864045,True
+gnn,608,CTRPv2_heldout_shared,Metabolism,1,65,1.738859476616431,0.502688055028008,False
+gnn,608,CTRPv2_heldout_shared,Mitosis,2,145,4.0568826418548305,0.3699170869444041,False
+gnn,608,CTRPv2_heldout_shared,Other,6,363,1.5849291344348864,0.55909382457362,False
+gnn,608,CTRPv2_heldout_shared,"Other, kinases",2,173,1.361585437525615,0.26983129093465325,False
+gnn,608,CTRPv2_heldout_shared,PI3K/MTOR signaling,6,506,1.6437634490993942,0.2635328455832918,True
+gnn,608,CTRPv2_heldout_shared,Protein stability and degradation,3,230,1.5575878805426882,0.21480137417850953,True
+gnn,608,CTRPv2_heldout_shared,RTK signaling,5,425,1.3119651025898869,0.39151704281133004,True
+gnn,608,CTRPv2_heldout_shared,Unmapped,5,416,1.3038564481433739,0.2894716081894999,False
+gnn,608,CTRPv2_heldout_shared,p53 pathway,2,122,1.0366038366643742,0.49007209861535556,False
+gnn,608,CTRPv2_naturally_new,ABL signaling,1,56,2.1450043960504708,0.0231413436980951,False
+gnn,608,CTRPv2_naturally_new,Apoptosis regulation,4,563,1.801920178130612,0.28252459517585693,True
+gnn,608,CTRPv2_naturally_new,Cell cycle,4,749,1.7159961774617267,0.47112240143584105,True
+gnn,608,CTRPv2_naturally_new,Chromatin histone acetylation,3,586,1.265457016642402,0.5707709510495446,True
+gnn,608,CTRPv2_naturally_new,Chromatin histone methylation,1,142,1.139211180114505,0.2496785761994785,False
+gnn,608,CTRPv2_naturally_new,Chromatin other,2,265,1.8531021724931513,0.500306623525768,False
+gnn,608,CTRPv2_naturally_new,DNA replication,8,1312,2.0742725646324196,0.46400367577208,True
+gnn,608,CTRPv2_naturally_new,EGFR signaling,2,316,2.0504175673416483,0.16444092313588982,False
+gnn,608,CTRPv2_naturally_new,ERK MAPK signaling,4,382,3.099869918987679,0.13163658238185993,True
+gnn,608,CTRPv2_naturally_new,Genome integrity,3,585,1.7035731011864719,0.4355543636324828,True
+gnn,608,CTRPv2_naturally_new,Hormone-related,1,102,1.4024054533723704,0.0962883168821445,False
+gnn,608,CTRPv2_naturally_new,IGF1R signaling,3,529,1.1887704795657008,0.3416213140287545,True
+gnn,608,CTRPv2_naturally_new,JNK and p38 signaling,1,45,2.191676524952273,0.4718205477048218,False
+gnn,608,CTRPv2_naturally_new,Metabolism,1,138,1.5347916149484968,0.4744578132729675,False
+gnn,608,CTRPv2_naturally_new,Mitosis,3,334,3.865678018671461,0.2822182421118255,True
+gnn,608,CTRPv2_naturally_new,Other,6,767,1.4367336131449637,0.5222605595776305,False
+gnn,608,CTRPv2_naturally_new,"Other, kinases",2,352,1.4880115681562684,0.3034963306483943,False
+gnn,608,CTRPv2_naturally_new,PI3K/MTOR signaling,6,1040,1.633380164164859,0.3003140021700628,True
+gnn,608,CTRPv2_naturally_new,Protein stability and degradation,3,467,1.5349837836881477,0.17138811455398004,True
+gnn,608,CTRPv2_naturally_new,RTK signaling,5,929,1.1747074245440774,0.3111595920569143,True
+gnn,608,CTRPv2_naturally_new,Unmapped,5,919,1.3829814349511458,0.2360720678358029,False
+gnn,608,CTRPv2_naturally_new,p53 pathway,3,311,0.9245099141934864,0.5149054774376275,True
+gnn,608,GDSC2_test,ABL signaling,1,37,2.178804650809243,0.3905620218895049,False
+gnn,608,GDSC2_test,Apoptosis regulation,10,717,1.2550098632223947,0.40748034179223075,True
+gnn,608,GDSC2_test,Cell cycle,8,673,0.9856862722824827,0.49777617511993155,True
+gnn,608,GDSC2_test,Chromatin histone acetylation,3,297,0.8248550587058069,0.5150605288941777,True
+gnn,608,GDSC2_test,Chromatin histone methylation,2,80,0.6884925691999061,0.4603978076574128,False
+gnn,608,GDSC2_test,Chromatin other,4,184,1.3421203200820975,0.5457088854162528,True
+gnn,608,GDSC2_test,Cytoskeleton,1,39,0.857959430237205,0.1046770622792042,False
+gnn,608,GDSC2_test,DNA replication,15,980,1.1851261002465934,0.5425228025087913,True
+gnn,608,GDSC2_test,EGFR signaling,2,140,1.451742054766131,0.32993249331960084,False
+gnn,608,GDSC2_test,ERK MAPK signaling,7,322,1.6579479797390488,0.1791419892121449,True
+gnn,608,GDSC2_test,Genome integrity,8,540,1.0402926731247595,0.435492110413684,True
+gnn,608,GDSC2_test,Hormone-related,1,38,0.6976476251713041,0.2667177474424766,False
+gnn,608,GDSC2_test,IGF1R signaling,3,214,0.851080442812569,0.3713723124400692,True
+gnn,608,GDSC2_test,Metabolism,3,155,1.0397697238183907,0.38417957829131616,True
+gnn,608,GDSC2_test,Mitosis,6,403,1.2325243898875902,0.4805561953720094,True
+gnn,608,GDSC2_test,Other,5,353,0.9752655873954186,0.4768956701767485,False
+gnn,608,GDSC2_test,"Other, kinases",5,287,0.955923812231253,0.6466918095649581,True
+gnn,608,GDSC2_test,PI3K/MTOR signaling,16,959,1.2275498950711783,0.19669924719354065,True
+gnn,608,GDSC2_test,Protein stability and degradation,5,355,0.7876137538185517,0.19892934163080747,True
+gnn,608,GDSC2_test,RTK signaling,6,445,1.0836022785357464,0.3355600470917923,True
+gnn,608,GDSC2_test,Unclassified,12,728,0.9720118054198182,0.39618511038153187,False
+gnn,608,GDSC2_test,Unmapped,7,529,1.2212362889550403,0.3933212224974789,False
+gnn,608,GDSC2_test,WNT signaling,2,117,0.6418049009917426,0.2195370644674034,False
+gnn,608,GDSC2_test,p53 pathway,2,96,0.7248718764035731,0.5354329553245134,False
+gnn,718,CTRPv2_heldout_shared,Apoptosis regulation,4,279,1.662312083909617,0.35571562769417414,True
+gnn,718,CTRPv2_heldout_shared,Cell cycle,4,338,1.7165962734367843,0.5097862503815935,True
+gnn,718,CTRPv2_heldout_shared,Chromatin histone acetylation,3,272,1.2922492899706362,0.3457990977026461,True
+gnn,718,CTRPv2_heldout_shared,Chromatin histone methylation,1,68,1.1605661045145466,0.3912661755162804,False
+gnn,718,CTRPv2_heldout_shared,Chromatin other,2,130,1.9162221607018317,0.46986223084252166,False
+gnn,718,CTRPv2_heldout_shared,DNA replication,8,598,2.056700961311165,0.5003889787640976,True
+gnn,718,CTRPv2_heldout_shared,EGFR signaling,2,152,1.7117047333302862,0.19501052820214143,False
+gnn,718,CTRPv2_heldout_shared,ERK MAPK signaling,2,131,2.3317647362176253,0.0772315482728666,False
+gnn,718,CTRPv2_heldout_shared,Genome integrity,3,283,1.6631677253779997,0.4324332634582088,True
+gnn,718,CTRPv2_heldout_shared,Hormone-related,1,49,1.2252399867748027,0.0727551020408163,False
+gnn,718,CTRPv2_heldout_shared,IGF1R signaling,3,240,1.0953020151039041,0.23144272017141795,True
+gnn,718,CTRPv2_heldout_shared,Metabolism,1,65,1.7168787228767552,0.4772727272727272,False
+gnn,718,CTRPv2_heldout_shared,Mitosis,2,145,4.196508659996518,0.3302564012915339,False
+gnn,718,CTRPv2_heldout_shared,Other,6,363,1.6309753989638158,0.5200128891568743,False
+gnn,718,CTRPv2_heldout_shared,"Other, kinases",2,173,1.497233002889669,0.24182990772817403,False
+gnn,718,CTRPv2_heldout_shared,PI3K/MTOR signaling,6,506,1.727316405372336,0.2280603965919058,True
+gnn,718,CTRPv2_heldout_shared,Protein stability and degradation,3,230,1.5386126824012987,0.20714375437918875,True
+gnn,718,CTRPv2_heldout_shared,RTK signaling,5,425,1.3802218062992957,0.3851073097941652,True
+gnn,718,CTRPv2_heldout_shared,Unmapped,5,416,1.3571211732904966,0.26864634950037486,False
+gnn,718,CTRPv2_heldout_shared,p53 pathway,2,122,1.0850469975187915,0.4511953832667025,False
+gnn,718,CTRPv2_naturally_new,ABL signaling,1,56,2.1489527868423584,0.1218045112781954,False
+gnn,718,CTRPv2_naturally_new,Apoptosis regulation,4,563,1.8450710119098708,0.2561300713378318,True
+gnn,718,CTRPv2_naturally_new,Cell cycle,4,749,1.7080460247802192,0.4769199520674201,True
+gnn,718,CTRPv2_naturally_new,Chromatin histone acetylation,3,586,1.3277183364715768,0.40440430734925475,True
+gnn,718,CTRPv2_naturally_new,Chromatin histone methylation,1,142,1.2293360587579505,0.2335815218644107,False
+gnn,718,CTRPv2_naturally_new,Chromatin other,2,265,1.900593639459523,0.5081325964555992,False
+gnn,718,CTRPv2_naturally_new,DNA replication,8,1312,2.0487419662143536,0.4799895229627529,True
+gnn,718,CTRPv2_naturally_new,EGFR signaling,2,316,1.9602796257261872,0.16189710811882155,False
+gnn,718,CTRPv2_naturally_new,ERK MAPK signaling,4,382,3.1994661677740694,0.15234275349817616,True
+gnn,718,CTRPv2_naturally_new,Genome integrity,3,585,1.702232378005318,0.43270148595694247,True
+gnn,718,CTRPv2_naturally_new,Hormone-related,1,102,1.2925307228666871,-0.1416729337125603,False
+gnn,718,CTRPv2_naturally_new,IGF1R signaling,3,529,1.1925697354018048,0.28588692184375913,True
+gnn,718,CTRPv2_naturally_new,JNK and p38 signaling,1,45,1.7962072599072307,0.3899868247694334,False
+gnn,718,CTRPv2_naturally_new,Metabolism,1,138,1.6022436350993756,0.460931667233652,False
+gnn,718,CTRPv2_naturally_new,Mitosis,3,334,3.9837675579469454,0.26547167291029805,True
+gnn,718,CTRPv2_naturally_new,Other,6,767,1.5217753964985892,0.51067556863065,False
+gnn,718,CTRPv2_naturally_new,"Other, kinases",2,352,1.608945140080092,0.27927307049456496,False
+gnn,718,CTRPv2_naturally_new,PI3K/MTOR signaling,6,1040,1.7270593713394309,0.2914454065352409,True
+gnn,718,CTRPv2_naturally_new,Protein stability and degradation,3,467,1.5235646556796123,0.16583432461629768,True
+gnn,718,CTRPv2_naturally_new,RTK signaling,5,929,1.2583416653500472,0.29559948698293004,True
+gnn,718,CTRPv2_naturally_new,Unmapped,5,919,1.4276751279079594,0.2295565741192887,False
+gnn,718,CTRPv2_naturally_new,p53 pathway,3,311,1.0493668496117168,0.49690792862089134,True
+gnn,718,GDSC2_test,ABL signaling,1,37,2.1680515906826665,0.4210526315789473,False
+gnn,718,GDSC2_test,Apoptosis regulation,10,717,1.2749333855852414,0.3758744431012875,True
+gnn,718,GDSC2_test,Cell cycle,8,673,0.9575916568856735,0.5064328085629556,True
+gnn,718,GDSC2_test,Chromatin histone acetylation,3,297,0.8405029936573459,0.46463859582330685,True
+gnn,718,GDSC2_test,Chromatin histone methylation,2,80,0.6767297973244285,0.4270990562710717,False
+gnn,718,GDSC2_test,Chromatin other,4,184,1.4061906265023854,0.5350511112098879,True
+gnn,718,GDSC2_test,Cytoskeleton,1,39,0.8911911060574593,0.0720647773279352,False
+gnn,718,GDSC2_test,DNA replication,15,980,1.152844886587255,0.5436072201064788,True
+gnn,718,GDSC2_test,EGFR signaling,2,140,1.4209966752737375,0.3070936129570341,False
+gnn,718,GDSC2_test,ERK MAPK signaling,7,322,1.6217037362924855,0.2303548801655224,True
+gnn,718,GDSC2_test,Genome integrity,8,540,1.026167683968172,0.4503037410916697,True
+gnn,718,GDSC2_test,Hormone-related,1,38,0.659952460917354,0.1944414049677207,False
+gnn,718,GDSC2_test,IGF1R signaling,3,214,0.8119315534016499,0.3753333323030092,True
+gnn,718,GDSC2_test,Metabolism,3,155,0.9921551025159331,0.37808926927972625,True
+gnn,718,GDSC2_test,Mitosis,6,403,1.2506761134238882,0.4886126768389589,True
+gnn,718,GDSC2_test,Other,5,353,0.9770330330353307,0.4702480449674537,False
+gnn,718,GDSC2_test,"Other, kinases",5,287,0.9154618588642902,0.636651336231907,True
+gnn,718,GDSC2_test,PI3K/MTOR signaling,16,959,1.2015560461731618,0.1549946226977387,True
+gnn,718,GDSC2_test,Protein stability and degradation,5,355,0.7399462248260258,0.16004793614302915,True
+gnn,718,GDSC2_test,RTK signaling,6,445,1.085628602289735,0.35971583289426584,True
+gnn,718,GDSC2_test,Unclassified,12,728,0.9566106863655425,0.4488403263458023,False
+gnn,718,GDSC2_test,Unmapped,7,529,1.1970690937672264,0.3871495386391897,False
+gnn,718,GDSC2_test,WNT signaling,2,117,0.579594548179783,0.18156242173606804,False
+gnn,718,GDSC2_test,p53 pathway,2,96,0.765904514315626,0.5423978051317813,False
+gnn,828,CTRPv2_heldout_shared,Apoptosis regulation,4,279,1.6385711276973338,0.3758185599725311,True
+gnn,828,CTRPv2_heldout_shared,Cell cycle,4,338,1.727632599937467,0.50150584065729,True
+gnn,828,CTRPv2_heldout_shared,Chromatin histone acetylation,3,272,1.260767246331177,0.569836169958477,True
+gnn,828,CTRPv2_heldout_shared,Chromatin histone methylation,1,68,1.1143848731357648,0.2789898655551145,False
+gnn,828,CTRPv2_heldout_shared,Chromatin other,2,130,1.8111925920802014,0.5153801701329841,False
+gnn,828,CTRPv2_heldout_shared,DNA replication,8,598,2.0645013768572213,0.48850286675153215,True
+gnn,828,CTRPv2_heldout_shared,EGFR signaling,2,152,1.7105506919412394,0.24316635665412684,False
+gnn,828,CTRPv2_heldout_shared,ERK MAPK signaling,2,131,2.270167084771347,0.1036203893161716,False
+gnn,828,CTRPv2_heldout_shared,Genome integrity,3,283,1.6679518563881244,0.4437368321582367,True
+gnn,828,CTRPv2_heldout_shared,Hormone-related,1,49,1.3166923587155386,0.1177551020408163,False
+gnn,828,CTRPv2_heldout_shared,IGF1R signaling,3,240,1.07224164553787,0.328136327937738,True
+gnn,828,CTRPv2_heldout_shared,Metabolism,1,65,1.7546699355276547,0.4941050492542473,False
+gnn,828,CTRPv2_heldout_shared,Mitosis,2,145,3.9800563231314277,0.3678070750690273,False
+gnn,828,CTRPv2_heldout_shared,Other,6,363,1.5850015068506924,0.562401315705041,False
+gnn,828,CTRPv2_heldout_shared,"Other, kinases",2,173,1.4021437451413117,0.272436228852982,False
+gnn,828,CTRPv2_heldout_shared,PI3K/MTOR signaling,6,506,1.6867650365737266,0.26441808538737355,True
+gnn,828,CTRPv2_heldout_shared,Protein stability and degradation,3,230,1.5158597124492739,0.1666499758246627,True
+gnn,828,CTRPv2_heldout_shared,RTK signaling,5,425,1.372984906724207,0.38954481452508205,True
+gnn,828,CTRPv2_heldout_shared,Unmapped,5,416,1.3391054650920036,0.29022775335706064,False
+gnn,828,CTRPv2_heldout_shared,p53 pathway,2,122,1.0768635236848687,0.3049505392765441,False
+gnn,828,CTRPv2_naturally_new,ABL signaling,1,56,2.144211530029212,0.0964456596035543,False
+gnn,828,CTRPv2_naturally_new,Apoptosis regulation,4,563,1.841794312157404,0.31207158749453995,True
+gnn,828,CTRPv2_naturally_new,Cell cycle,4,749,1.7046599257045507,0.4893527310207455,True
+gnn,828,CTRPv2_naturally_new,Chromatin histone acetylation,3,586,1.30843054081085,0.5533992288672446,True
+gnn,828,CTRPv2_naturally_new,Chromatin histone methylation,1,142,1.1630590177860445,0.2748306139113457,False
+gnn,828,CTRPv2_naturally_new,Chromatin other,2,265,1.8537062302450038,0.49624624528167777,False
+gnn,828,CTRPv2_naturally_new,DNA replication,8,1312,2.0650258031767743,0.4742745630229313,True
+gnn,828,CTRPv2_naturally_new,EGFR signaling,2,316,1.976375003026079,0.18348156526271248,False
+gnn,828,CTRPv2_naturally_new,ERK MAPK signaling,4,382,3.18728950282732,0.10459249554349423,True
+gnn,828,CTRPv2_naturally_new,Genome integrity,3,585,1.7146869663623985,0.4211519860435007,True
+gnn,828,CTRPv2_naturally_new,Hormone-related,1,102,1.427902051263484,0.1112691227905979,False
+gnn,828,CTRPv2_naturally_new,IGF1R signaling,3,529,1.1810113039384906,0.34948372376491843,True
+gnn,828,CTRPv2_naturally_new,JNK and p38 signaling,1,45,2.038496381475609,0.4422411807794566,False
+gnn,828,CTRPv2_naturally_new,Metabolism,1,138,1.576720250524527,0.4824213911079854,False
+gnn,828,CTRPv2_naturally_new,Mitosis,3,334,3.8304793793827367,0.28690980951027384,True
+gnn,828,CTRPv2_naturally_new,Other,6,767,1.4586685103958497,0.4985782074478729,False
+gnn,828,CTRPv2_naturally_new,"Other, kinases",2,352,1.5373592271452377,0.3348014195110651,False
+gnn,828,CTRPv2_naturally_new,PI3K/MTOR signaling,6,1040,1.6871243169075054,0.2834016318387893,True
+gnn,828,CTRPv2_naturally_new,Protein stability and degradation,3,467,1.4841877384584539,0.19077527891467397,True
+gnn,828,CTRPv2_naturally_new,RTK signaling,5,929,1.2727912574061846,0.3123816854017476,True
+gnn,828,CTRPv2_naturally_new,Unmapped,5,919,1.4255447066037923,0.2366345313822568,False
+gnn,828,CTRPv2_naturally_new,p53 pathway,3,311,1.0176381509297547,0.49090155312226963,True
+gnn,828,GDSC2_test,ABL signaling,1,37,2.0537275064806733,0.3513513513513513,False
+gnn,828,GDSC2_test,Apoptosis regulation,10,717,1.2426251281405825,0.4250033418678051,True
+gnn,828,GDSC2_test,Cell cycle,8,673,0.9890018064870187,0.46718338590148467,True
+gnn,828,GDSC2_test,Chromatin histone acetylation,3,297,0.830019989492623,0.5204735803139044,True
+gnn,828,GDSC2_test,Chromatin histone methylation,2,80,0.674237807517264,0.43903797109705867,False
+gnn,828,GDSC2_test,Chromatin other,4,184,1.4402505297642216,0.5360423751446273,True
+gnn,828,GDSC2_test,Cytoskeleton,1,39,0.8644444995186303,0.1370514703916228,False
+gnn,828,GDSC2_test,DNA replication,15,980,1.16928161353635,0.5416310417996093,True
+gnn,828,GDSC2_test,EGFR signaling,2,140,1.4371920758747878,0.27907315707981334,False
+gnn,828,GDSC2_test,ERK MAPK signaling,7,322,1.643996982727494,0.17037221772685882,True
+gnn,828,GDSC2_test,Genome integrity,8,540,1.023744359910045,0.44529153560624357,True
+gnn,828,GDSC2_test,Hormone-related,1,38,0.6992494374433155,0.2721453196610506,False
+gnn,828,GDSC2_test,IGF1R signaling,3,214,0.8240691674284312,0.328602485327291,True
+gnn,828,GDSC2_test,Metabolism,3,155,1.050083261668746,0.37848826092615656,True
+gnn,828,GDSC2_test,Mitosis,6,403,1.2125997027072222,0.4757971891150483,True
+gnn,828,GDSC2_test,Other,5,353,0.971861276667782,0.4594456248335648,False
+gnn,828,GDSC2_test,"Other, kinases",5,287,0.9185662249901195,0.6403005350285031,True
+gnn,828,GDSC2_test,PI3K/MTOR signaling,16,959,1.1840494398783745,0.21032659195050046,True
+gnn,828,GDSC2_test,Protein stability and degradation,5,355,0.7190922015384439,0.18005764315934059,True
+gnn,828,GDSC2_test,RTK signaling,6,445,1.0968396538751861,0.33797147581322246,True
+gnn,828,GDSC2_test,Unclassified,12,728,0.9655770594956752,0.407969541586552,False
+gnn,828,GDSC2_test,Unmapped,7,529,1.2153663167629032,0.35731048460861337,False
+gnn,828,GDSC2_test,WNT signaling,2,117,0.6028938345263914,0.2362155251813664,False
+gnn,828,GDSC2_test,p53 pathway,2,96,0.7149268004965726,0.5349850324145726,False

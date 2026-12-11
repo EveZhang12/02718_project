@@ -80,7 +80,7 @@ Each cell is therefore represented by 5,000 expression values. This feature coun
 
 The training median is **1.190**, and the middle 50% lies between **-0.748 and 2.395**. Negative log IC50 values are valid and correspond to IC50 below one micromolar. Finite fitted IC50 values outside the tested dose range are retained and flagged.
 
-Higher pooled CTRPv2 medians reflect different cell and drug mixtures as well as screen differences. The matched-pair analysis will compare identical combinations across screens.
+Higher pooled CTRPv2 medians reflect different cell and drug mixtures as well as screen differences. The [matched-pair analysis](#matched-pair-transfer-results) below compares identical combinations across screens.
 
 ## Four-model comparison
 
@@ -116,7 +116,7 @@ For each drug, we calculate the mean of its **GDSC2 training log IC50 values** a
 
 Results come from [drug_mean_summary.csv](reports/drug_mean_summary.csv). Training means and individual predictions are provided with a [short file guide](reports/drug_mean/README.md). **Macro RMSE** is the equally weighted mean of per-drug RMSE values; lower is better. The confidence intervals use 5,000 bootstrap resamples of the eligible drugs with seed 718 and describe uncertainty across drugs for this fixed baseline.
 
-This establishes the reference for improvement beyond average drug response. External errors are higher, although the three reporting panels contain different drugs and cells; direct screen comparisons will use matched pairs.
+This establishes the reference for improvement beyond average drug response. External errors are higher, although the three reporting panels contain different drugs and cells; the [matched-pair analysis](#matched-pair-transfer-results) provides direct screen comparisons.
 
 ### Training data and scoring panels
 
@@ -361,7 +361,7 @@ XGBoost, MLP, and GNN values are mean +/- sample SD across three seeds; drug-mea
 
 ![Macro RMSE comparison across the completed models](reports/model_comparison/macro_rmse_comparison.png)
 
-Error bars show seed SD for the three stochastic models. The complete values are in [model comparison summary.csv](reports/model_comparison/summary.csv). Expression-control results follow below. Drug-class analysis and matched cross-screen pairs remain the next analyses.
+Error bars show seed SD for the three stochastic models. The complete values are in [model comparison summary.csv](reports/model_comparison/summary.csv). Expression controls, matched-pair transfer, and drug-class results follow below.
 
 ## Expression contribution: drug-only and shuffled-expression controls
 
@@ -393,12 +393,46 @@ The full MLP has lower macro RMSE than both controls in every seed/group compari
 
 Blue bars show macro RMSE; gray error bars show seed SD for neural models. The [expression-control result guide](reports/expression_controls/README.md) includes selected settings, Spearman results, paired intervals, validation curves, and file descriptions.
 
-## Additional analyses
+## Matched-pair transfer results
+
+This analysis compares the **same cell-drug combinations** in GDSC2 and CTRPv2, using the completed models. Their inputs are identical across screens, so each pair receives one common prediction evaluated against two observed responses.
+
+Pairs come only from **GDSC2 test** and **CTRPv2 held-out shared cells**, matched by cell and drug identity. GDSC2 training and validation cells are excluded. The CTRPv2 responses are reserved for external evaluation and do not select model settings or checkpoints. Drugs are represented in training; the held-out unit is the **cell line**.
+
+The exact overlap contains **2,850 pairs, 116 cells, and 83 drugs**. Requiring at least **50 training cells and 30 matched evaluation cells per drug** gives a common scoring panel of **2,298 pairs across 41 drugs**. This panel is smaller than either complete test group.
+
+| Model | Matched GDSC2 macro RMSE | Matched CTRPv2 macro RMSE | RMSE change: CTRPv2 - GDSC2 |
+|---|---:|---:|---:|
+| Drug mean | 1.3086 | 1.7122 | 0.4036 |
+| Ridge | 1.2126 | 1.5863 | 0.3737 |
+| XGBoost | 1.1135 +/- 0.0110 | 1.5137 +/- 0.0069 | 0.4002 +/- 0.0042 |
+| MLP | 1.1400 +/- 0.0074 | 1.5681 +/- 0.0111 | 0.4282 +/- 0.0085 |
+| GNN | 1.1797 +/- 0.0209 | 1.5863 +/- 0.0191 | 0.4066 +/- 0.0280 |
+
+XGBoost, MLP, and GNN report metric mean +/- sample SD across **608, 718, 828**; deterministic references have one fit. **All 11 fixed-fit paired cell-line bootstrap 95% intervals for RMSE change lie above zero.** Intervals use 5,000 resamples with seed 718, drawing cells together across drugs, screens, and models.
+
+Across the 41 eligible drugs, the macro mean observed response change is **+0.3159 log IC50** (95% CI **0.1786 to 0.4499**), and macro within-drug cross-screen response Spearman is **0.5198**. Thus, cross-screen error persists even on identical pairs; differences in cohort composition do not fully explain the external performance gap.
+
+![Model performance on identical held-out pairs](reports/matched_transfer/model_comparison.png)
+
+The [matched-pair result guide](reports/matched_transfer/README.md) includes response agreement, model ranking metrics, per-seed paired intervals, and file descriptions.
+
+## Drug-class transfer results
+
+Drugs were grouped by Sanger target pathway. Five classes with at least three eligible matched drugs were compared on identical cell-drug pairs.
+
+For XGBoost, RMSE increases were largest for **PI3K/MTOR signaling (+0.5287)** and **Cell cycle (+0.5063)**, and smallest for **RTK signaling (+0.1451)**. Each class contains 3-5 drugs.
+
+![Drug-class RMSE changes on matched pairs](reports/drug_class/matched_class_transfer.png)
+
+Error bars show SD across seeds 608, 718, and 828 for XGBoost, MLP, and GNN; Ridge uses **one** fit.
+
+## Additional analyses *(Delete Later)*
 
 - **Expression contribution:** completed drug-only and shuffled-expression comparisons; results are reported above.
 - **Stability across runs:** XGBoost, MLP, and GNN are complete for **608, 718, and 828**, with metric means and sample standard deviations.
-- **Drug-class transfer:** compare performance changes across drug classes.
-- **Matched-pair transfer:** compare the same cell-drug pairs across screens and examine response shifts and within-drug ranking.
+- **Drug-class transfer:** completed pathway summaries and matched-pair class comparisons.
+- **Matched-pair transfer:** completed response-shift, ranking, and model-error comparisons on identical pairs.
 
 ## Repository files
 
@@ -411,6 +445,16 @@ Blue bars show macro RMSE; gray error bars show seed SD for neural models. The [
 | [scripts/data_utils.py](scripts/data_utils.py) | Loads the five study response tables and feature arrays, assembles fingerprint inputs, and extracts individual drug graphs |
 | [scripts/drug_mean_baseline.py](scripts/drug_mean_baseline.py) | Calculates training-only drug means and evaluates the three test groups with per-drug RMSE and bootstrap confidence intervals |
 | [scripts/evaluation.py](scripts/evaluation.py) | Shared per-drug RMSE, Spearman, count-based reporting panels, and bootstrap summary metrics |
+| [scripts/analyze_transfer.py](scripts/analyze_transfer.py) | Rebuilds pathway annotations, summarizes existing model results by class, and evaluates exact matched pairs with paired cell-line bootstrap intervals |
+| [scripts/plot_transfer_results.py](scripts/plot_transfer_results.py) | Plots matched-screen model RMSE, observed response agreement, and class-specific transfer changes |
+| [metadata/README.md](metadata/README.md) | Sources and matching rules for the cached GDSC2 names and Sanger pathway annotations |
+| `metadata/GDSC2_drug_names.csv`, `sanger_compounds.csv`, `sources.json` | Raw name/target-pathway tables and original source URLs, retrieval date, byte counts, and SHA256 hashes |
+| [reports/matched_transfer/README.md](reports/matched_transfer/README.md) | Matched-panel definitions, measured response shifts, model transfer results, bootstrap method, and all matched-output file meanings |
+| `reports/matched_transfer/*.csv` | Exact matched pairs, common predictions, prediction consistency, response statistics, per-drug model metrics, and per-seed/aggregate summaries |
+| `reports/matched_transfer/model_comparison.png`, `response_agreement.png` | Same-pair model RMSE and observed cross-screen response/ranking agreement |
+| [reports/drug_class/README.md](reports/drug_class/README.md) | Pathway coverage, complete-group and matched-class results, interpretation, and all class-output file meanings |
+| `reports/drug_class/*.csv` | Rebuilt drug annotations, class coverage, and per-seed/aggregate class metrics for native groups and exact matched panels |
+| [reports/drug_class/matched_class_transfer.png](reports/drug_class/matched_class_transfer.png) | RMSE changes for five informative classes with at least three eligible matched drugs |
 | [scripts/train_expression_controls.py](scripts/train_expression_controls.py) | Defines the drug-only MLP, builds fixed within-cohort expression permutations, and independently tunes and evaluates both controls with three seeds |
 | [scripts/plot_expression_controls.py](scripts/plot_expression_controls.py) | Combines control/full-MLP results and paired comparisons, then plots macro RMSE and validation curves |
 | [reports/expression_controls/README.md](reports/expression_controls/README.md) | Explains the control designs, actual results, selected settings, and all control files and columns |
@@ -508,7 +552,6 @@ Blue bars show macro RMSE; gray error bars show seed SD for neural models. The [
 - [x] Implement the molecular GNN and check graph batching and gradients.
 - [x] Train and evaluate the GNN with three seeds, then compare all four models.
 - [x] Retrain and evaluate drug-only and shuffled-expression MLP controls with three seeds.
-- [ ] Complete drug-class analysis and matched-pair transfer analysis.
-- [ ] Add paired cell-line bootstrap comparisons and multiple-testing-adjusted tests.
+- [x] Complete drug-class analysis and matched-pair transfer analysis.
 - [ ] Investigate a focused model improvement.
 - [ ] Write the final report.

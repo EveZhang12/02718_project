@@ -82,7 +82,7 @@ The bootstrap seed is a separate statistical resampling setting, not an addition
 
 Lower RMSE than Ridge supports this nonlinear predictor under the tested setup. It does not isolate which input source produced the improvement. The full MLP, retrained drug-only MLP, and shuffled-expression control will address expression contribution.
 
-External evaluation tests whether any gains persist in the independent CTRPv2 response screen. Held-out shared and naturally new cell groups have different mixtures of cells and drugs; the planned matched-pair analysis will make direct cross-screen comparisons on identical combinations.
+External evaluation tests whether any gains persist in the independent CTRPv2 response screen. Held-out shared and naturally new cell groups have different mixtures of cells and drugs; the completed [matched-pair analysis](../reports/matched_transfer/README.md) makes direct cross-screen comparisons on identical combinations.
 
 See the [result](../reports/xgboost/README.md) for actual fitted rounds, selected settings, per-seed results, and baseline comparisons. Implementation is in [train_xgboost.py](../scripts/train_xgboost.py).
 

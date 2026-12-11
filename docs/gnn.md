@@ -103,7 +103,7 @@ All 246 drugs remain in training. The shared 50-training-cell / 30-evaluation-ce
 
 Each seed is scored separately. Results report metric means and sample standard deviations, without averaging predictions. Per-seed RMSE intervals use 5,000 drug-bootstrap resamples with bootstrap seed 718.
 
-Paired RMSE differences compare GNN with drug-mean, Ridge, and corresponding-seed XGBoost and MLP models. Negative changes favor GNN. The [MLP expression controls](../reports/expression_controls/README.md) are complete. Paired cell-line bootstrap, Wilcoxon tests with multiple-testing correction, drug classes, and matched pairs remain later analyses.
+Paired RMSE differences compare GNN with drug-mean, Ridge, and corresponding-seed XGBoost and MLP models. Negative changes favor GNN. The [MLP expression controls](../reports/expression_controls/README.md) are complete. The [matched-pair analysis](../reports/matched_transfer/README.md) and [drug-class analysis](../reports/drug_class/README.md) are also complete. Paired model-versus-model tests with multiple-testing correction remain a later step.
 
 ## Checks completed before formal training
 

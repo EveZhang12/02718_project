@@ -1,0 +1,12 @@
+model,seed,matched_pairs,max_saved_prediction_difference
+drug_mean,,2850,0.0
+ridge,,2850,4.440892098500626e-16
+xgboost,608,2850,0.0
+xgboost,718,2850,0.0
+xgboost,828,2850,0.0
+mlp,608,2850,1.1920928955078125e-07
+mlp,718,2850,4.76837158203125e-07
+mlp,828,2850,4.76837158203125e-07
+gnn,608,2850,0.0
+gnn,718,2850,0.0
+gnn,828,2850,0.0

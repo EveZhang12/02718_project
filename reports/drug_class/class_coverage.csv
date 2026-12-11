@@ -1,0 +1,26 @@
+pathway,registry_drugs,GDSC2_test_drugs,CTRPv2_heldout_shared_drugs,CTRPv2_naturally_new_drugs,matched_drugs,interpret_matched_class
+ABL signaling,1,1,0,1,0,False
+Apoptosis regulation,12,10,4,4,3,True
+Cell cycle,11,8,4,4,4,True
+Chromatin histone acetylation,8,3,3,3,2,False
+Chromatin histone methylation,11,2,1,1,0,False
+Chromatin other,10,4,2,2,1,False
+Cytoskeleton,3,1,0,0,0,False
+DNA replication,20,15,8,8,5,True
+EGFR signaling,6,2,2,2,1,False
+ERK MAPK signaling,10,7,2,4,0,False
+Genome integrity,13,8,3,3,2,False
+Hormone-related,4,1,1,1,0,False
+IGF1R signaling,3,3,3,3,2,False
+JNK and p38 signaling,2,0,0,1,0,False
+Metabolism,6,3,1,1,1,False
+Mitosis,7,6,2,3,2,False
+Other,16,5,6,6,2,False
+"Other, kinases",13,5,2,2,1,False
+PI3K/MTOR signaling,24,16,6,6,5,True
+Protein stability and degradation,9,5,3,3,2,False
+RTK signaling,11,6,5,5,4,True
+Unclassified,25,12,0,0,0,False
+Unmapped,9,7,5,5,4,False
+WNT signaling,9,2,0,0,0,False
+p53 pathway,3,2,2,3,0,False

@@ -42,4 +42,4 @@ The order uses mean macro RMSE and does not by itself establish statistical sign
 - [macro_rmse_comparison.png](macro_rmse_comparison.png): common-panel macro RMSE comparison with seed SD error bars.
 - [compare_models.py](../../scripts/compare_models.py): reads the existing model summaries and regenerates this CSV and figure.
 
-The three evaluation groups differ in drug/cell composition. Direct screen-shift conclusions require the later matched-pair analysis. Expression contribution also remains a separate control analysis.
+The three evaluation groups differ in drug/cell composition. The completed [matched-pair analysis](../matched_transfer/README.md) compares identical combinations, and the [drug-class analysis](../drug_class/README.md) summarizes pathway transfer. The completed [expression controls](../expression_controls/README.md) assess expression contribution.
