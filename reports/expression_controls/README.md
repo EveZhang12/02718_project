@@ -144,9 +144,9 @@ Each seed folder contains:
 
 From the project root, use the designated interpreter:
 
-```powershell
-& 'D:\download\anaconda\envs\compmed_project\python.exe' -B -X utf8 scripts/train_expression_controls.py
-& 'D:\download\anaconda\envs\compmed_project\python.exe' -B -X utf8 scripts/plot_expression_controls.py
+```sh
+python -B -X utf8 scripts/train_expression_controls.py
+python -B -X utf8 scripts/plot_expression_controls.py
 ```
 
 `--control drug_only` or `--control shuffled_expression` runs one control. Full-MLP and drug-mean reports supply references; the commands do not retrain them.

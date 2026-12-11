@@ -102,9 +102,9 @@ The expression and drug inputs are identical across screens. Saved screen-specif
 
 From the project root:
 
-```powershell
-& 'D:\download\anaconda\envs\compmed_project\python.exe' -B -X utf8 scripts/analyze_transfer.py
-& 'D:\download\anaconda\envs\compmed_project\python.exe' -B -X utf8 scripts/plot_transfer_results.py
+```sh
+python -B -X utf8 scripts/analyze_transfer.py
+python -B -X utf8 scripts/plot_transfer_results.py
 ```
 
 The analysis reads frozen data, cached annotations, and completed prediction reports. Verification independently checked the overlap, every fit's per-drug metrics and paired intervals, seed summaries, and class aggregates; expanded-cell bootstrap draws also reproduced the weighted calculations.

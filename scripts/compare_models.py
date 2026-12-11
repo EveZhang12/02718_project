@@ -45,7 +45,7 @@ def main():
         assert group.drugs.nunique() == group.response_pairs.nunique() == 1
     summary.to_csv(output / "summary.csv", index=False)
 
-    fig, axes = plt.subplots(1, 3, figsize=(12, 4.2))
+    fig, axes = plt.subplots(1, 3, figsize=(12, 4.2), sharey=True)
     for ax, dataset, label in zip(axes, GROUPS, LABELS):
         group = summary.loc[summary.dataset.eq(dataset)].set_index("model").loc[MODELS]
         ax.bar(np.arange(5), group.macro_rmse_mean, color=BAR_COLOR, width=0.65)
@@ -55,13 +55,19 @@ def main():
                     ecolor="0.45", capsize=1.5, elinewidth=0.9, capthick=0.9)
         ax.set_xticks(np.arange(5), DISPLAY, rotation=35, ha="right")
         ax.set_title(label, fontsize=11)
-        ax.set_ylabel("Macro RMSE (lower is better)")
-        ax.set_ylim(0, group.macro_rmse_mean.max() * 1.18)
         ax.set_axisbelow(True)
         ax.grid(axis="y", alpha=0.18)
         ax.spines["top"].set_visible(False)
         ax.spines["right"].set_visible(False)
-    fig.tight_layout()
+    upper = (summary.macro_rmse_mean + summary.macro_rmse_sd.fillna(0)).max()
+    axes[0].set_ylabel("Macro RMSE (lower is better)")
+    axes[0].set_ylim(0, upper * 1.12)
+    fig.text(
+        0.5, 0.025,
+        "Error bars show sample SD across seeds 608, 718, and 828. Ridge and drug mean each use one fit.",
+        ha="center", fontsize=8, color="0.35",
+    )
+    fig.tight_layout(rect=(0, 0.065, 1, 1))
     fig.savefig(output / "macro_rmse_comparison.png", dpi=180)
     plt.close(fig)
     print(summary.to_string(index=False))

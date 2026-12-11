@@ -104,10 +104,10 @@ All 246 drugs remain in training. The shared 50-training-cell / 30-evaluation-ce
 
 Use the designated interpreter from the project root:
 
-```powershell
-& "D:\download\anaconda\envs\compmed_project\python.exe" -B -X utf8 scripts/train_gnn.py
-& "D:\download\anaconda\envs\compmed_project\python.exe" -B -X utf8 scripts/plot_gnn_results.py
-& "D:\download\anaconda\envs\compmed_project\python.exe" -B -X utf8 scripts/compare_models.py
+```sh
+python -B -X utf8 scripts/train_gnn.py
+python -B -X utf8 scripts/plot_gnn_results.py
+python -B -X utf8 scripts/compare_models.py
 ```
 
 Best checkpoints are stored locally in `runs/gnn/seed_<seed>/model.pt`, with state dictionaries and training metadata. Candidate checkpoints are in `runs/gnn/search/` and the formal training log is `runs/gnn/training.log`. These local run artifacts are excluded from Git.
