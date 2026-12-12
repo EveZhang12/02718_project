@@ -1,26 +1,53 @@
-# Frozen data preprocessing
+# Rebuild or verify the model data
 
-The [original cohort audit](GDSC2_CTRPv2_data_audit.ipynb) records how we matched cell identities and drug structures, filtered response rows, and assigned the cell-line splits. The [preprocessing script](shared_preprocessing.py) consumes those audit tables and creates the response tables, expression features, fingerprints, and graphs used by the models. The [data overview](../docs/data.md) describes the resulting cohorts.
+Run the commands from the repository root. The model scripts read `data/shared_data_v1/`.
 
-## Verify the team's package
+## 1. Set up preprocessing
 
-Put the team's existing bundle at `data/shared_data_v1/`. Run this from the repository root with NumPy and pandas installed.
+Use Python 3.12.
+
+```sh
+python -m venv .venv/preprocessing
+```
+
+Activate the environment with `source .venv/preprocessing/bin/activate` on macOS or Linux, or `.\.venv\preprocessing\Scripts\Activate.ps1` in PowerShell. Then install the dependencies.
+
+```sh
+python -m pip install -r preprocessing/requirements.txt
+python -m pip check
+```
+
+Use this environment to build and verify the data. Set up the separate [model environment](../docs/reproduction.md#set-up-the-model-environment) for training.
+
+## 2. Get the data
+
+**If you already have `shared_data_v1`**, copy the folder into `data/` so that `data/shared_data_v1/manifest.json` exists. Go to step 3.
+
+**To build from source**, open the [audit notebook](GDSC2_CTRPv2_data_audit.ipynb) in Jupyter or VS Code, select the Python interpreter in `.venv/preprocessing`, and run all cells. Run the notebook from the repository root or `preprocessing/`. It downloads and checks the two [DrEval v46 archives](https://zenodo.org/records/21805736) (about 1.04 GB total) and saves the audit tables under `data/preprocessing_rebuild/`.
+
+After the notebook finishes, build the bundle.
+
+```sh
+python preprocessing/shared_preprocessing.py build --data-dir data/preprocessing_rebuild/raw --audit-dir data/preprocessing_rebuild/audit_outputs --output-dir data/shared_data_v1
+```
+
+## 3. Verify the bundle
 
 ```sh
 python preprocessing/shared_preprocessing.py verify
 ```
 
-The verifier checks every output hash in the manifest, the seeded split, feature-to-ID alignment, the external cohorts, and the exact matched-pair intersection. It refits gene selection and scaling using the 427 GDSC2 training cell profiles and compares the result with the stored feature matrix. The frozen bundle used for the reports verifies 40 hashes, with zero cell overlap between GDSC2 splits and zero difference in the stored and reproduced expression matrix in the original NumPy environment. Its manifest has SHA-256 `166622775ea5691313f4d1cf4581d489add7a8a55df2edc1acae149ac2064cb5`.
+Look for `"passed": true`. The verifier checks file hashes, cell-line splits, and feature alignment, including training-only expression preprocessing. The original frozen bundle's manifest SHA-256 is `166622775ea5691313f4d1cf4581d489add7a8a55df2edc1acae149ac2064cb5`. See the [data overview](../docs/data.md) for the cohort definitions.
 
-## Rebuild from the pinned source
+## Terminal and offline options
 
-1. Create a separate Python 3.12 environment and install [requirements.txt](requirements.txt). The frozen manifest records Python 3.12.14 and the NumPy, pandas, and RDKit versions used for the original build.
-2. Open the audit notebook in Jupyter or VS Code with that environment selected and run all cells. It downloads the two [DrEval v46 archives](https://zenodo.org/records/21805736), about 1.04 GB combined, verifies their published checksums, and writes the extracted inputs and audit tables under `data/preprocessing_rebuild/`.
-3. From the repository root, build into a fresh directory and verify it.
+**Run the notebook from a terminal.** Use the preprocessing environment. In Windows PowerShell, run `$env:PYTHONUTF8 = "1"` before `jupyter-execute`.
 
 ```sh
-python preprocessing/shared_preprocessing.py build --data-dir data/preprocessing_rebuild/raw --audit-dir data/preprocessing_rebuild/audit_outputs --output-dir data/preprocessing_rebuild/shared_data_v1
-python preprocessing/shared_preprocessing.py verify --bundle data/preprocessing_rebuild/shared_data_v1
+python -m ipykernel install --sys-prefix --name cmu02718-preprocessing --display-name "CMU 02-718 preprocessing"
+jupyter-execute --kernel_name=cmu02718-preprocessing --timeout=3600 preprocessing/GDSC2_CTRPv2_data_audit.ipynb
 ```
 
-Keep the team's frozen package at `data/shared_data_v1/` when reproducing the model reports. The build writes provenance and hashes for its own output, and the notebook's earlier audit counts describe the pre-model screening step. Use the frozen package's `split_summary.csv` for the final cohort counts.
+**Download the archives manually.** Put `GDSC2.zip` and `CTRPv2.zip` from the [pinned release](https://zenodo.org/records/21805736) into `data/preprocessing_rebuild/raw/archives/`. For an offline run, also save the [Zenodo record JSON](https://zenodo.org/api/records/21805736) as `data/preprocessing_rebuild/raw/zenodo_record_21805736.json`. Run the notebook to check the files and create the audit tables.
+
+**Keep a separate rebuild.** The builder refuses to overwrite an existing output directory. Choose a new `--output-dir` and pass that same path to `verify --bundle`. The model scripts use `data/shared_data_v1/` by default.

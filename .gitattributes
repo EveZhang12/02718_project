@@ -1,0 +1,3 @@
+# Preserve the source bytes recorded in metadata/sources.json.
+metadata/GDSC2_drug_names.csv -text
+metadata/sanger_compounds.csv -text
