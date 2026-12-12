@@ -1,53 +1,53 @@
 # Rebuild or verify the model data
 
-The cohort audit matches cell and compound identities, checks response units, and fixes the cell-line split. The builder generates the response tables and model features from the audit. [Audit notebook](GDSC2_CTRPv2_data_audit.ipynb) · [Builder and verifier](shared_preprocessing.py) · [Data overview](../docs/data.md)
+Run the commands from the repository root. The model scripts read `data/shared_data_v1/`.
 
-## Set up the preprocessing environment
+## 1. Set up preprocessing
 
-From the repository root, use Python 3.12 and create a dedicated environment.
+Use Python 3.12.
 
 ```sh
-python --version
 python -m venv .venv/preprocessing
 ```
 
-Activate it with `source .venv/preprocessing/bin/activate` on macOS or Linux, or `.\.venv\preprocessing\Scripts\Activate.ps1` in PowerShell. Install the pinned dependencies in the active environment.
+Activate the environment with `source .venv/preprocessing/bin/activate` on macOS or Linux, or `.\.venv\preprocessing\Scripts\Activate.ps1` in PowerShell. Then install the dependencies.
 
 ```sh
 python -m pip install -r preprocessing/requirements.txt
 python -m pip check
 ```
 
-Use this environment for the notebook, build, and verification. The original frozen bundle records Python 3.12.14 and the NumPy, pandas, and RDKit versions in its manifest. The [model environment](../docs/reproduction.md#set-up-the-model-environment) uses a different NumPy pin.
+Use this environment to build and verify the data. Set up the separate [model environment](../docs/reproduction.md#set-up-the-model-environment) for training.
 
-## Verify an existing bundle
+## 2. Get the data
 
-If you have the team's frozen bundle, place its contents at `data/shared_data_v1/` so the manifest is at `data/shared_data_v1/manifest.json`. From the repository root, run:
+**If you already have `shared_data_v1`**, copy the folder into `data/` so that `data/shared_data_v1/manifest.json` exists. Go to step 3.
+
+**To build from source**, open the [audit notebook](GDSC2_CTRPv2_data_audit.ipynb) in Jupyter or VS Code, select the Python interpreter in `.venv/preprocessing`, and run all cells. Run the notebook from the repository root or `preprocessing/`. It downloads and checks the two [DrEval v46 archives](https://zenodo.org/records/21805736) (about 1.04 GB total) and saves the audit tables under `data/preprocessing_rebuild/`.
+
+After the notebook finishes, build the bundle.
+
+```sh
+python preprocessing/shared_preprocessing.py build --data-dir data/preprocessing_rebuild/raw --audit-dir data/preprocessing_rebuild/audit_outputs --output-dir data/shared_data_v1
+```
+
+## 3. Verify the bundle
 
 ```sh
 python preprocessing/shared_preprocessing.py verify
 ```
 
-The verifier checks the recorded output hashes, fixed cell-line split, feature alignment, external cohorts, and exact matched-pair intersection. It also repeats expression feature selection and scaling using the 427 training cells. The original bundle verifies 40 hashes. Its manifest SHA-256 is `166622775ea5691313f4d1cf4581d489add7a8a55df2edc1acae149ac2064cb5`.
+Look for `"passed": true`. The verifier checks file hashes, cell-line splits, and feature alignment, including training-only expression preprocessing. The original frozen bundle's manifest SHA-256 is `166622775ea5691313f4d1cf4581d489add7a8a55df2edc1acae149ac2064cb5`. See the [data overview](../docs/data.md) for the cohort definitions.
 
-## Rebuild in a clean checkout
+## Terminal and offline options
 
-1. Register and run the audit notebook in the preprocessing environment. The terminal route leaves the checked-in notebook intact. Set UTF-8 mode before launching the notebook runner with `$env:PYTHONUTF8 = "1"` in PowerShell or `export PYTHONUTF8=1` in bash or zsh.
+**Run the notebook from a terminal.** Use the preprocessing environment. In Windows PowerShell, run `$env:PYTHONUTF8 = "1"` before `jupyter-execute`.
 
-   ```sh
-   python -m ipykernel install --sys-prefix --name cmu02718-preprocessing --display-name "CMU 02-718 preprocessing"
-   jupyter-execute --kernel_name=cmu02718-preprocessing --timeout=3600 preprocessing/GDSC2_CTRPv2_data_audit.ipynb
-   ```
+```sh
+python -m ipykernel install --sys-prefix --name cmu02718-preprocessing --display-name "CMU 02-718 preprocessing"
+jupyter-execute --kernel_name=cmu02718-preprocessing --timeout=3600 preprocessing/GDSC2_CTRPv2_data_audit.ipynb
+```
 
-   In Jupyter or VS Code, select the `CMU 02-718 preprocessing` kernel or the Python interpreter in `.venv/preprocessing` and run all cells. Start the notebook from the repository root or its `preprocessing/` directory.
+**Download the archives manually.** Put `GDSC2.zip` and `CTRPv2.zip` from the [pinned release](https://zenodo.org/records/21805736) into `data/preprocessing_rebuild/raw/archives/`. For an offline run, also save the [Zenodo record JSON](https://zenodo.org/api/records/21805736) as `data/preprocessing_rebuild/raw/zenodo_record_21805736.json`. Run the notebook to check the files and create the audit tables.
 
-   The audit downloads about 1.04 GB from the pinned [DrEval v46 release](https://zenodo.org/records/21805736), verifies the archive checksums, and writes files under `data/preprocessing_rebuild/`. If the ZIP download fails, put `GDSC2.zip` and `CTRPv2.zip` from that release in `data/preprocessing_rebuild/raw/archives/`. For offline execution also place the [Zenodo record JSON](https://zenodo.org/api/records/21805736) at `data/preprocessing_rebuild/raw/zenodo_record_21805736.json`. The audit uses the same published checksum checks with local copies.
-
-2. Build directly into the model scripts' default directory, then verify it.
-
-   ```sh
-   python preprocessing/shared_preprocessing.py build --data-dir data/preprocessing_rebuild/raw --audit-dir data/preprocessing_rebuild/audit_outputs --output-dir data/shared_data_v1
-   python preprocessing/shared_preprocessing.py verify
-   ```
-
-   The builder refuses to overwrite any existing output directory. To keep a separate rebuild, use a new `--output-dir`, then pass the same path to `verify --bundle`. The model scripts use `data/shared_data_v1/`. A separate rebuild has its own provenance and manifest. Use the bundle's `split_summary.csv` for the final cohort counts.
+**Keep a separate rebuild.** The builder refuses to overwrite an existing output directory. Choose a new `--output-dir` and pass that same path to `verify --bundle`. The model scripts use `data/shared_data_v1/` by default.
