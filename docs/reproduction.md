@@ -1,10 +1,20 @@
 # Reproduce the analysis
 
-Run commands from the repository root. Use a separate clone for regeneration because the scripts write to the same `reports/` paths used by the committed results. The distribution includes completed predictions and reports. Data, local environments, and model checkpoints are generated locally.
+Run commands from the repository root. Rerun model fitting and analysis in a separate clone because those commands write into `reports/`. The distribution includes completed predictions and reports. Data, local environments, and model checkpoints are generated locally.
 
 ## Inspect the saved results
 
 Open the [model comparison](../reports/model_comparison/README.md), [expression controls](../reports/expression_controls/README.md), [matched transfer](../reports/matched_transfer/README.md), or [exploratory drug-class results](../reports/drug_class/README.md). This route needs no Python environment or data download. The [data overview](data.md) defines the cohorts and features.
+
+## Generate the report figures
+
+Activate the [model environment](#set-up-the-model-environment) and run this command from the repository root. The script reads the committed model settings and tables in `reports/`.
+
+```sh
+python scripts/plot_report_figures.py --out report_figures
+```
+
+The command writes `Figure_1_models`, `Figure_2_matched`, and `Figure_S1_cohorts` in PDF, SVG, and PNG formats. Use `--out` to choose another output directory.
 
 ## Prepare the data
 

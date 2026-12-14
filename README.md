@@ -7,6 +7,7 @@ Cancer cell lines can differ in how they respond to the same drug. We test wheth
 ## Start here
 
 - **Inspect the results.** Start with the [model comparison](reports/model_comparison/README.md), [expression controls](reports/expression_controls/README.md), and [matched transfer analysis](reports/matched_transfer/README.md). Their tables and figures are committed.
+- **Generate the report figures.** Run `python scripts/plot_report_figures.py --out report_figures` in the model environment. [Figure setup and outputs](docs/reproduction.md#generate-the-report-figures)
 - **Prepare the data.** The [preprocessing guide](preprocessing/README.md) shows how to verify the team's existing bundle or rebuild it from the pinned public archives.
 - **Reproduce the analysis.** The [reproduction guide](docs/reproduction.md) covers the two Python 3.12 environments, the training order, and the commands for regenerating results from saved predictions.
 
